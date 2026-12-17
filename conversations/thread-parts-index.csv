@@ -1,0 +1,22 @@
+# format: TIF-Delimited-Inventory-v0.1
+# title: Complete GrokBot Thread Index (Dec 12 to Dec 17, 2026, 10:06 AM CT)
+# owner: Richard Collins (The Internet Foundation)
+# license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# created: 2026-12-17 10:07 America/Chicago
+# source: Exported from the GrokBot chat record via build_log.py (ordinary Python program; verified 157/157 user messages, 0 gaps, 0 overlaps)
+# encoding: UTF-8
+# delimiter: comma (RFC 4180 CSV; double-quote escaping)
+# field.1: part | integer | Sequential part number (1 to 5)
+# field.2: start_ct | string | First message timestamp (America/Chicago)
+# field.3: end_ct | string | Last message timestamp (America/Chicago)
+# field.4: richard_messages | integer | Verified count of messages from Richard Collins
+# field.5: grokbot_messages | integer | Verified count of messages from Grok Bot (including question cards)
+# field.6: size_bytes | integer | Exact byte size of the Markdown log file
+# field.7: file | string | Relative path to the Markdown log in this repository
+# field.8: title | string | Descriptive title for this part
+part,start_ct,end_ct,richard_messages,grokbot_messages,size_bytes,file,title
+1,2026-12-12 18:19,2026-12-14 09:40,32,76,51223,conversations/01-2026-12-12-to-2026-12-14-opening-grokbot-thread.md,"Part 1: Opening GrokBot conversation — lossless X articles, GitHub workflow, and working rules (Dec 12 to Dec 14, 2026)"
+2,2026-12-14 09:48,2026-12-15 14:02,53,125,119426,conversations/02-2026-12-14-to-2026-12-15-projects-republishing-surveys.md,"Part 2: All Human Languages, Bangladesh, X Developer Account, lossless republishing, and starting Internet Surveys (Dec 14 to Dec 15, 2026)"
+3,2026-12-15 14:09,2026-12-16 10:11,37,55,79733,conversations/03-2026-12-15-to-2026-12-16-surveys-languages-markdown.md,"Part 3: Internet Surveys (robots.txt, Tranco), Bangla alphabet, open translation, and Markdown/X Article Editor limits (Dec 15 to Dec 16, 2026)"
+4,2026-12-16 10:12,2026-12-17 08:09,18,35,45056,conversations/04-2026-12-16-to-2026-12-17-history-ui-inventory-feedback.md,"Part 4: GrokBot on X, X Grok History UI change, non-JSON open archival format, and Dec 16–17 developer feedback (Dec 16 to Dec 17, 2026)"
+5,2026-12-17 08:11,2026-12-17 10:06,17,27,30138,conversations/05-2026-12-17-0810-to-1006-history-csv-categories-and-system-design.md,"Part 5: X Grok history CSV (1,860 rows), rich TSV export, sortable grid, work-purpose categories, and unified GrokBot system design (Dec 17, 2026)"

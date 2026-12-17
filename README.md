@@ -1,0 +1,30 @@
+# Improve Grok on X.com and Grok.com
+
+Permanent public record of Richard Collins's (@RichardKCollin2, The Internet Foundation) discussions, evidence, open-format inventories, and dated developer feedback on improving Grok, GrokBot, and conversation management across X.com and Grok.com.
+
+All proposals and plans recorded here are plans and hopes, not promises or commitments. Text and data are shared under CC BY 4.0; code is under MIT.
+
+## Complete GrokBot conversation archive (Dec 12 to Dec 17, 2026, 10:06 AM CT)
+
+Every message from the start of this GrokBot thread through Dec 17, 2026, 10:06 AM CT is preserved verbatim across five continuous, non-overlapping parts (**157** messages from Richard Collins and **318** from Grok Bot, verified by `build_log.py` with zero gaps and zero overlaps). Every part also has an HTML-free copy under `conversations/x-article/` for pasting into the X Article Editor.
+
+- [Complete thread index CSV](./conversations/thread-parts-index.csv) — self-describing `TIF-Delimited-Inventory-v0.1` index of all 5 parts
+- [Part 1 (Dec 12, 6:19 PM to Dec 14, 9:40 AM CT)](./conversations/01-2026-12-12-to-2026-12-14-opening-grokbot-thread.md) — 32 Richard / 76 Grok Bot messages: lossless X articles, GitHub workflow, and working rules
+- [Part 2 (Dec 14, 9:48 AM to Dec 15, 2:02 PM CT)](./conversations/02-2026-12-14-to-2026-12-15-projects-republishing-surveys.md) — 53 Richard / 125 Grok Bot messages: projects setup, X Developer Account, lossless republishing, and starting Internet Surveys (note: preserves verbatim Dec 14–15 chat messages written prior to the Dec 16 no-Markdown-tables rule)
+- [Part 3 (Dec 15, 2:09 PM to Dec 16, 10:11 AM CT)](./conversations/03-2026-12-15-to-2026-12-16-surveys-languages-markdown.md) — 37 Richard / 55 Grok Bot messages: Internet Surveys, Bangla alphabet, open translation resources, and Markdown/X Article Editor limits
+- [Part 4 (Dec 16, 10:12 AM to Dec 17, 8:09 AM CT)](./conversations/04-2026-12-16-to-2026-12-17-history-ui-inventory-feedback.md) — 18 Richard / 35 Grok Bot messages: GrokBot on X, X Grok History UI change, non-JSON archival format, and Dec 16–17 developer feedback
+- [Part 5 (Dec 17, 8:11 AM to Dec 17, 10:06 AM CT)](./conversations/05-2026-12-17-0810-to-1006-history-csv-categories-and-system-design.md) — 17 Richard / 27 Grok Bot messages: partial X Grok history CSV (1,860 rows), rich TSV export, sortable grid, work-purpose categories, and unified GrokBot system design
+
+## Dated developer feedback records and screenshot evidence
+
+Because the product feedback channel returns no receipt ID or acknowledgement, every submission is archived here verbatim with its exact Central Time timestamp:
+
+- [Dec 16, 2026 (11:15:06 AM CST) — GrokBot on X, conversation manager, and AI cleanup](./feedback/2026-12-16-feedback-grokbot-on-x-and-conversation-manager.md)
+- [Dec 17, 2026 (8:00:35 AM CST) — X Grok History pull-down regression, GrokBot attachment bugs, and independent receipts](./feedback/2026-12-17-feedback-x-grok-history-and-grokbot-attachments.md)
+- [Dec 17, 2026 (9:10:22 AM CST) — Zero-loss transition, rich TSV export, sortable history grid, and work-purpose categories (A/B/C)](./feedback/2026-12-17-feedback-rich-tsv-history-grid-and-categories.md)
+- [Screenshot evidence (Dec 17, 2026, 7:43 AM CT)](./feedback/Screenshot%20From%202026-12-17%2007-43-37.png) — `x.com/i/grok` History pull-down with truncated titles, month/day-only dates, and no export controls
+
+## Open-format inventories (no JSON)
+
+- [AI Conversations Inventory CSV](./inventory/ai-conversations-inventory.csv) — verified GrokBot conversation logs
+- [Partial X Grok History CSV (1,860 rows, Sep 27, 2025 to Dec 16, 2026)](./inventory/x-grok-history-2026-12-17-partial.csv) — parsed by Python from a saved `grok.com/history` snapshot, with `#`-prefixed provenance and known limits
