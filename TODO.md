@@ -19,7 +19,7 @@ A checklist, log, and to-do list for Richard Collins's (@RichardKCollin2, The In
 
 ## 2. Active Checklist and Open Items (Plans and Hopes)
 
-- [ ] Review and decide whether to send Dec 20 product feedback covering the `developer.billing.write` wall on X Article drafts and the missing stop/edit control when an accidental Enter sends a message early. Nothing is sent until Richard has seen and approved the exact wording.
+- [x] Sent Dec 20 product feedback (X Article draft billing wall, missing stop/edit control on accidental Enter, open lossless document exchange) at 11:13 AM CST; dated receipt saved in `feedback/2026-12-20-sent-feedback-x-article-draft-billing-wall-chat-ux-and-lossless-exchange.md`.
 - [ ] Check the Dec 21, 2026, 6:00 AM CST automated run, to compare "Galaxy Expansion Limits, Universe Expansion Limits" (from X) side by side with "Galaxy Expansion Limits" (from Gemini) on `richardcollins.org`.
 - [ ] Sketch a clean, open, lossless **Universal Exchange Format** (without depending on CSS, Markdown, or HTML workarounds) so each source (`X`, `Gemini`, `OpenAI`, `Grok`, and others) converts to `UNIVERSAL` and then to any target, with monitoring and exception logs, as worked-out examples.
 - [ ] Build `GPT2XAE` (and converters for other sources) once the universal exchange format is sketched.
