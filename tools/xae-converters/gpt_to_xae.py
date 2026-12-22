@@ -207,7 +207,6 @@ def convert(raw, title="", url="", user_label="Richard wrote:", ai_label="GPT pr
             log.add("no_turns_found", "input", "no speaker labels", "whole input treated as one GPT reply")
             doc.turns.append(core.Turn("ai", ai_label, blocks_from_markdown(raw, log, "reply")))
     doc.turns = [t for t in doc.turns if t.blocks or t.role == "user"]
-    doc.header.set("turns", str(len(doc.turns)))
     return doc
 
 

@@ -4,7 +4,7 @@ Code license: MIT (see LICENSE). Documentation and text license: CC BY 4.0 (see 
 
 These are ordinary, deterministic Python 3 programs that use only the Python standard library. There is nothing to install with pip. Anyone, or any AI that can run Python, can run them directly.
 
-A browser version of the same rules, with nothing to install, is planned for https://richardcollins.org/tools/xae/.
+A browser version of the same rules, with nothing to install, is at https://richardcollins.org/tools/xae/. On Dec 22, 2026 its output was compared with these Python programs on the same four test inputs: the XAE HTML was byte-identical, and the exception log and intermediate record were identical except for the #tool line, which names the tool.
 
 ## Files
 

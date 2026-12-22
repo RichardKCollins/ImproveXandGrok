@@ -182,7 +182,6 @@ def convert(raw, title="", url="", user_label="Richard wrote:", ai_label="AI Mod
     doc.turns = [t for t in turns if t.blocks]
     if not title and fm_title:
         doc.header.set("title", fm_title)
-    doc.header.set("turns", str(len(doc.turns)))
     return doc
 
 
