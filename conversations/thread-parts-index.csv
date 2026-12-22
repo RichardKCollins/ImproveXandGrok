@@ -1,12 +1,12 @@
 # format: TIF-Delimited-Inventory-v0.1
-# title: Complete GrokBot Thread Index (Dec 12 to Dec 20, 2026, 11:00 AM CT)
+# title: Complete GrokBot Thread Index (Dec 12 to Dec 22, 2026, 3:13 PM CT)
 # owner: Richard Collins (The Internet Foundation)
 # license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 # created: 2026-12-18 13:06 America/Chicago
-# source: Parts 1-6 exported from the GrokBot chat record via build_log.py (ordinary Python program; verified 169/169 user messages, 0 gaps, 0 overlaps); Part 7 assembled via build_part7.py from the chat record message index and conversation record (13 user messages; see Part 7 Limitations); Part 8 assembled via build_part8.py from the conversation record (exact Markdown) and the chat record message index (order and times) (16 user messages; see Part 8 Limitations)
+# source: Parts 1-6 exported from the GrokBot chat record via build_log.py (ordinary Python program; verified 169/169 user messages, 0 gaps, 0 overlaps); Part 7 assembled via build_part7.py from the chat record message index and conversation record (13 user messages; see Part 7 Limitations); Part 8 assembled via build_part8.py from the conversation record (exact Markdown) and the chat record message index (order and times) (16 user messages; see Part 8 Limitations); Part 9 assembled via build_part9.py from the exported verbatim Grok Bot session transcript (55 user messages; exact Markdown and line breaks; see Part 9 Limitations)
 # encoding: UTF-8
 # delimiter: comma (RFC 4180 CSV; double-quote escaping)
-# field.1: part | integer | Sequential part number (1 to 8)
+# field.1: part | integer | Sequential part number (1 to 9)
 # field.2: start_ct | string | First message timestamp (America/Chicago)
 # field.3: end_ct | string | Last message timestamp (America/Chicago)
 # field.4: richard_messages | integer | Verified count of messages from Richard Collins
@@ -23,3 +23,4 @@ part,start_ct,end_ct,richard_messages,grokbot_messages,size_bytes,file,title
 6,2026-12-17 10:07,2026-12-18 13:05,12,15,17512,conversations/06-2026-12-17-1007-to-2026-12-18-1305-https-fix-and-stuck-account-export.md,"Part 6: HTTPS fix on richardcollins.org and stuck accounts.x.ai data export (Dec 17 to Dec 18, 2026)"
 7,2026-12-18 13:06,2026-12-19 11:26,13,22,30784,conversations/07-2026-12-18-1306-to-2026-12-19-1126-support-email-article-copying-and-x-articles-critique.md,"Part 7: Support email receipt, X article copying by browser, and how X treats X Articles (Dec 18 to Dec 19, 2026)"
 8,2026-12-19 11:26,2026-12-20 11:12,20,30,40446,conversations/08-2026-12-19-1126-to-2026-12-20-1100-feedback-6am-fix-gemini-article-and-universal-format.md,"Part 8: Dec 19 feedback sent, the 6 AM publisher fix, the Gemini Galaxy Expansion Limits article, and a universal exchange format (Dec 19 to Dec 20, 2026)"
+9,2026-12-20 11:12,2026-12-22 15:13,55,78,181531,conversations/09-2026-12-20-1112-to-2026-12-22-1513-public-links-xae-tools-gemini-perspectives-and-attachment-bug.md,"Part 9: Public shared AI conversation links, the XAE converter tools and Chrome extension, the ""Trying to work with two or more AIs on systemic issues"" perspectives, and the chat attachment bug report (Dec 20 to Dec 22, 2026)"
