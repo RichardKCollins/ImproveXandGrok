@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "XAE Lossless Capture & Converter",
+  "version": "1.0.0",
+  "description": "Capture a Gemini, Google Search AI Mode or ChatGPT conversation from the open tab, copy it for the X Article Editor, and export a lossless #-header check-in bundle. Richard Collins, The Internet Foundation.",
+  "permissions": ["activeTab", "scripting", "clipboardWrite", "downloads", "storage"],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://www.google.com/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "XAE Lossless Capture & Converter"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
