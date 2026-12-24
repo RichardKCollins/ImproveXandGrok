@@ -7,7 +7,7 @@ Build the XAE Lossless Capture & Converter Chrome extension (Manifest V3).
    build with exit code 1 and a loud message.
 2. Compute pinned_manifest.tsv's own sha256 and sha512 and write (or verify)
    src/pinned_manifest_meta.js, a pure JavaScript constants file.
-3. Package release/xae-extension-v1.0.0.zip deterministically from src/
+3. Package release/xae-extension-v1.1.0.zip deterministically from src/
    (sorted file names, fixed timestamps, fixed permissions).
 
 Pure Python 3 standard library only. No JSON is written (Chrome's own
@@ -28,7 +28,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_ROOT = os.path.dirname(HERE)
-EXT_VERSION = "1.0.0"
+EXT_VERSION = "1.1.0"
 VENDOR = {"xae-core.js": os.path.join("src", "vendor", "xae-core.js"),
           "parsers.js": os.path.join("src", "vendor", "parsers.js")}
 ZIP_TIME = (2026, 12, 22, 0, 0, 0)

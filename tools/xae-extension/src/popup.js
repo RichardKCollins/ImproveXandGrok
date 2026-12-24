@@ -1,9 +1,11 @@
-/* popup.js - user-gesture popup for XAE Lossless Capture & Converter, version 1.0.0.
+/* popup.js - user-gesture popup for XAE Lossless Capture & Converter, version 1.1.0.
    - Shows the detected host and selector contract, the pinned manifest.tsv sha256, and the owner field.
    - Capture & Copy for X Article Editor: captures in the active tab, digests raw_dom.html,
      converts locally with the bundled XAECore + XAEParsers, and writes text/html + text/plain to the
      clipboard with ClipboardItem inside this popup's user gesture (plain-text fallback if blocked).
    - Export Lossless Check-In Bundle: downloads the five bundle files into a timestamped folder.
+   - Download Markdown / Copy Markdown (version 1.1.0): runs md-export.js in the active tab and downloads or copies a
+     fuller Markdown export (Full Archive or XAE-Safe) with provenance header and capture notes, under the file name shown.
    No eval, no new Function, no remote code. License: MIT. Richard Collins, The Internet Foundation. */
 (function () {
 "use strict";
@@ -186,4 +188,101 @@
   chrome.storage.local.get({owner: "Richard Collins"}).then(function (v) { $("owner").value = v.owner || "Richard Collins"; });
   checkParity();
   showTab();
+
+  /* ---------------- Markdown export (version 1.1.0) ---------------- */
+  var MX = (typeof XAEMarkdownExport !== "undefined") ? XAEMarkdownExport : null;
+  var mdCache = {};      // mode -> export result, while the popup is open
+  var mdNameEdited = false;
+
+  function mdMode() { return $("md-mode-xae").checked ? "xae" : "archive"; }
+
+  /* Scroll/expand pass (reuses content.js), then read the live DOM with md-export.js inside the tab. */
+  async function runMarkdownExport(mode) {
+    var tab = await activeTab();
+    if (!tab || !tab.id) throw new Error("no active tab");
+    await chrome.scripting.executeScript({target: {tabId: tab.id}, files: ["md-export.js", "selectors.js", "checkin.js", "content.js"]});
+    var res = await chrome.scripting.executeScript({target: {tabId: tab.id}, func: function (m) {
+      var pass = Promise.resolve(null);
+      try {
+        var pick = globalThis.XAESelectors ? globalThis.XAESelectors.contractForUrl(location.href) : null;
+        if (pick && pick.contract && globalThis.XAEContent && globalThis.XAEContent.expandPass) pass = globalThis.XAEContent.expandPass(document, pick.contract, {}).catch(function () { return null; });
+      } catch (e) { pass = Promise.resolve(null); }
+      return pass.then(function (p) {
+        return globalThis.XAEMarkdownExport.exportDocument({document: document, url: location.href, mode: m, via: "Chrome extension"}).then(function (r) {
+          return {markdown: r.markdown, filename: r.filename, platform: r.platform, title: r.title, userTurns: r.userTurns,
+            assistantTurns: r.assistantTurns, sha256: r.sha256, sha512: r.sha512, counts: r.counts, warnings: r.warnings, pass: p};
+        });
+      });
+    }, args: [mode]});
+    if (!res || !res[0] || !res[0].result) throw new Error("the Markdown export returned no result (the page may block extension scripts)");
+    return res[0].result;
+  }
+
+  function mdSummary(r, extra) {
+    var c = r.counts || {};
+    var lines = [
+      "Markdown export (" + (mdMode() === "xae" ? "XAE-Safe" : "Full Archive") + ")",
+      "platform: " + r.platform + "   title: " + r.title,
+      "user turns: " + r.userTurns + "   assistant turns: " + r.assistantTurns,
+      "code blocks: " + c.code_blocks + "   tables: " + ((c.tables || 0) + (c.table_lists || 0)) + "   links: " + c.links + "   images: " + c.images,
+      "body sha256: " + r.sha256
+    ];
+    (r.warnings || []).forEach(function (w) { lines.push("  - " + w); });
+    if (extra) lines.push(extra);
+    lines.push("Open the end of the .md file to read the full capture notes.");
+    return lines.join("\n");
+  }
+
+  async function mdGet(mode) {
+    setResult("Reading the conversation from the page...");
+    var r = await runMarkdownExport(mode);
+    mdCache[mode] = r;
+    if (!mdNameEdited || !$("md-filename").value.trim()) { $("md-filename").value = mode === "xae" ? r.filename.replace(/\.md$/, "-xae.md") : r.filename; }
+    return r;
+  }
+
+  $("md-filename").addEventListener("input", function () { mdNameEdited = true; });
+
+  ["md-mode-archive", "md-mode-xae"].forEach(function (id) {
+    $(id).addEventListener("change", function () {
+      var mode = mdMode();
+      if (!mdNameEdited && mdCache[mode]) $("md-filename").value = mode === "xae" ? mdCache[mode].filename.replace(/\.md$/, "-xae.md") : mdCache[mode].filename;
+      else if (!mdNameEdited && $("md-filename").value) {
+        var v = $("md-filename").value;
+        $("md-filename").value = mode === "xae" ? v.replace(/(-xae)?\.md$/, "-xae.md") : v.replace(/-xae\.md$/, ".md");
+      }
+    });
+  });
+
+  $("download-md").addEventListener("click", async function () {
+    try {
+      var mode = mdMode();
+      var r = await mdGet(mode);
+      var name = MX ? MX.cleanFilename($("md-filename").value, r.filename) : ($("md-filename").value || r.filename);
+      $("md-filename").value = name;
+      await downloadText(r.markdown, "text/markdown", name);
+      setResult(mdSummary(r, "downloaded: Downloads/" + name), "ok");
+    } catch (e) { setResult("Markdown download failed: " + (e && e.message ? e.message : e), "bad"); }
+  });
+
+  $("copy-md").addEventListener("click", async function () {
+    try {
+      var r = await mdGet(mdMode());
+      await navigator.clipboard.writeText(r.markdown);
+      setResult(mdSummary(r, "copied the Markdown to the clipboard"), "ok");
+    } catch (e) { setResult("Markdown copy failed: " + (e && e.message ? e.message : e), "bad"); }
+  });
+
+  /* Suggest a file name from the tab title when the popup opens. This only reads the tab title and URL;
+     it does not run anything in the page. The name is replaced by the conversation title after the first export. */
+  (async function () {
+    try {
+      var tab = await activeTab();
+      if (!tab || !MX || $("md-filename").value.trim()) return;
+      var plat = MX.detectPlatform(tab.url || "", null);
+      var t = String(tab.title || "").replace(/\s*[\-\u2013|]\s*(Google Gemini|Gemini|ChatGPT|Grok|Google Search|Google)\s*$/i, "");
+      $("md-filename").value = MX.defaultFilename(t, plat, MX.timeInfo(new Date()).date);
+    } catch (e) { /* the name is filled after the export */ }
+  })();
+
 })();

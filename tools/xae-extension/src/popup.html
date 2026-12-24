@@ -21,7 +21,7 @@
 </style>
 </head>
 <body>
-<h1>XAE Lossless Capture &amp; Converter <span class="note">version 1.0.0</span></h1>
+<h1>XAE Lossless Capture &amp; Converter <span class="note">version 1.1.0</span></h1>
 <dl>
   <dt>Active tab</dt><dd id="tab-url">(checking...)</dd>
   <dt>Detected host and selector contract</dt><dd id="host-info">(checking...)</dd>
@@ -33,7 +33,15 @@
   <button type="button" class="primary" id="capture-copy">Capture &amp; Copy for X Article Editor</button>
   <button type="button" id="export-bundle">Export Lossless Check-In Bundle</button>
 </p>
-<pre id="result" role="status">Ready. Open a Gemini, Google Search AI Mode or ChatGPT conversation tab, then press a button.</pre>
+<fieldset style="border:1px solid #bbb;border-radius:6px;margin:10px 0;padding:8px 10px;">
+<legend style="font-weight:600;">Download conversation as Markdown</legend>
+<p style="margin:4px 0;"><label><input type="radio" name="md-mode" id="md-mode-archive" value="archive" checked> Full Archive Markdown</label> (tables kept; for your archive, GitHub, or uploading to another AI)<br>
+<label><input type="radio" name="md-mode" id="md-mode-xae" value="xae"> XAE-Safe Markdown</label> (tables rewritten as lists, for pasting into X Article Editor)</p>
+<p style="margin:4px 0;"><label for="md-filename">File name:</label><br><input type="text" id="md-filename" style="width:96%;" placeholder="(filled in after reading the conversation)"></p>
+<p style="margin:4px 0;"><button type="button" class="primary" id="download-md">Download Markdown</button> <button type="button" id="copy-md">Copy Markdown</button></p>
+<p class="note" style="margin:4px 0;">Works on Google Search AI Mode, Gemini, ChatGPT, Grok (grok.com and x.com/i/grok), and any other page (generic fallback). The file has a provenance header, the cleaned conversation, and capture notes with counts and warnings.</p>
+</fieldset>
+<pre id="result" role="status">Ready. Open a Gemini, Google Search AI Mode, ChatGPT or Grok conversation tab, then press a button.</pre>
 <p class="note">Capture reads the conversation straight from the page (no AI tokens, no rewriting). If the page markup does not match the versioned selector contract, the capture fails loudly and the exceptions are recorded; it never falls back to prose scraping. The check-in bundle holds checkin.tsv, exceptions.tsv, raw_dom.html, xae_paste.html and xae_paste.txt (UTF-8, no JSON).</p>
 <ul class="note">
   <li><a href="https://richardcollins.org/tools/xae/" target="_blank" rel="noopener">https://richardcollins.org/tools/xae/</a></li>
@@ -41,6 +49,7 @@
 </ul>
 <script src="vendor/xae-core.js"></script>
 <script src="vendor/parsers.js"></script>
+<script src="md-export.js"></script>
 <script src="selectors.js"></script>
 <script src="checkin.js"></script>
 <script src="pinned_manifest_meta.js"></script>
