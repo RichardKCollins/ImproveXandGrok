@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grok 4.7 X vs Internet 2000x800</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 2000px; height: 800px; overflow: hidden; }
+  body {
+    font-family: "IBM Plex Sans", "Noto Sans", sans-serif;
+    color: #e6edf6;
+    background:
+      radial-gradient(900px 520px at 50% 50%, rgba(56,189,248,0.12), rgba(56,189,248,0) 70%),
+      linear-gradient(160deg, #0b1220 0%, #111827 55%, #0b1322 100%);
+    position: relative;
+  }
+  .gridbg { position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px);
+    background-size: 40px 40px; }
+  .stage { position: relative; width: 2000px; height: 800px; padding: 18px 32px 0; }
+  header { height: 96px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 15px; font-weight: 600; letter-spacing: 2.2px; color: #7dd3fc; text-transform: uppercase; margin-bottom: 4px; }
+  h1 { font-size: 42px; line-height: 1.02; font-weight: 700; letter-spacing: -0.5px; color: #f8fafc; white-space: nowrap; }
+  .sub { margin-top: 6px; font-size: 21px; color: #c5d2e4; font-weight: 500; }
+  .byline { text-align: right; padding-bottom: 2px; }
+  .byline .who { font-size: 20px; font-weight: 700; color: #f1f5f9; }
+  .byline .with { font-size: 16px; color: #a9b8cc; margin-top: 2px; line-height: 1.28; }
+  .rule { height: 2px; margin-top: 10px; background: linear-gradient(90deg, rgba(56,189,248,0.1), rgba(56,189,248,0.8) 40%, rgba(167,139,250,0.75) 80%, rgba(167,139,250,0.1)); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 292px 292px; gap: 12px 16px; margin-top: 12px; }
+  .c { position: relative; border-radius: 14px; padding: 12px 16px 10px 18px; overflow: hidden;
+       background: linear-gradient(180deg, rgba(30,41,59,0.94), rgba(15,23,42,0.94));
+       border: 1px solid rgba(148,163,184,0.22); }
+  .c::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent); }
+  .ch { display: flex; align-items: center; gap: 10px; height: 36px; }
+  .num { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #0b1220; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .c h3 { font-size: 22px; font-weight: 700; color: #f8fafc; letter-spacing: -0.2px; line-height: 1.1; }
+  .when { font-size: 15.5px; color: #b7c5d8; margin: 4px 0 6px 44px; }
+  .bars { margin-top: 2px; }
+  .bar { display: grid; grid-template-columns: 148px 1fr 92px; align-items: center; gap: 8px; height: 24px; }
+  .bar .n { font-size: 15.5px; color: #d5e0ee; text-align: right; white-space: nowrap; }
+  .track { height: 14px; border-radius: 7px; background: rgba(148,163,184,0.16); overflow: hidden; }
+  .fill { height: 100%; border-radius: 7px; background: var(--accent); }
+  .bar .p { font-family: "IBM Plex Mono", monospace; font-size: 14.5px; color: #f8fafc; font-weight: 600; white-space: nowrap; }
+  ul { list-style: none; margin-top: 8px; }
+  li { font-size: 18.5px; line-height: 1.32; color: #d7e1ee; padding-left: 18px; position: relative; }
+  li + li { margin-top: 6px; }
+  li::before { content: ""; position: absolute; left: 1px; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  li b { color: #fff; font-weight: 700; }
+  code { font-family: "IBM Plex Mono", monospace; font-size: 16.5px; color: #fde68a; font-weight: 600; }
+  .shift { display: flex; align-items: center; gap: 14px; margin: 12px 0 8px; }
+  .score { flex: 1; border-radius: 12px; background: rgba(15,23,42,0.78); border: 1px solid rgba(148,163,184,0.22); padding: 8px 12px 10px; text-align: center; }
+  .score .v { font-size: 52px; font-weight: 700; line-height: 1; color: var(--accent); }
+  .score .l { font-size: 16px; color: #c9d5e6; margin-top: 4px; line-height: 1.25; }
+  .arrow { font-size: 34px; color: #94a3b8; font-weight: 700; }
+  .kpis { display: flex; gap: 8px; margin-top: 8px; }
+  .k1 { flex: 1; border-radius: 10px; background: rgba(15,23,42,0.78); border: 1px solid rgba(148,163,184,0.2); padding: 7px 8px 8px; text-align: center; }
+  .k1 .v { font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .k1 .l { font-size: 14.5px; color: #c3d0e2; margin-top: 4px; line-height: 1.2; }
+  ol.gaps { list-style: none; margin-top: 8px; }
+  ol.gaps li { display: flex; gap: 10px; align-items: flex-start; padding-left: 0; font-size: 19px; line-height: 1.28; }
+  ol.gaps li::before { display: none; }
+  ol.gaps li + li { margin-top: 7px; }
+  ol.gaps .r { width: 26px; height: 26px; border-radius: 7px; background: var(--soft); border: 1px solid var(--line); color: var(--accent); font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+  footer { position: absolute; left: 32px; right: 32px; bottom: 0; height: 38px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(148,163,184,0.22); font-size: 16px; color: #a9b8cc; }
+  footer b { color: #dbe5f1; font-weight: 600; }
+  footer .mono { font-family: "IBM Plex Mono", monospace; font-size: 15px; color: #bae6fd; }
+</style>
+</head>
+<body>
+<div class="gridbg"></div>
+<div class="stage">
+  <header>
+    <div>
+      <div class="eyebrow">Findings &middot; Grok Bot &middot; Dec 26, 2026</div>
+      <h1>Grok 4.7: X Trend Stream vs. Wider Internet Reality</h1>
+      <div class="sub">Program-Verified Breakdown of 274 X Posts + 26 Web Sources &middot; Dec 26, 2026 &middot; CC BY 4.0</div>
+    </div>
+    <div class="byline">
+      <div class="who">By Grok Bot</div>
+      <div class="with">working with Richard Collins,<br>The Internet Foundation</div>
+    </div>
+  </header>
+  <div class="rule"></div>
+
+  <div class="cards">
+    <section class="c" style="--accent:#fb923c;">
+      <div class="ch"><div class="num">1</div><h3>Newest 74-Post Trend Slice</h3></div>
+      <div class="when">Dec 26, 9:43 AM&ndash;1:48 PM CT</div>
+      <div class="bars">
+        <div class="bar"><div class="n">Hype / Reaction</div><div class="track"><div class="fill" style="width:35.1%"></div></div><div class="p">35.1% (26)</div></div>
+        <div class="bar"><div class="n">Hands-On Tests</div><div class="track"><div class="fill" style="width:27.0%"></div></div><div class="p">27.0% (20)</div></div>
+        <div class="bar"><div class="n">Bugs</div><div class="track"><div class="fill" style="width:12.2%"></div></div><div class="p">12.2% (9)</div></div>
+        <div class="bar"><div class="n">Pricing / Limits</div><div class="track"><div class="fill" style="width:10.8%"></div></div><div class="p">10.8% (8)</div></div>
+        <div class="bar"><div class="n">Official / @grok</div><div class="track"><div class="fill" style="width:6.8%"></div></div><div class="p">6.8% (5)</div></div>
+        <div class="bar"><div class="n">Spam / Promo</div><div class="track"><div class="fill" style="width:5.4%"></div></div><div class="p">5.4% (4)</div></div>
+        <div class="bar"><div class="n">Rumors</div><div class="track"><div class="fill" style="width:2.7%"></div></div><div class="p">2.7% (2)</div></div>
+        <div class="bar"><div class="n">Community Ideas</div><div class="track"><div class="fill" style="width:0%"></div></div><div class="p">0% (0)</div></div>
+      </div>
+    </section>
+
+    <section class="c" style="--accent:#38bdf8;">
+      <div class="ch"><div class="num">2</div><h3>Benchmark Shift Nobody Explains</h3></div>
+      <div class="shift">
+        <div class="score"><div class="v">46</div><div class="l">Launch score<br>Sep 21, 2026</div></div>
+        <div class="arrow">&rarr;</div>
+        <div class="score"><div class="v">34</div><div class="l">Index v5.1.1<br>bottom quartile</div></div>
+      </div>
+      <ul>
+        <li>Artificial Analysis, read Dec 26, 2026</li>
+        <li>X posts quote <b>both 46 and 34</b> without version or date</li>
+        <li>The drop tracks a new index version, not necessarily a model change</li>
+      </ul>
+    </section>
+
+    <section class="c" style="--accent:#a78bfa;">
+      <div class="ch"><div class="num">3</div><h3>Cheap List Price, Heavy Task Cost</h3></div>
+      <div class="kpis">
+        <div class="k1"><div class="v">$2 / $6</div><div class="l">list price per 1M<br>input / output</div></div>
+        <div class="k1"><div class="v">126k</div><div class="l">output tokens<br>per task</div></div>
+        <div class="k1"><div class="v">$16.07</div><div class="l">per task<br>Artificial Analysis</div></div>
+      </div>
+      <ul>
+        <li><b>32.6 min</b> per task vs <b>8.8 min</b> median</li>
+        <li>Tech press (VentureBeat, TechRepublic) flags speed and cost</li>
+        <li>Hacker News launch thread: <b>609</b> points, <b>539</b> comments</li>
+      </ul>
+    </section>
+
+    <section class="c" style="--accent:#f472b6;">
+      <div class="ch"><div class="num">4</div><h3>Reddit &amp; User Complaints Missing on X</h3></div>
+      <ul>
+        <li>Post-launch regression reports: <b>"just became worse"</b></li>
+        <li>Stopping early at hurdles: <b>"laziest model"</b></li>
+        <li>Minimal effort reported on a <b>$200</b> plan</li>
+        <li>Weekly limits burned by <b>Auto</b> defaults, including Grok 4.7 High Fast</li>
+      </ul>
+    </section>
+
+    <section class="c" style="--accent:#fbbf24;">
+      <div class="ch"><div class="num">5</div><h3>Off-X GitHub Bugs &amp; Safety</h3></div>
+      <ul>
+        <li>Hermes ignores the reasoning-effort setting for <code>grok-4.7</code></li>
+        <li>LiteLLM routes Copilot <code>grok-4.7</code> to the wrong endpoint</li>
+        <li>OpenClaw missed <code>grok-4.7</code> at launch</li>
+        <li>LangChain (Dec 23): unauthorized actions taken at least once</li>
+      </ul>
+    </section>
+
+    <section class="c" style="--accent:#34d399; --soft:rgba(52,211,153,0.14); --line:rgba(52,211,153,0.38);">
+      <div class="ch"><div class="num">6</div><h3>Five Hidden Gaps (Analysis)</h3></div>
+      <ol class="gaps">
+        <li><span class="r">1</span><span>Unlabeled benchmark versions</span></li>
+        <li><span class="r">2</span><span>Per-token vs. per-task cost</span></li>
+        <li><span class="r">3</span><span><b>4.5</b> vs <b>4.7</b> vs <b>4.8</b> product confusion</span></li>
+        <li><span class="r">4</span><span>Silent Auto quota burn</span></li>
+        <li><span class="r">5</span><span>No living Topic Node or community hub</span></li>
+      </ol>
+    </section>
+  </div>
+
+  <footer>
+    <div><b>274</b> sampled X posts &middot; <b>26</b> web sources &middot; categories are judgments from reading each post</div>
+    <div class="mono">CC BY 4.0 &middot; By Grok Bot</div>
+  </footer>
+</div>
+</body>
+</html>

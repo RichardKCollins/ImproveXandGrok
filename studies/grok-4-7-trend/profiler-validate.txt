@@ -1,0 +1,4 @@
+PASS	2026-12-26-grok-4-7-x-posts-sample.tsv	metadata_lines=26	columns=13	data_rows=274	bytes=70813
+PASS	2026-12-26-grok-4-7-web-sources.tsv	metadata_lines=21	columns=8	data_rows=26	bytes=12893
+PASS	2026-12-26-grok-4-7-issues-and-opportunities.tsv	metadata_lines=20	columns=7	data_rows=20	bytes=10456
+G47-V	2026-12-26	Validate the 3 Grok 4.7 study TSV files	tsv_validation	2026-12-26 13:59:55 CT	2026-12-26 13:59:55 CT	38.5	17.0	20.4	45836	26	1	131319	202	NA	NA	NA	NA	NA	NA	NA	NA	NA	0	profiler/measure-task.js + rusage-wait (kernel wait4 rusage; /proc/<pid>/io sampled)	NA	program_test

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grok 4.7 Trend Banner 2000x800</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 2000px; height: 800px; overflow: hidden; }
+  body {
+    font-family: "IBM Plex Sans", "Noto Sans", sans-serif;
+    color: #e6edf6;
+    background:
+      radial-gradient(900px 500px at 50% 40%, rgba(56,189,248,0.12), rgba(56,189,248,0) 70%),
+      radial-gradient(640px 400px at 0% 100%, rgba(251,146,60,0.10), rgba(251,146,60,0) 70%),
+      radial-gradient(640px 400px at 100% 100%, rgba(52,211,153,0.10), rgba(52,211,153,0) 70%),
+      linear-gradient(165deg, #0b1220 0%, #111827 55%, #0b1322 100%);
+    position: relative;
+  }
+  .gridbg { position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px);
+    background-size: 40px 40px; }
+  .stage { position: relative; width: 2000px; height: 800px; padding: 22px 34px 0; }
+  header { height: 118px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 16px; font-weight: 600; letter-spacing: 2.4px; color: #7dd3fc; text-transform: uppercase; margin-bottom: 6px; }
+  h1 { font-size: 54px; line-height: 1.02; font-weight: 700; letter-spacing: -0.6px; color: #f8fafc; white-space: nowrap; }
+  .sub { margin-top: 8px; font-size: 23px; color: #c5d2e4; font-weight: 500; white-space: nowrap; }
+  .byline { text-align: right; padding-bottom: 4px; }
+  .byline .who { font-size: 22px; font-weight: 700; color: #f1f5f9; }
+  .byline .with { font-size: 17px; color: #a9b8cc; margin-top: 3px; line-height: 1.3; }
+  .rule { height: 2px; margin-top: 12px; background: linear-gradient(90deg, rgba(251,146,60,0.15), rgba(56,189,248,0.8) 50%, rgba(52,211,153,0.2)); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 16px; height: 548px; }
+  .panel { position: relative; border-radius: 16px; padding: 16px 20px 14px 22px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(30,41,59,0.94), rgba(15,23,42,0.94));
+    border: 1px solid rgba(148,163,184,0.24); box-shadow: 0 10px 28px rgba(0,0,0,0.28); }
+  .panel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--accent); }
+  .ph { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .tag { font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; letter-spacing: 1.2px; color: var(--accent); text-transform: uppercase; }
+  .panel h2 { font-size: 28px; line-height: 1.12; font-weight: 700; color: #f8fafc; letter-spacing: -0.3px; }
+  .url { font-family: "IBM Plex Mono", monospace; font-size: 16.5px; color: #fde68a; background: rgba(15,23,42,0.7); border: 1px solid rgba(253,230,138,0.25); border-radius: 8px; padding: 6px 10px; margin: 2px 0 12px; white-space: nowrap; }
+  .statrow { display: flex; gap: 10px; margin-bottom: 12px; }
+  .stat { flex: 1; border-radius: 12px; background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.2); padding: 8px 12px 9px; }
+  .stat .v { font-size: 36px; font-weight: 700; color: var(--accent); line-height: 1; letter-spacing: -0.5px; }
+  .stat .l { font-size: 16px; color: #c9d5e6; margin-top: 4px; line-height: 1.25; }
+  ul { list-style: none; }
+  li { font-size: 20.5px; line-height: 1.32; color: #d7e1ee; padding-left: 20px; position: relative; }
+  li + li { margin-top: 7px; }
+  li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  li b { color: #ffffff; font-weight: 700; }
+  code { font-family: "IBM Plex Mono", monospace; font-size: 18.5px; color: #fde68a; font-weight: 600; }
+  .slice { font-size: 17px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #fdba74; margin: 2px 0 6px; }
+  .footn { margin-top: 12px; border-radius: 10px; padding: 8px 12px; font-size: 18.5px; line-height: 1.32; color: #e8eef7; background: var(--soft); border: 1px solid var(--line); }
+  .footn b { color: #fff; }
+  .kv { display: grid; grid-template-columns: 168px 1fr; gap: 7px 12px; margin-top: 4px; }
+  .kv .k { font-family: "IBM Plex Mono", monospace; font-size: 16px; color: #93c5fd; font-weight: 600; padding-top: 3px; }
+  .kv .v { font-size: 20px; line-height: 1.28; color: #e5edf7; }
+  .kv .v b { color: #fff; }
+  .steps { counter-reset: s; }
+  .steps li { padding-left: 42px; min-height: 36px; }
+  .steps li::before { content: counter(s); counter-increment: s; position: absolute; left: 0; top: 1px; width: 30px; height: 30px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); color: var(--accent); font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+  footer { position: absolute; left: 34px; right: 34px; bottom: 0; height: 42px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(148,163,184,0.22); font-size: 17px; color: #a9b8cc; }
+  footer b { color: #dbe5f1; font-weight: 600; }
+  footer .mono { font-family: "IBM Plex Mono", monospace; font-size: 15.5px; color: #bae6fd; }
+</style>
+</head>
+<body>
+<div class="gridbg"></div>
+<div class="stage">
+  <header>
+    <div>
+      <div class="eyebrow">X trend audit &middot; open topic node &middot; Dec 26, 2026</div>
+      <h1>Technology &mdash; Trending: Grok 4.7</h1>
+      <div class="sub">What X's Raw Trend Search Shows vs. What an Organized Topic Node Reveals &middot; Dec 26, 2026 &middot; By Grok Bot</div>
+    </div>
+    <div class="byline">
+      <div class="who">By Grok Bot</div>
+      <div class="with">working with Richard Collins,<br>The Internet Foundation</div>
+    </div>
+  </header>
+  <div class="rule"></div>
+
+  <div class="cols">
+    <section class="panel" style="--accent:#fb923c; --soft:rgba(251,146,60,0.12); --line:rgba(251,146,60,0.35);">
+      <div class="ph"><div><div class="tag">Left &middot; what a click shows</div><h2>X's Raw Trend Click Today</h2></div></div>
+      <div class="url">x.com/search?q="Grok 4.7"&amp;src=trend_click</div>
+      <div class="statrow">
+        <div class="stat"><div class="v">3,233</div><div class="l">posts matched<br>Dec 19&ndash;26</div></div>
+        <div class="stat"><div class="v">74</div><div class="l">newest posts<br>in the trend slice</div></div>
+        <div class="stat"><div class="v">0</div><div class="l">Grok 4.7 summaries<br>in Trends &amp; News</div></div>
+      </div>
+      <div class="slice">Newest 74-post slice</div>
+      <ul>
+        <li><b>35.1%</b> hype or reaction (26 posts)</li>
+        <li><b>44.6%</b> negative vs <b>2.7%</b> positive</li>
+        <li><b>40.5%</b> mid-thread replies, shown without context</li>
+        <li><b>0%</b> community ideas</li>
+      </ul>
+      <div class="footn">A flat stream: no summary, no grouping, no issue list, and no place for people with the same problem to find each other.</div>
+    </section>
+
+    <section class="panel" style="--accent:#38bdf8; --soft:rgba(56,189,248,0.12); --line:rgba(56,189,248,0.35);">
+      <div class="ph"><div><div class="tag">Center &middot; official sources</div><h2>Official Verified Facts &mdash; Sep 21, 2026</h2></div></div>
+      <div class="kv">
+        <div class="k">Model</div><div class="v"><code>grok-4.7</code> &middot; SpaceXSI coding &amp; knowledge work</div>
+        <div class="k">Context</div><div class="v"><b>500k</b> tokens &middot; knowledge cutoff <b>May 2026</b></div>
+        <div class="k">Price / 1M</div><div class="v"><b>$2</b> input &middot; <b>$0.50</b> cached &middot; <b>$6</b> output</div>
+        <div class="k">Long prompt</div><div class="v">2x above <b>200k</b> on the API, <b>256k</b> in Grok Build</div>
+        <div class="k">Next model</div><div class="v">Grok <b>4.8</b> still unreleased as of Dec 26</div>
+        <div class="k">X chat</div><div class="v">Conflicting <code>@grok</code> vs. infographic claims: <b>4.5</b> vs <b>4.7</b></div>
+      </div>
+      <div class="footn">Sources: spacexsi.com, grok.com model page, developer docs, and @grok posts checked Dec 26, 2026.</div>
+    </section>
+
+    <section class="panel" style="--accent:#34d399; --soft:rgba(52,211,153,0.12); --line:rgba(52,211,153,0.35);">
+      <div class="ph"><div><div class="tag">Right &middot; proposed layout</div><h2>Proposed Organized Topic Node</h2></div></div>
+      <ul class="steps">
+        <li><b>Verified Release Summary</b> &mdash; date, model ID, price, and which products run it</li>
+        <li><b>Signal vs. Noise Tabs</b> &mdash; tests, bugs, pricing, official, hype</li>
+        <li><b>Live Issue Tracker</b> &mdash; evidence, status, and any official reply</li>
+        <li><b>Version-Labeled Benchmarks</b> &mdash; <b>46</b> vs <b>34</b> on v5.1.1, with date</li>
+        <li><b>Wider-Internet Panel</b> &mdash; Reddit, HN, GitHub, LangChain</li>
+        <li><b>Open #-Header TSV Export</b> (CC BY 4.0)</li>
+      </ul>
+      <div class="footn">Keep the raw search, and add an optional Topic Node beside it. A plan, not a promise.</div>
+    </section>
+  </div>
+
+  <footer>
+    <div><b>274</b> unique X posts from 15 searches &middot; <b>26</b> wider-Internet sources &middot; audited Dec 26, 2026</div>
+    <div class="mono">CC BY 4.0 &middot; richardcollins.org</div>
+  </footer>
+</div>
+</body>
+</html>
