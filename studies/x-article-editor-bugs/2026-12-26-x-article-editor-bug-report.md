@@ -158,7 +158,45 @@ Each failure mode is listed separately below.
 - Improvement Node issues registry (issues I052, I053 and I054 are from this incident): https://github.com/RichardKCollins/ImproveXandGrok/blob/main/improvement-node/data/issues-registry.tsv
 - Improvement Node folder: https://github.com/RichardKCollins/ImproveXandGrok/tree/main/improvement-node
 - Full source article: https://richardcollins.org/articles/turning-raw-site-lists-into-verified-indexes-50-real-time-earth-sites/
+- Published X Article using the workaround (5:02–5:29 PM CT): https://x.com/RichardKCollin2/status/2136962609404420369
+- Conversation log for 4:44 PM to 5:29 PM CT (Part 14): https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/14-2026-12-26-1644-to-1729-xae-bisection-silent-paste-rejection-published-workaround-and-log-everything.md
 
 ## Privacy note
 
 The signed-in draft HTML that Richard saved (about 1.3 MB) is not in this repository. Only the counts and public domain names above were taken from it. The screenshot shows only the public article page, the browser tabs and bookmarks bar, and X's public sidebar.
+
+## 5:02–5:29 PM CT Update: Live Bisection, Silent Paste Rejection, Cursor/Selection Loss, and Published Workaround
+
+Added Saturday, December 26, 2026, about 5:35 PM CT, from Richard Collins's own editing between 5:02 PM and 5:29 PM CT and from browser checks of the published article. The conversation is logged in Part 14: https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/14-2026-12-26-1644-to-1729-xae-bisection-silent-paste-rejection-published-workaround-and-log-everything.md
+
+### 9. Silent paste rejection of the URL-heavy 50-site directory section
+
+- What Richard did: at 5:02 PM CT he started a fresh X Article Editor draft (draft 2136959014659661824; the draft address is a signed-in editor page, so it is not linked here) and copied and pasted the article section by section, checking the preview each time.
+- What previewed cleanly: everything down through Image 2 and its caption. In Richard's screenshot of that preview, X Article Editor had auto-linked `@Jara2426`, `aqicn.org`, `waqi.info`, `emsc-csem.org` and `seismicportal.eu`, even inside the image caption.
+- What failed: the moment he pasted the next section, the 50-site directory packed with URLs and domain names, X Article Editor silently rejected the paste. Richard's words: "IT DID NOT ACCEPT the paste with many urls but did not give an error message."
+- Error message: none.
+- Why it matters: this pins the failure to the URL-heavy section, which fits the earlier cut-off right after "Image 2" (failure mode 3) and the later blank publish (failure mode 1). It is still not proven that the link count is the cause.
+- Registry issue: I055.
+
+### 10. Disappearing cursor and flaky text selection while editing
+
+- What happened: while Richard was editing the outline in X Article Editor, the editor repeatedly erased his cursor, and selecting text was flaky and unreliable, so he could not get select, copy and paste to work.
+- Richard's words (5:16 PM CT): "but I could not get the select copy and paste to work because X article editor is erasing my cursor and selection is flakey"
+- Registry issue: I056.
+
+### 11. Plain-text list paste corruption
+
+- What happened: at 5:17 PM CT Grok Bot gave Richard a URL-free outline of the missing sections, with plain hyphen bullets. After he pasted it, a browser check at 5:26 PM CT found these changes:
+  - The closing `)` was dropped on the last bullet of four separate lists, leaving `(8 sites`, `(7 sites`, `(1 aurora forecast page down for maintenance` and `(5 sites`.
+  - A stray `•` was left right after `Transport, Energy, Internet, and Radio (10 sites)`.
+  - Under "By Performance and Reliability", the fourth item ("Blocked, challenged, broken, or unreachable…") was pushed out of its bullet list and shown as a plain paragraph below the first three bullets.
+  - The six "Recommendations for This List and for Future Lists" items were shown as plain paragraphs instead of bullets.
+  - The two "Backing" paragraphs ("Backing matters for two reasons…" and "We did not find published budgets…") appeared right after "Recommendations" instead of under "By Size of Backing and Funding".
+- Error message: none.
+- Registry issue: I057.
+
+### Working published workaround
+
+- What Richard did: he removed the 50-site URL directory from the X Article and put a short pointer in its place, linking to https://richardcollins.org/, where the full directory is published. He then added the URL-free outline of the missing sections.
+- Result: the article published cleanly and is public at https://x.com/RichardKCollin2/status/2136962609404420369. A browser check at 5:26 PM CT found it showing a 10 min read, with the cover image, both inline charts and their captions, and the clickable `https://richardcollins.org` link intact, and all six outline sections present.
+- Limit of the workaround: the full 50-site directory with its links is not in the X Article. Readers follow the link to richardcollins.org to see it. The small list glitches in failure mode 11 remain on the published page.

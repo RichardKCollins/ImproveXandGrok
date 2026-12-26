@@ -48,6 +48,10 @@ A checklist, log, and to-do list for Richard Collins's (@RichardKCollin2, The In
 
 - [x] Dec 26, 2026, about 4:45 PM CT: at Richard's request ("Better update everything in this conversation github now."), archived Part 13 of the Grok Bot conversation, from Grok Bot's reply of Dec 26, 2026, 6:00 AM CT through Richard's message of Dec 26, 2026, 4:44 PM CT (61 messages from Richard, including 4 attachment-only messages, and 106 from Grok Bot, including 1 question card; 378 of Richard's messages archived across Parts 1–13): [Part 13 conversation log](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/13-2026-12-26-0600-to-1644-improvement-node-grok-4-7-50-site-audit-xae-bugs-and-read-only-sharing.md) and [Part 13 X Article Editor copy](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/x-article/13-2026-12-26-0600-to-1644-improvement-node-grok-4-7-50-site-audit-xae-bugs-and-read-only-sharing.md). The saved signed-in X Article Editor draft HTML that Richard attached is not published; only the public sanitized audit TSV is referenced.
 
+- [x] Dec 26, 2026, 5:02 PM to 5:29 PM CT: Richard bisected the 50-site article section by section in a fresh X Article Editor draft. Everything down through Image 2 and its caption previewed cleanly, and pasting the URL-heavy 50-site directory section was silently rejected with no error message. He then published a workaround that replaces the 50-site URL directory with a short pointer to https://richardcollins.org/ and adds a URL-free outline of the missing sections: [Turning Raw Site Lists into Verified Indexes, published X Article](https://x.com/RichardKCollin2/status/2136962609404420369). Browser checks found the cover image, both inline charts, and the clickable https://richardcollins.org link intact. While editing, X Article Editor kept erasing his cursor and made selection flaky, and the pasted outline lost closing parentheses and list formatting in places.
+
+- [x] Dec 26, 2026, about 5:35 PM CT: at Richard's request ("log everything", 5:29 PM CT), archived Part 14 of the Grok Bot conversation, from Grok Bot's reply of Dec 26, 2026, 4:44 PM CT through Richard's message of Dec 26, 2026, 5:29 PM CT (10 messages from Richard and 16 from Grok Bot; 388 of Richard's messages archived across Parts 1–14): [Part 14 conversation log](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/14-2026-12-26-1644-to-1729-xae-bisection-silent-paste-rejection-published-workaround-and-log-everything.md) and [Part 14 X Article Editor copy](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/x-article/14-2026-12-26-1644-to-1729-xae-bisection-silent-paste-rejection-published-workaround-and-log-everything.md). Added the section "5:02–5:29 PM CT Update: Live Bisection, Silent Paste Rejection, Cursor/Selection Loss, and Published Workaround" to the [X Article Editor bug report](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/studies/x-article-editor-bugs/2026-12-26-x-article-editor-bug-report.md), and recorded three new verified X Article Editor issues in the registry, which now holds 57 issues (I001–I057): I055, silent paste rejection of a URL-heavy section with no error message; I056, disappearing cursor and flaky text selection while editing; I057, dropped closing parentheses and list corruption when a plain-text outline is pasted. The viewer improvement-node/index.html was rebuilt with the updated registry.
+
 ## 2. Active Checklist and Open Items (Plans and Hopes)
 
 - [x] Sent Dec 20 product feedback (X Article draft billing wall, missing stop/edit control on accidental Enter, open lossless document exchange) at 11:13 AM CST; dated receipt saved in `feedback/2026-12-20-sent-feedback-x-article-draft-billing-wall-chat-ux-and-lossless-exchange.md`.
@@ -70,13 +74,13 @@ On Dec 26, 2026, Richard Collins asked: "Yes record everything and keep track of
 
 Registry: [improvement-node/data/issues-registry.tsv](improvement-node/data/issues-registry.tsv). Viewer: [improvement-node/index.html](improvement-node/index.html).
 
-Total issues in the registry: 54 (I001–I054), all verified on Dec 26, 2026.
+Total issues in the registry: 57 (I001–I057), all verified on Dec 26, 2026.
 
 The registry has no category column, and its 10-column schema was kept unchanged. Each issue is placed in one failure category below by its id, grouped from the existing `surface` values:
 
 - Today's News and Explore: 13 issues (I001–I013)
 - Sharing, export and data access: 7 issues (I014–I020)
-- X Articles and X Article Editor: 10 issues (I021–I025, I048, I051, I052, I053, I054)
+- X Articles and X Article Editor: 13 issues (I021–I025, I048, I051, I052, I053, I054, I055, I056, I057)
 - Search, bookmarks, history and replies: 5 issues (I026–I030)
 - External link reach: 1 issue (I031)
 - Usage and metering: 5 issues (I032–I036)
@@ -86,13 +90,13 @@ The registry has no category column, and its 10-column schema was kept unchanged
 - Links, URLs and chat-panel display and copying: 4 issues (I045, I046, I047, I050)
 - Images in the GrokBot chat panel: 1 issue (I049)
 
-Check: 13 + 7 + 10 + 5 + 1 + 5 + 3 + 4 + 1 + 4 + 1 = 54.
+Check: 13 + 7 + 13 + 5 + 1 + 5 + 3 + 4 + 1 + 4 + 1 = 57.
 
-By system: X 25, Grok 12, GrokBot 9, Cross-System 8.
+By system: X 28, Grok 12, GrokBot 9, Cross-System 8.
 
-By severity: high 11, medium 26, low 17.
+By severity: high 12, medium 28, low 17.
 
-By status: open 49, open_conflicting_evidence 1, working 3, working_internally 1.
+By status: open 52, open_conflicting_evidence 1, working 3, working_internally 1.
 
 The seven new Dec 26 rows:
 
@@ -106,6 +110,9 @@ The seven new Dec 26 rows:
 - I052 (X): X showed "Success! Your Article has been published" while publishing the 50-site X Article with a completely blank body, although the saved draft held 4,730 words.
 - I053 (X): X Article Editor silently turned bare domain names and handles into links, so 67 pasted links became 377 links in the draft.
 - I054 (X): the first publish of the 50-site X Article was cut off right after "Image 2: Relationships across the 50 sites", with no warning.
+- I055 (X): in a fresh draft, X Article Editor silently rejected the paste of the URL-heavy 50-site directory section, with no error message, after everything down through Image 2 and its caption had previewed cleanly.
+- I056 (X): while Richard edited the outline in X Article Editor, the editor repeatedly erased his cursor and made text selection flaky.
+- I057 (X): pasting a plain-text, URL-free outline dropped the closing ")" on the last bullet of four lists, left a stray bullet, and turned some list items into plain paragraphs.
 
 Richard's architecture plan (Dec 26, 2026), recorded as a plan and a hope:
 
@@ -140,6 +147,7 @@ Richard's architecture plan (Dec 26, 2026), recorded as a plan and a hope:
 - Part 11 conversation log: https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/11-2026-12-23-1835-to-2026-12-25-0644-gemini-political-bias-statistical-reviews-daily-log-cps-fix-and-gemini-link.md
 - Part 12 conversation log: https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/12-2026-12-25-0649-to-2026-12-26-0552-pages-deploy-fix-llm-traceability-dory-2-corporate-incentives-and-global-open-topics.md
 - Part 13 conversation log: https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/13-2026-12-26-0600-to-1644-improvement-node-grok-4-7-50-site-audit-xae-bugs-and-read-only-sharing.md
+- Part 14 conversation log: https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/14-2026-12-26-1644-to-1729-xae-bisection-silent-paste-rejection-published-workaround-and-log-everything.md
 - Dec 22 sent bug report receipt: https://github.com/RichardKCollins/ImproveXandGrok/blob/main/feedback/2026-12-22-sent-feedback-grokbot-chat-file-and-screenshot-attachments-try-again.md
 - Dated feedback records: https://github.com/RichardKCollins/ImproveXandGrok/tree/main/feedback
 - Dec 19 sent feedback receipt: https://github.com/RichardKCollins/ImproveXandGrok/blob/main/feedback/2026-12-19-sent-feedback-x-articles-screenshot-bug-and-support.md
