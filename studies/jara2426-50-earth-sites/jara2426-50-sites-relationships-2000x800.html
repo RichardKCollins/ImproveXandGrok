@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;width:2000px;height:800px;background:#0b1220;font-family:"Inter","Segoe UI",Arial,sans-serif;color:#f4f7fb;overflow:hidden}
+.wrap{position:relative;width:2000px;height:800px;background:radial-gradient(circle at 80% 0%,#16243d 0%,#0b1220 55%)}
+h1{position:absolute;left:50px;top:26px;margin:0;font-size:46px;font-weight:800}
+.sub{position:absolute;left:52px;top:88px;font-size:23px;color:#b9c6da}
+.panel{position:absolute;border-radius:20px;box-sizing:border-box;padding:18px 22px;background:#121b2d;border:2px solid #2c3d5c}
+.pt{font-size:26px;font-weight:800;margin-bottom:10px}
+.foot{position:absolute;left:660px;bottom:12px;font-size:19px;color:#8fa1bb}
+.bar{display:flex;align-items:center;margin:9px 0;font-size:21px}
+.bl{width:250px;flex:none}
+.bt{height:26px;border-radius:6px}
+.bn{margin-left:10px;font-weight:800}
+.dom{display:flex;justify-content:space-between;font-size:20px;margin:4px 0;border-bottom:1px solid #22314c;padding-bottom:4px}
+.dom b{color:#f5b942}
+.flow{display:flex;align-items:center;margin:5px 0;font-size:20px}
+.src{background:#17324a;border:2px solid #38bdf8;border-radius:12px;padding:6px 12px;width:250px;box-sizing:border-box;font-weight:700}
+.arr{color:#f5b942;font-size:30px;margin:0 10px;font-weight:800}
+.dst{background:#1d2a1f;border:2px solid #34d399;border-radius:12px;padding:6px 12px;flex:1;box-sizing:border-box}
+.pair{background:#2a1d2e;border:2px solid #f0abfc;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:21px}
+.tag{display:inline-block;border-radius:10px;padding:4px 10px;margin:4px 5px 0 0;font-size:19px;font-weight:600}
+</style></head><body><div class="wrap">
+<h1>50 Real-Time Earth Sites: Backing, Domains and Data Flows</h1>
+<div class="sub">Audit of the @Jara2426 post "50 websites that make you feel like you have access to the entire planet in real time" · checked December 26, 2026</div>
+
+<div class="panel" style="left:40px;top:140px;width:600px;height:300px">
+  <div class="pt">Who backs the 50 sites</div>
+  <div class="bar"><div class="bl">Government / intergovernmental</div><div class="bt" style="width:234px;background:#38bdf8"></div><div class="bn">13</div></div>
+  <div class="bar"><div class="bl">Solo / independent developer</div><div class="bt" style="width:216px;background:#f5b942"></div><div class="bn">12</div></div>
+  <div class="bar"><div class="bl">Commercial</div><div class="bt" style="width:180px;background:#fb7185"></div><div class="bn">10</div></div>
+  <div class="bar"><div class="bl">Nonprofit / volunteer</div><div class="bt" style="width:144px;background:#34d399"></div><div class="bn">8</div></div>
+  <div class="bar"><div class="bl">University / research institute</div><div class="bt" style="width:126px;background:#a78bfa"></div><div class="bn">7</div></div>
+</div>
+
+<div class="panel" style="left:40px;top:456px;width:600px;height:290px">
+  <div class="pt">Seven planetary domains</div>
+  <div class="dom"><span>Space, sky and satellites</span><b>12</b></div>
+  <div class="dom"><span>Transport, energy, internet and radio</span><b>10</b></div>
+  <div class="dom"><span>Weather and climate (incl. Sentinel Hub)</span><b>7</b></div>
+  <div class="dom"><span>Oceans, ice and water</span><b>6</b></div>
+  <div class="dom"><span>Earthquakes, volcanoes and tsunamis</span><b>6</b></div>
+  <div class="dom"><span>Wildlife and biodiversity</span><b>5</b></div>
+  <div class="dom" style="border:none"><span>Wildfires and air quality</span><b>4</b></div>
+</div>
+
+<div class="panel" style="left:660px;top:140px;width:800px;height:606px">
+  <div class="pt">Upstream sources feeding downstream sites</div>
+  <div class="flow"><div class="src">NASA satellites and GIBS</div><div class="arr">&#8594;</div><div class="dst">Worldview, FIRMS, lightpollutionmap.info (VIIRS night lights)</div></div>
+  <div class="flow"><div class="src">NOAA models and services</div><div class="arr">&#8594;</div><div class="dst">earth.nullschool.net (GFS, waves), Tropical Tidbits, NHC, SWPC</div></div>
+  <div class="flow"><div class="src">ESA Copernicus Sentinel data</div><div class="arr">&#8594;</div><div class="dst">Sentinel Hub (Planet); free Copernicus Browser</div></div>
+  <div class="flow"><div class="src">USGS streamgages</div><div class="arr">&#8594;</div><div class="dst">waterdata.usgs.gov: 12,330 streamgages</div></div>
+  <div class="flow"><div class="src">Volunteer ADS-B receivers</div><div class="arr">&#8594;</div><div class="dst">ADS-B Exchange (JETNET), OpenSky Network</div></div>
+  <div class="flow"><div class="src">Citizen sensors and observers</div><div class="arr">&#8594;</div><div class="dst">PurpleAir to AirNow smoke map; Raspberry Shake; eBird; iNaturalist</div></div>
+  <div class="flow"><div class="src">National environmental agencies</div><div class="arr">&#8594;</div><div class="dst">World Air Quality Index: 500,000+ stations, 132 countries</div></div>
+  <div class="flow"><div class="src">iNaturalist research-grade records</div><div class="arr">&#8594;</div><div class="dst">GBIF: 3,922,410,760 occurrences</div></div>
+</div>
+
+<div class="panel" style="left:1480px;top:140px;width:480px;height:300px">
+  <div class="pt">Duplicates and sister pairs</div>
+  <div class="pair">aqicn.org &#8596; waqi.info<br><span style="font-size:19px;color:#e9c8f0">Same World Air Quality Index project</span></div>
+  <div class="pair">emsc-csem.org &#8596; seismicportal.eu<br><span style="font-size:19px;color:#e9c8f0">Both operated by EMSC</span></div>
+  <div style="font-size:20px;margin-top:10px">50 entries = 49 distinct projects</div>
+</div>
+
+<div class="panel" style="left:1480px;top:456px;width:480px;height:290px">
+  <div class="pt">Global vs regional coverage</div>
+  <div style="font-size:20px;color:#b9c6da">Regional sites in a list framed as "the entire planet":</div>
+  <div>
+    <span class="tag" style="background:#3a2a14;border:1px solid #f5b942">fire.airnow.gov · US + Canada</span>
+    <span class="tag" style="background:#3a2a14;border:1px solid #f5b942">tidesandcurrents · US</span>
+    <span class="tag" style="background:#3a2a14;border:1px solid #f5b942">USGS water · US</span>
+    <span class="tag" style="background:#3a2a14;border:1px solid #f5b942">Drought Monitor · US</span>
+    <span class="tag" style="background:#3a2a14;border:1px solid #f5b942">BirdCast · US</span>
+    <span class="tag" style="background:#3a2a14;border:1px solid #f5b942">Gridwatch · Great Britain</span>
+    <span class="tag" style="background:#3a2a14;border:1px solid #f5b942">Energy-Charts · Europe</span>
+    <span class="tag" style="background:#3a2a14;border:1px solid #f5b942">NHC, tsunami.gov · basin mandates</span>
+  </div>
+  <div style="font-size:20px;margin-top:12px;color:#ffb59f">Also: raspberryshake.net 502 · Aurora forecast down · EO Browser deprecated</div>
+</div>
+
+<div class="foot" style="left:1480px;top:404px;bottom:auto;font-size:17px">By Grok Bot with Richard Collins,<br>The Internet Foundation · Dec 26, 2026 · Draft</div>
+</div></body></html>
