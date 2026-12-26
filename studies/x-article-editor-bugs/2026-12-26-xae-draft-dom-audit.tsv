@@ -1,0 +1,101 @@
+# format: TIF-XAE-Draft-DOM-Audit-v0.1
+# title: X Article Editor draft DOM audit - saved draft of the 50 real-time Earth sites article, Dec 26, 2026
+# license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# prepared_by: Grok Bot, working with Richard Collins, The Internet Foundation
+# date: 2026-12-26 America/Chicago (Central Time, UTC-6)
+# encoding: UTF-8
+# delimiter: tab
+# missing_value: NA means not measured, not known, or not applicable
+# source_saved_page: Richard Collins saved the signed-in X Article Editor draft page (x.com/compose/articles/edit/2136936836740345856/focus) from Chrome as HTML, about 4:07 PM CT, Dec 26, 2026. That saved file is NOT published, because a signed-in X page can hold session or account data. Only the counts and public domain names below were taken from it.
+# scope: counts inside the editor body only, the contenteditable=true element with data-testid=composer, from its first block to the last block 'End of article (Dec 26, 2026, 4:00 PM CT).'
+# comparison_source: the live article page https://richardcollins.org/articles/turning-raw-site-lists-into-verified-indexes-50-real-time-earth-sites/ and its 'Copy clean article for X Article Editor' button, fetched Dec 26, 2026 about 4:20 PM CT
+# method: Python html.parser over the editor body; each <a href> classified by its visible link text: full http(s) URL, @handle, or bare domain name
+# columns:
+#   row_type = metric | auto_linked_bare_domain
+#   item = metric name, or the bare domain text as auto-linked
+#   value = the count or text value
+#   unit = what the value counts
+#   notes = how the value was checked or what it means
+# rows: 82
+metric	editor_status_label	Draft	label	The editor showed the article as a Draft, 'Last saved 1 minute ago'
+metric	editor_word_count_label	4730	words	The editor displayed '4,730 words'
+metric	editor_body_word_count_recount	4730	words	Recount of the editor body text with blocks separated; matches the editor label
+metric	source_page_word_count	4731	words	Same article text on richardcollins.org, counted the same way
+metric	links_total_in_editor_body	377	a href elements	All <a href> elements inside the editor body
+metric	links_explicit_in_copied_source	67	a href elements	Links in the richardcollins.org article body that the copy button keeps (69 links in that body minus 2 image download links that the button removes)
+metric	links_full_url_text_in_editor	69	a href elements	Editor links whose visible text is a full http:// or https:// URL: the 67 copied links plus 2 plain-text 'http://websdr.org/' mentions that X turned into links
+metric	links_auto_linked_full_url_text	2	a href elements	Plain-text 'http://websdr.org/' mentions in the source that were not links on richardcollins.org but are links in the editor
+metric	links_auto_linked_bare_domains	305	a href elements	Editor links whose visible text is a bare domain name such as ebird.org; 51 distinct domain spellings
+metric	links_auto_linked_handles	3	a href elements	Editor links whose visible text is '@Jara2426', pointing to https://x.com/@Jara2426
+metric	links_auto_linked_total	310	a href elements	377 minus the 67 copied links: 305 bare domains + 3 handles + 2 plain full URLs
+metric	links_bare_domains_and_handles	308	a href elements	305 bare domain names + 3 handles, not counting the 2 auto-linked plain full URLs
+metric	distinct_bare_domain_spellings_auto_linked	51	distinct texts	Listed one per row below
+metric	headings_h1_in_editor	0	elements	No h1 in the editor body
+metric	headings_h2_in_editor	5	elements	All 5 carry class longform-header-two; these are the 5 h2 headings of the source page
+metric	headings_h3_in_editor	0	elements	No h3 in the editor body
+metric	headings_h4_in_editor	0	elements	No h4 in the editor body
+metric	headings_h2_in_source	5	elements	richardcollins.org article body
+metric	headings_h3_in_source	8	elements	richardcollins.org article body
+metric	headings_h4_in_source	7	elements	The copy button turns each h4 into an h3, so the clipboard carried 15 h3 headings and no h4
+metric	source_h3_and_h4_flattened_to_plain_paragraphs	15	headings	All 15 appear in the editor as plain blocks (longform-unstyled), for example 'A Reusable 6-Axis Site-List Verification Standard', 'Image 1: The generic process', 'By Performance and Reliability' and 'Weather and Climate (7 sites)'
+metric	unordered_lists_ul_in_editor	12	elements	Source page also has 12
+metric	ordered_lists_ol_in_editor	8	elements	Source page also has 8
+metric	list_items_li_in_editor	121	elements	65 bullet items + 56 numbered items; source page also has 121
+metric	ordered_lists_with_start_in_source	6	elements	Source start values: 4, 10, 5, 6, 9, 46. The copy button removes every attribute except href, so the start numbers were already gone before pasting; the editor DOM has no start or value attributes
+metric	bold_spans_in_editor	1	elements	The single bold span is the word 'Background' at the bottom, kept bold from the source <strong>Background</strong>
+metric	strong_elements_in_editor	0	elements	Bold is stored as a span with font-weight: bold
+metric	images_img_in_editor_body	0	elements	No inline images in the draft body; the copy button does not copy images
+metric	tables_in_editor_body	0	elements	The article has no tables
+metric	blocks_plain_paragraphs	69	blocks	longform-unstyled blocks
+metric	blocks_total	195	blocks	5 header-two + 69 plain + 65 bullet items + 56 numbered items
+auto_linked_bare_domain	ebird.org	7	links in editor body	Bare domain text that X Article Editor turned into a link to https://ebird.org/
+auto_linked_bare_domain	theskylive.com	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://theskylive.com/
+auto_linked_bare_domain	volcano.si.edu	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://volcano.si.edu/
+auto_linked_bare_domain	gbif.org	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://gbif.org/
+auto_linked_bare_domain	raspberryshake.net	8	links in editor body	Bare domain text that X Article Editor turned into a link to https://raspberryshake.net/
+auto_linked_bare_domain	solarsystemscope.com	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://solarsystemscope.com/
+auto_linked_bare_domain	opensky-network.org	7	links in editor body	Bare domain text that X Article Editor turned into a link to https://opensky-network.org/
+auto_linked_bare_domain	energy-charts.info	9	links in editor body	Bare domain text that X Article Editor turned into a link to https://energy-charts.info/
+auto_linked_bare_domain	waterdata.usgs.gov	7	links in editor body	Bare domain text that X Article Editor turned into a link to https://waterdata.usgs.gov/
+auto_linked_bare_domain	firms.modaps.eosdis.nasa.gov	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://firms.modaps.eosdis.nasa.gov/
+auto_linked_bare_domain	fire.airnow.gov	7	links in editor body	Bare domain text that X Article Editor turned into a link to https://fire.airnow.gov/
+auto_linked_bare_domain	netblocks.org	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://netblocks.org/
+auto_linked_bare_domain	earth.nullschool.net	7	links in editor body	Bare domain text that X Article Editor turned into a link to https://earth.nullschool.net/
+auto_linked_bare_domain	movebank.org	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://movebank.org/
+auto_linked_bare_domain	aurora-service.eu	9	links in editor body	Bare domain text that X Article Editor turned into a link to https://aurora-service.eu/
+auto_linked_bare_domain	aqicn.org	10	links in editor body	Bare domain text that X Article Editor turned into a link to https://aqicn.org/
+auto_linked_bare_domain	suncalc.org	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://suncalc.org/
+auto_linked_bare_domain	waqi.info	8	links in editor body	Bare domain text that X Article Editor turned into a link to https://waqi.info/
+auto_linked_bare_domain	emsc-csem.org	9	links in editor body	Bare domain text that X Article Editor turned into a link to https://emsc-csem.org/
+auto_linked_bare_domain	seismicportal.eu	9	links in editor body	Bare domain text that X Article Editor turned into a link to https://seismicportal.eu/
+auto_linked_bare_domain	SpaceWeather.com	1	links in editor body	Bare domain text that X Article Editor turned into a link to https://spaceweather.com/
+auto_linked_bare_domain	birdcast.info	8	links in editor body	Bare domain text that X Article Editor turned into a link to https://birdcast.info/
+auto_linked_bare_domain	swpc.noaa.gov	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://swpc.noaa.gov/
+auto_linked_bare_domain	spotthestation.nasa.gov	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://spotthestation.nasa.gov/
+auto_linked_bare_domain	sentinel-hub.com	7	links in editor body	Bare domain text that X Article Editor turned into a link to https://sentinel-hub.com/
+auto_linked_bare_domain	tidesandcurrents.noaa.gov	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://tidesandcurrents.noaa.gov/
+auto_linked_bare_domain	droughtmonitor.unl.edu	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://droughtmonitor.unl.edu/
+auto_linked_bare_domain	gridwatch.co.uk	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://gridwatch.co.uk/
+auto_linked_bare_domain	nhc.noaa.gov	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://nhc.noaa.gov/
+auto_linked_bare_domain	tsunami.gov	6	links in editor body	Bare domain text that X Article Editor turned into a link to https://tsunami.gov/
+auto_linked_bare_domain	volcanodiscovery.com	4	links in editor body	Bare domain text that X Article Editor turned into a link to https://volcanodiscovery.com/
+auto_linked_bare_domain	worldview.earthdata.nasa.gov	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://worldview.earthdata.nasa.gov/
+auto_linked_bare_domain	ventusky.com	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://ventusky.com/
+auto_linked_bare_domain	fireball.amsmeteors.org	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://fireball.amsmeteors.org/
+auto_linked_bare_domain	spaceweather.com	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://spaceweather.com/
+auto_linked_bare_domain	cneos.jpl.nasa.gov	4	links in editor body	Bare domain text that X Article Editor turned into a link to https://cneos.jpl.nasa.gov/
+auto_linked_bare_domain	n2yo.com	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://n2yo.com/
+auto_linked_bare_domain	globalfishingwatch.org	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://globalfishingwatch.org/
+auto_linked_bare_domain	climatereanalyzer.org	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://climatereanalyzer.org/
+auto_linked_bare_domain	nsidc.org	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://nsidc.org/
+auto_linked_bare_domain	ocearch.org	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://ocearch.org/
+auto_linked_bare_domain	tropicaltidbits.com	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://tropicaltidbits.com/
+auto_linked_bare_domain	electricitymaps.com	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://electricitymaps.com/
+auto_linked_bare_domain	radar.cloudflare.com	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://radar.cloudflare.com/
+auto_linked_bare_domain	sealevel.nasa.gov	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://sealevel.nasa.gov/
+auto_linked_bare_domain	inaturalist.org	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://inaturalist.org/
+auto_linked_bare_domain	openrailwaymap.org	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://openrailwaymap.org/
+auto_linked_bare_domain	heavens-above.com	4	links in editor body	Bare domain text that X Article Editor turned into a link to https://heavens-above.com/
+auto_linked_bare_domain	lightpollutionmap.info	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://lightpollutionmap.info/
+auto_linked_bare_domain	adsbexchange.com	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://adsbexchange.com/
+auto_linked_bare_domain	websdr.org	5	links in editor body	Bare domain text that X Article Editor turned into a link to https://websdr.org/

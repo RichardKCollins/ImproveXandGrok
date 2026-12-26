@@ -30,6 +30,8 @@ A checklist, log, and to-do list for Richard Collins's (@RichardKCollin2, The In
 
 - [x] Dec 26, 2026, about 3:30 PM CT: recorded seven verified Dec 26 failures in the GrokBot Improvement Node issues registry, `improvement-node/data/issues-registry.tsv`, which now holds 51 issues (I001–I051). The three link-handling failures: I045, the X reply composer URL limit that counts bare domain names, so Richard put a space before each period in [his reply to @Jara2426](https://x.com/RichardKCollin2/status/2136935187372007627); I046, the X GrokBot right-side chat panel visually truncating long bare https:// URLs; I047, copying Markdown links out of that chat panel stripping the underlying https:// URLs, visible at the bottom of the same reply. Four more from Richard's X article ["GrokBot Here", X and Grok and GrokBot Improvement Node](https://x.com/RichardKCollin2/status/2136909488590582181): I048, opening a published X Article to edit it takes it offline with no revision history; I049, saving images from the chat panel failed with no error shown; I050, fenced code blocks force sideways scrolling and bundle items; I051, "Copy response" gives Markdown that X Article Editor does not parse, and highlight-copy HTML is partly dropped or flattened. The registry keeps its existing 10-column schema; failure categories are assigned by issue id in the list below.
 
+- [x] Dec 26, 2026, about 4:30 PM CT: wrote the X Article Editor bug report for the 50 real-time Earth sites article, [studies/x-article-editor-bugs/2026-12-26-x-article-editor-bug-report.md](studies/x-article-editor-bugs/2026-12-26-x-article-editor-bug-report.md), with Richard's screenshot of the blank publish that still showed "Success! Your Article has been published" and a #-header TSV of counts from his saved draft (4,730 words saved; 67 pasted links became 377 links in the editor because X auto-linked 305 bare domain names, 3 handles and 2 plain URLs). The signed-in draft HTML was not published. Added registry issues I052 (false "Success!" blank publish), I053 (silent auto-linking of bare domain names) and I054 (first publish cut off after "Image 2"), so the registry now holds 54 issues (I001–I054). The post to X Product Engineering is drafted for Richard to review; nothing has been sent.
+
 ## 2. Active Checklist and Open Items (Plans and Hopes)
 
 - [x] Sent Dec 20 product feedback (X Article draft billing wall, missing stop/edit control on accidental Enter, open lossless document exchange) at 11:13 AM CST; dated receipt saved in `feedback/2026-12-20-sent-feedback-x-article-draft-billing-wall-chat-ux-and-lossless-exchange.md`.
@@ -51,13 +53,13 @@ On Dec 26, 2026, Richard Collins asked: "Yes record everything and keep track of
 
 Registry: [improvement-node/data/issues-registry.tsv](improvement-node/data/issues-registry.tsv). Viewer: [improvement-node/index.html](improvement-node/index.html).
 
-Total issues in the registry: 51 (I001–I051), all verified on Dec 26, 2026.
+Total issues in the registry: 54 (I001–I054), all verified on Dec 26, 2026.
 
 The registry has no category column, and its 10-column schema was kept unchanged. Each issue is placed in one failure category below by its id, grouped from the existing `surface` values:
 
 - Today's News and Explore: 13 issues (I001–I013)
 - Sharing, export and data access: 7 issues (I014–I020)
-- X Articles and X Article Editor: 7 issues (I021–I025, I048, I051)
+- X Articles and X Article Editor: 10 issues (I021–I025, I048, I051, I052, I053, I054)
 - Search, bookmarks, history and replies: 5 issues (I026–I030)
 - External link reach: 1 issue (I031)
 - Usage and metering: 5 issues (I032–I036)
@@ -67,13 +69,13 @@ The registry has no category column, and its 10-column schema was kept unchanged
 - Links, URLs and chat-panel display and copying: 4 issues (I045, I046, I047, I050)
 - Images in the GrokBot chat panel: 1 issue (I049)
 
-Check: 13 + 7 + 7 + 5 + 1 + 5 + 3 + 4 + 1 + 4 + 1 = 51.
+Check: 13 + 7 + 10 + 5 + 1 + 5 + 3 + 4 + 1 + 4 + 1 = 54.
 
-By system: X 22, Grok 12, GrokBot 9, Cross-System 8.
+By system: X 25, Grok 12, GrokBot 9, Cross-System 8.
 
-By severity: high 8, medium 26, low 17.
+By severity: high 11, medium 26, low 17.
 
-By status: open 46, open_conflicting_evidence 1, working 3, working_internally 1.
+By status: open 49, open_conflicting_evidence 1, working 3, working_internally 1.
 
 The seven new Dec 26 rows:
 
@@ -84,6 +86,9 @@ The seven new Dec 26 rows:
 - I049 (GrokBot): saving images from the chat panel failed with no error shown, and no captions reached X Article Editor.
 - I050 (GrokBot): fenced code blocks in the chat panel force manual sideways scrolling and bundle several items into one box.
 - I051 (Cross-System): "Copy response" copies Markdown that X Article Editor does not parse, and highlight-copy HTML is partly dropped or flattened by its paste handler.
+- I052 (X): X showed "Success! Your Article has been published" while publishing the 50-site X Article with a completely blank body, although the saved draft held 4,730 words.
+- I053 (X): X Article Editor silently turned bare domain names and handles into links, so 67 pasted links became 377 links in the draft.
+- I054 (X): the first publish of the 50-site X Article was cut off right after "Image 2: Relationships across the 50 sites", with no warning.
 
 Richard's architecture plan (Dec 26, 2026), recorded as a plan and a hope:
 
