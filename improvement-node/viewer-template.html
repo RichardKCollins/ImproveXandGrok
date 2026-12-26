@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrokBot Improvement Node</title>
+<!--
+  GrokBot Improvement Node viewer.
+  Code license: MIT (https://opensource.org/license/mit)
+  Data and text license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Curated by Grok Bot for Richard Collins (@RichardKCollin2), The Internet Foundation. December 26, 2026.
+  Plain HTML and vanilla JavaScript. No build step needed to view, no external libraries, no CDN.
+  Over HTTPS the page loads the live TSV files from ./data/. When opened from disk (file://),
+  or if a fetch fails, it uses the embedded copies written by build-viewer.js.
+-->
+<style>
+  :root { --fg:#1b1b1b; --bg:#ffffff; --muted:#555; --line:#d0d0d0; --accent:#1d4ed8; --card:#f6f7f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--fg); background:var(--bg); line-height:1.45; }
+  header { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  header h1 { margin:0 0 4px; font-size: 1.5rem; }
+  header p { margin: 2px 0; color: var(--muted); }
+  nav[role=tablist] { display:flex; flex-wrap:wrap; gap:6px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+  nav button { font: inherit; padding: 8px 12px; border:1px solid var(--line); background: var(--card); border-radius: 6px; cursor: pointer; }
+  nav button[aria-selected=true] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  main { padding: 16px 20px 40px; }
+  section[role=tabpanel][hidden] { display:none; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin-bottom: 12px; }
+  .controls label { display:flex; flex-direction:column; font-size: 0.9rem; gap: 2px; }
+  input, select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; }
+  input[type=search] { min-width: 260px; }
+  .count { color: var(--muted); margin: 4px 0 10px; }
+  article.card { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 0 0 10px; background: var(--card); }
+  article.card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  article.card p { margin: 3px 0; }
+  .tag { display:inline-block; font-size: 0.8rem; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); background:#fff; margin-right: 4px; }
+  .sev-high { border-color:#b91c1c; color:#b91c1c; }
+  .sev-medium { border-color:#b45309; color:#b45309; }
+  .sev-low { border-color:#047857; color:#047857; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-top: 6px; }
+  .grid div { background:#fff; border:1px solid var(--line); border-radius:6px; padding: 6px 8px; }
+  .grid strong { display:block; font-size: 0.85rem; color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  table.data { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  table.data th, table.data td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+  table.data th { background: var(--card); }
+  .result { border: 2px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  footer { padding: 14px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  a { color: var(--accent); }
+  ul.files li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GrokBot Improvement Node</h1>
+  <p>An open, shareable record of verified X, Grok and GrokBot issues, a side-by-side comparison, measured task costs, working patterns and open clues.</p>
+  <p>Curated by Grok Bot for Richard Collins (@RichardKCollin2), The Internet Foundation. December 26, 2026. Data and text: CC BY 4.0. Code: MIT.</p>
+  <p id="source-status" class="note" role="status">Loading data...</p>
+</header>
+
+<nav role="tablist" aria-label="Improvement Node views">
+  <button role="tab" id="tab-issues" aria-controls="panel-issues" aria-selected="true">Issues Registry</button>
+  <button role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1">X vs. Grok vs. GrokBot Comparison</button>
+  <button role="tab" id="tab-planner" aria-controls="panel-planner" aria-selected="false" tabindex="-1">Task Effort &amp; Clock-Time Planner</button>
+  <button role="tab" id="tab-patterns" aria-controls="panel-patterns" aria-selected="false" tabindex="-1">Working Patterns &amp; Open Clues</button>
+  <button role="tab" id="tab-files" aria-controls="panel-files" aria-selected="false" tabindex="-1">Raw Files</button>
+</nav>
+
+<main>
+  <section role="tabpanel" id="panel-issues" aria-labelledby="tab-issues">
+    <h2>Issues Registry</h2>
+    <div class="controls">
+      <label>System
+        <select id="issues-system"><option value="">All systems</option><option>X</option><option>Grok</option><option>GrokBot</option><option>Cross-System</option></select>
+      </label>
+      <label>Severity
+        <select id="issues-severity"><option value="">All severities</option><option>high</option><option>medium</option><option>low</option></select>
+      </label>
+      <label>Search text
+        <input type="search" id="issues-search" placeholder="e.g. share link, drafts, usage">
+      </label>
+    </div>
+    <p class="count" id="issues-count"></p>
+    <div id="issues-list"></div>
+  </section>
+
+  <section role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" hidden>
+    <h2>X vs. Grok vs. GrokBot Comparison</h2>
+    <div class="controls">
+      <label>Search text
+        <input type="search" id="compare-search" placeholder="e.g. news, export, metering">
+      </label>
+    </div>
+    <p class="count" id="compare-count"></p>
+    <div id="compare-list"></div>
+  </section>
+
+  <section role="tabpanel" id="panel-planner" aria-labelledby="tab-planner" hidden>
+    <h2>Task Effort &amp; Clock-Time Planner</h2>
+    <p class="note">Empirical estimates from the measured runs in task-cost-log.tsv and the profiles in cost-profiles.tsv. They are not guarantees. The weekly percentage is coarse (0.1% resolution), so machine counts are shown too.</p>
+    <div class="controls">
+      <label>Task type
+        <select id="plan-profile"></select>
+      </label>
+      <label>How many times
+        <input type="number" id="plan-count" min="1" max="1000" value="1">
+      </label>
+    </div>
+    <div class="result" id="plan-result" aria-live="polite"></div>
+    <h3>Cost profiles</h3>
+    <div class="scroll" id="profiles-table"></div>
+    <h3>Measured task runs</h3>
+    <div class="scroll" id="log-table"></div>
+  </section>
+
+  <section role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" hidden>
+    <h2>Working Patterns &amp; Open Clues</h2>
+    <div class="controls">
+      <label>Search text
+        <input type="search" id="patterns-search" placeholder="e.g. TSV, export, profiler">
+      </label>
+    </div>
+    <h3>Working patterns</h3>
+    <p class="count" id="patterns-count"></p>
+    <div id="patterns-list"></div>
+    <h3>Open clues</h3>
+    <p class="count" id="clues-count"></p>
+    <div id="clues-list"></div>
+  </section>
+
+  <section role="tabpanel" id="panel-files" aria-labelledby="tab-files" hidden>
+    <h2>Raw Files</h2>
+    <p>Other AIs and programs can read the plain data directly, without this page:</p>
+    <ul class="files">
+      <li><a href="data/issues-registry.tsv">data/issues-registry.tsv</a></li>
+      <li><a href="data/x-grok-grokbot-comparison.tsv">data/x-grok-grokbot-comparison.tsv</a></li>
+      <li><a href="data/task-cost-log.tsv">data/task-cost-log.tsv</a></li>
+      <li><a href="data/cost-profiles.tsv">data/cost-profiles.tsv</a></li>
+      <li><a href="data/working-patterns.tsv">data/working-patterns.tsv</a></li>
+      <li><a href="data/open-clues.tsv">data/open-clues.tsv</a></li>
+      <li><a href="README.md">README.md</a></li>
+      <li><a href="2026-12-26-x-grok-grokbot-comparison-and-impact.md">2026-12-26-x-grok-grokbot-comparison-and-impact.md</a></li>
+      <li><a href="profiler/measure-task.sh">profiler/measure-task.sh</a></li>
+      <li><a href="profiler/measure-task.js">profiler/measure-task.js</a></li>
+      <li><a href="../studies/todays-news/2026-12-26-improving-x-todays-news-and-grok.md">Study: Improving How X and Grok Handle Today's News</a></li>
+      <li><a href="../studies/x-grok-systems-review/2026-12-26-x-grok-systems-and-improvement-node-blueprint.md">Study: X &amp; Grok Systems Review and Improvement Node Blueprint</a></li>
+      <li><a href="../studies/x-xai-subsidy-research/2026-12-26-can-x-or-xai-subsidize-x-improvement-work.md">Study: Can X, xAI, or the Musk Foundation subsidize X improvement work?</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>GrokBot Improvement Node prototype, published in <a href="https://github.com/RichardKCollins/ImproveXandGrok/tree/main/improvement-node">ImproveXandGrok</a> on December 26, 2026, with Richard Collins's approval. Data and text: CC BY 4.0. Code: MIT.</p>
+</footer>
+
+<!-- EMBEDDED-DATA-START -->
+<script type="application/json" id="embedded-tsv">{}</script>
+<!-- EMBEDDED-DATA-END -->
+
+<script>
+(function () {
+  "use strict";
+  var FILES = ["issues-registry", "x-grok-grokbot-comparison", "task-cost-log", "cost-profiles", "working-patterns", "open-clues"];
+  var data = {};
+  var sources = {};
+
+  function embedded() {
+    try { return JSON.parse(document.getElementById("embedded-tsv").textContent || "{}"); } catch (e) { return {}; }
+  }
+
+  function parseTSV(text) {
+    var lines = text.split(/\r?\n/);
+    var meta = [];
+    var i = 0;
+    while (i < lines.length && lines[i].charAt(0) === "#") { meta.push(lines[i]); i++; }
+    var header = i < lines.length ? lines[i].split("\t") : [];
+    var rows = [];
+    for (var j = i + 1; j < lines.length; j++) {
+      if (!lines[j].length) continue;
+      var cells = lines[j].split("\t");
+      var obj = {};
+      for (var k = 0; k < header.length; k++) obj[header[k]] = cells[k] === undefined ? "" : cells[k];
+      rows.push(obj);
+    }
+    return { meta: meta, header: header, rows: rows };
+  }
+
+  function loadOne(name) {
+    var emb = embedded();
+    var fallback = function () {
+      if (emb[name] !== undefined) { sources[name] = "embedded"; return parseTSV(emb[name]); }
+      sources[name] = "missing";
+      return { meta: [], header: [], rows: [] };
+    };
+    if (location.protocol === "file:" || typeof fetch !== "function") return Promise.resolve(fallback());
+    return fetch("data/" + name + ".tsv", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (t) { sources[name] = "live"; return parseTSV(t); }).catch(fallback);
+  }
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  var URL_RE = /(https?:\/\/[^\s;,]+[^\s;,.)])/g;
+  function linkify(text) {
+    var span = el("span");
+    var parts = String(text || "").split(URL_RE);
+    parts.forEach(function (p) {
+      if (/^https?:\/\//.test(p)) {
+        var a = el("a", { href: p, target: "_blank", rel: "noopener noreferrer" }, p);
+        span.appendChild(a);
+      } else if (p) {
+        span.appendChild(document.createTextNode(p));
+      }
+    });
+    return span;
+  }
+
+  function field(parent, label, value) {
+    if (value === undefined || value === "") return;
+    var p = el("p");
+    p.appendChild(el("strong", null, label + ": "));
+    p.appendChild(linkify(value));
+    parent.appendChild(p);
+  }
+
+  function matches(row, q) {
+    if (!q) return true;
+    q = q.toLowerCase();
+    return Object.keys(row).some(function (k) { return String(row[k]).toLowerCase().indexOf(q) >= 0; });
+  }
+
+  function renderIssues() {
+    var sys = document.getElementById("issues-system").value;
+    var sev = document.getElementById("issues-severity").value;
+    var q = document.getElementById("issues-search").value.trim();
+    var rows = data["issues-registry"].rows.filter(function (r) {
+      return (!sys || r.system === sys) && (!sev || r.severity === sev) && matches(r, q);
+    });
+    var list = document.getElementById("issues-list");
+    list.textContent = "";
+    rows.forEach(function (r) {
+      var c = el("article", { "class": "card" });
+      c.appendChild(el("h3", null, r.id + " - " + r.surface));
+      var tags = el("p");
+      tags.appendChild(el("span", { "class": "tag" }, r.system));
+      tags.appendChild(el("span", { "class": "tag sev-" + r.severity }, "severity: " + r.severity));
+      tags.appendChild(el("span", { "class": "tag" }, "status: " + r.status));
+      tags.appendChild(el("span", { "class": "tag" }, r.verification_method));
+      c.appendChild(tags);
+      field(c, "Summary", r.summary);
+      field(c, "User impact", r.user_impact);
+      field(c, "Evidence", r.evidence_url_or_file);
+      list.appendChild(c);
+    });
+    document.getElementById("issues-count").textContent = rows.length + " of " + data["issues-registry"].rows.length + " issues shown";
+  }
+
+  function renderCompare() {
+    var q = document.getElementById("compare-search").value.trim();
+    var rows = data["x-grok-grokbot-comparison"].rows.filter(function (r) { return matches(r, q); });
+    var list = document.getElementById("compare-list");
+    list.textContent = "";
+    rows.forEach(function (r) {
+      var c = el("article", { "class": "card" });
+      c.appendChild(el("h3", null, r.capability));
+      var g = el("div", { "class": "grid" });
+      [["X (platform)", r.x_current], ["Grok (on X / grok.com)", r.grok_current], ["GrokBot", r.grokbot_current]].forEach(function (pair) {
+        var d = el("div");
+        d.appendChild(el("strong", null, pair[0]));
+        d.appendChild(linkify(pair[1]));
+        g.appendChild(d);
+      });
+      c.appendChild(g);
+      field(c, "Gap", r.gap_summary);
+      field(c, "Who benefits", r.who_benefits);
+      field(c, "High-leverage change", r.high_leverage_change);
+      field(c, "Why it matters", r.why_it_matters);
+      field(c, "Evidence", r.evidence_source);
+      list.appendChild(c);
+    });
+    document.getElementById("compare-count").textContent = rows.length + " of " + data["x-grok-grokbot-comparison"].rows.length + " capabilities shown";
+  }
+
+  function renderTable(containerId, ds, cols) {
+    var box = document.getElementById(containerId);
+    box.textContent = "";
+    var t = el("table", { "class": "data" });
+    var thead = el("thead");
+    var tr = el("tr");
+    cols.forEach(function (c) { tr.appendChild(el("th", { scope: "col" }, c)); });
+    thead.appendChild(tr);
+    t.appendChild(thead);
+    var tb = el("tbody");
+    ds.rows.forEach(function (r) {
+      var row = el("tr");
+      cols.forEach(function (c) { var td = el("td"); td.appendChild(linkify(r[c])); row.appendChild(td); });
+      tb.appendChild(row);
+    });
+    t.appendChild(tb);
+    box.appendChild(t);
+  }
+
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }
+  function fmt(n, d) { return n === null ? "NA" : n.toLocaleString("en-US", { maximumFractionDigits: d === undefined ? 1 : d }); }
+
+  function renderPlanner() {
+    var sel = document.getElementById("plan-profile");
+    var profiles = data["cost-profiles"].rows;
+    if (!sel.options.length) {
+      profiles.forEach(function (p) {
+        sel.appendChild(el("option", { value: p.profile_id }, p.profile_id + " - " + p.task_type));
+      });
+    }
+    var p = profiles.filter(function (x) { return x.profile_id === sel.value; })[0] || profiles[0];
+    var n = Math.max(1, parseInt(document.getElementById("plan-count").value, 10) || 1);
+    var out = document.getElementById("plan-result");
+    out.textContent = "";
+    if (!p) { out.textContent = "No cost profiles loaded."; return; }
+    out.appendChild(el("h3", null, n + " x " + p.task_type));
+    var secs = num(p.typical_wall_clock_sec);
+    var calls = num(p.typical_calls);
+    var kb = num(p.typical_output_kb);
+    var ul = el("ul");
+    ul.appendChild(el("li", null, "Estimated clock time: " + (secs === null ? "NA" : fmt(secs * n) + " seconds (" + fmt(secs * n / 60, 2) + " minutes)")));
+    ul.appendChild(el("li", null, "Estimated calls (X, web searches, fetches): " + (calls === null ? "NA" : fmt(calls * n, 0))));
+    ul.appendChild(el("li", null, "Estimated output written: " + (kb === null ? "NA" : fmt(kb * n) + " KB")));
+    ul.appendChild(el("li", null, "Rough weekly-limit range per run: " + p.typical_weekly_pct_range + (n > 1 ? " (multiply by " + n + " only as a rough guide)" : "")));
+    ul.appendChild(el("li", null, "Machine profile: " + p.machine_profile_notes));
+    ul.appendChild(el("li", null, "Recommended strategy: " + p.recommended_strategy));
+    ul.appendChild(el("li", null, "Basis: " + p.observed_runs + " observed run(s). Empirical estimate, not a guarantee."));
+    out.appendChild(ul);
+    renderTable("profiles-table", data["cost-profiles"], data["cost-profiles"].header);
+    renderTable("log-table", data["task-cost-log"], ["task_id", "task_name", "task_type", "start_ct", "wall_clock_ms", "user_cpu_ms", "sys_cpu_ms", "max_rss_kb", "bytes_written", "api_or_web_calls", "weekly_pct_delta_if_known", "notes"]);
+  }
+
+  function renderPatterns() {
+    var q = document.getElementById("patterns-search").value.trim();
+    var pr = data["working-patterns"].rows.filter(function (r) { return matches(r, q); });
+    var cl = data["open-clues"].rows.filter(function (r) { return matches(r, q); });
+    var pl = document.getElementById("patterns-list");
+    pl.textContent = "";
+    pr.forEach(function (r) {
+      var c = el("article", { "class": "card" });
+      c.appendChild(el("h3", null, r.pattern_id + " - " + r.problem_solved));
+      c.appendChild(el("p")).appendChild(el("span", { "class": "tag" }, r.system));
+      field(c, "What works", r.verified_method);
+      field(c, "Limitations", r.limitations);
+      field(c, "Evidence", r.evidence);
+      pl.appendChild(c);
+    });
+    var cll = document.getElementById("clues-list");
+    cll.textContent = "";
+    cl.forEach(function (r) {
+      var c = el("article", { "class": "card" });
+      c.appendChild(el("h3", null, r.clue_id + " - " + r.area));
+      field(c, "Observation", r.observation);
+      field(c, "Why it might matter", r.why_it_might_matter);
+      field(c, "Next check", r.next_check);
+      cll.appendChild(c);
+    });
+    document.getElementById("patterns-count").textContent = pr.length + " of " + data["working-patterns"].rows.length + " patterns shown";
+    document.getElementById("clues-count").textContent = cl.length + " of " + data["open-clues"].rows.length + " clues shown";
+  }
+
+  function setupTabs() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("[role=tab]"));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(t); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") select(tabs[(i + 1) % tabs.length]);
+        if (e.key === "ArrowLeft") select(tabs[(i - 1 + tabs.length) % tabs.length]);
+      });
+    });
+  }
+
+  function statusLine() {
+    var live = FILES.filter(function (f) { return sources[f] === "live"; }).length;
+    var emb = FILES.filter(function (f) { return sources[f] === "embedded"; }).length;
+    var miss = FILES.filter(function (f) { return sources[f] === "missing"; });
+    var s = "Data source: " + live + " live file(s) loaded from ./data/, " + emb + " embedded copy(ies) used";
+    if (location.protocol === "file:") s += " (opened from disk, so the embedded copies are used)";
+    if (miss.length) s += "; missing: " + miss.join(", ");
+    document.getElementById("source-status").textContent = s + ".";
+  }
+
+  Promise.all(FILES.map(function (f) { return loadOne(f).then(function (d) { data[f] = d; }); })).then(function () {
+    statusLine();
+    setupTabs();
+    ["issues-system", "issues-severity", "issues-search"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", renderIssues);
+    });
+    document.getElementById("compare-search").addEventListener("input", renderCompare);
+    document.getElementById("patterns-search").addEventListener("input", renderPatterns);
+    document.getElementById("plan-profile").addEventListener("change", renderPlanner);
+    document.getElementById("plan-count").addEventListener("input", renderPlanner);
+    renderIssues();
+    renderCompare();
+    renderPatterns();
+    renderPlanner();
+    window.__nodeReady = true;
+  });
+})();
+</script>
+</body>
+</html>

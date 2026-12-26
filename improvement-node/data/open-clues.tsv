@@ -1,0 +1,30 @@
+# format: TIF-Improvement-Node-Registry-v0.1
+# title: GrokBot Improvement Node - open clues
+# license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# owner: Richard Collins (@RichardKCollin2), The Internet Foundation
+# prepared_by: Grok Bot
+# created: 2026-12-26 America/Chicago (Central Time, UTC-6)
+# encoding: UTF-8
+# delimiter: tab
+# missing_value: NA means not measured, not known, or not applicable
+# rows: 12
+# verification_note: clues are unresolved observations, not verified conclusions.
+# columns:
+#   clue_id = stable id
+#   area = topic
+#   observation = what was seen
+#   why_it_might_matter = possible importance
+#   next_check = suggested next step
+clue_id	area	observation	why_it_might_matter	next_check
+C01	Today's News controls	Two users say Today's News can be removed or toggled off (Jul 8 and Dec 16, 2026), while earlier reports say it cannot	If a hide control exists, the gap is discoverability and missing resize/move, not absence	Richard checks his signed-in sidebar for a close or toggle control and describes it
+C02	Today's News ranking	@grok on Oct 17, 2026 said Today's News pulls from personalized Trends with similarity weighted 50% higher than raw volume	If accurate, it explains topic skew toward a user's own interests	Ask X for a public explanation; compare panel contents across accounts
+C03	Grok share links	Grok Build public shared transcripts need no sign-in and can be deleted, but only Teams and Enterprise plans have them	The fix for Grok share links may already exist inside the company	Check whether grok.com share links are readable signed-out and deletable at grok.com/share-links
+C04	Usage meter	Docs say the meter shows a 1% minimum display floor after reset	Early-week readings may not reflect real small usage	Compare readings right after the Dec 26, 2026 6:25 PM CT reset
+C05	Bookmarks	Full bookmark history search worked internally in April 2026, per @nikitabier	Users still asked for History search in Nov 2026	Check whether History search is available on web now
+C06	Feedback	@grok on Sep 19, 2026 still pointed users to the X Bugs and Feedback community, which Roboin said would end with Communities on May 30, 2026	Users may be sent to a closed place	Check whether that community still opens
+C07	News lookup	get_news by id was refused for billing scope while search_news worked	Archives cannot refresh a story by id	Check X API news lookup pricing and scope
+C08	Articles API	Articles draft API takes DraftJS content_state	Could avoid paste damage if a converter writes DraftJS directly	Test with Richard's approval on a draft only
+C09	Metering contrast	X connector reports exact reads left per minute and per day	Shows exact counts are feasible for agent work	Ask whether GrokBot can expose per-task counts
+C10	Local profiler	/proc/<pid>/io of a zombie returned permission denied on this machine	Profilers must sample I/O while the process runs	Check on other machines
+C11	Subsidies	X changelog says Public Utility Apps continue to receive free scaled access, with no public definition	Could matter for public-interest X improvement tools	Ask X only if Richard decides to
+C12	Free articles	A Dec 25, 2026 post says free accounts can now publish long-form articles	If true, more writers face editor problems	Verify with an official X post or help page

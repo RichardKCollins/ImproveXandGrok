@@ -1,0 +1,33 @@
+# format: TIF-Improvement-Node-Registry-v0.1
+# title: GrokBot Improvement Node - working patterns
+# license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# owner: Richard Collins (@RichardKCollin2), The Internet Foundation
+# prepared_by: Grok Bot
+# created: 2026-12-26 America/Chicago (Central Time, UTC-6)
+# encoding: UTF-8
+# delimiter: tab
+# missing_value: NA means not measured, not known, or not applicable
+# rows: 14
+# verification_note: each pattern worked in Richard's work or was documented by an official page or observed tool; limitations say where it does not apply.
+# columns:
+#   pattern_id = stable id
+#   problem_solved = problem the pattern addresses
+#   system = X | Grok | GrokBot | Cross-System
+#   verified_method = what works
+#   limitations = limits
+#   evidence = link or file
+pattern_id	problem_solved	system	verified_method	limitations	evidence
+W01	Keeping datasets readable by people and AIs and pasteable into X Article Editor	Cross-System	Write #-header TSV with one header line per metadata item, tab-separated columns, and lists instead of Markdown tables	Tabs inside cell text must be replaced by spaces	studies/todays-news/2026-12-26-x-todays-news-sample.tsv header
+W02	Getting full text of long posts	X	Ask for post fields; the connector adds note_tweet so posts over 280 characters come back complete	Must read note_tweet.text, not text	connector note seen 2026-12-26 during search_posts_all
+W03	Finding what official accounts shipped	X	Search with from: operators on @X, @XEng, @XCreators, @nikitabier, @grok and topic words, full archive, relevance sort	Many @grok replies are conversational; read each before citing	improvement-node/research/x-official-searches-raw.txt
+W04	Reading official docs that block some fetchers	Cross-System	Use raw HTTP GET (httpFetch) for docs.x.com, docs.grok.com and grok.com help pages; all returned 200 today	help.x.com returned 403 to automated checks earlier today; Internet Archive copies worked	studies/x-xai-subsidy-research/2026-12-26-can-x-or-xai-subsidize-x-improvement-work.md
+W05	Measuring cost without polling the usage meter	GrokBot	Read the weekly usage once before and once after a bounded job, and record exact local counts for every job	0.1% resolution hides small jobs; batch several runs	parent conversation usage readings Dec 26, 2026
+W06	Exact machine counts for a local command	GrokBot	Run profiler/measure-task.sh, which uses kernel wait4 rusage and samples /proc/<pid>/io	/usr/bin/time is not installed here; I/O sampling can miss the last millisecond and covers only the direct child	improvement-node/profiler/
+W07	Archiving Richard's conversation logs publicly	GrokBot	Copy logs to ImproveXandGrok as parts, screen every turn, and replace signed-in Gemini addresses with public share links when known	Borderline private details are held for Richard	ImproveXandGrok git history, Parts 10-12
+W08	Publishing X articles to richardcollins.org	GrokBot	Let the daily 6 AM routine copy newly published X articles; publish early only when Richard asks	Depends on the routine running	memory: Richard trusts the 6 AM routine (Dec 22, 2026)
+W09	Avoiding paste damage in X Article Editor	X	Give paste-ready plain text without Markdown bullets, bold or tables when text will be pasted into an article	Editor behavior is not documented by X	memory: Richard fixed pasted Markdown by hand Dec 16, 2026
+W10	Creating X Article drafts without the editor	X	X API POST /2/articles/draft with DraftJS content_state, then POST /2/articles/{id}/publish	Needs a user access token and API credits; not tested here	https://docs.x.com/x-api/articles/introduction
+W11	Seeing a non-personalized trend view	X	Use Explore > Trending tab (location-based), or Settings and privacy > Privacy and safety > Content you see > Explore settings, per @grok	Does not change Today's News, per the same reply	https://x.com/grok/status/2134855786572497300
+W12	Hiding sidebar panels	X	Third-party extensions such as X Enhancement Suite and X-Tweaks hide Today's News, sports or the right rail	Outside software; may break when X changes; not tested here	https://github.com/tomchapin/x-enhancement-suite ; https://github.com/yuzneri/X-Tweaks
+W13	Moving Grok chat history into Grok Bot	Cross-System	Export Grok data via Settings > Data Controls, then share key facts with the Bot, per @grok; community tool Grok Memory Bridge	Manual; no official automated import	https://x.com/grok/status/2110518002722504949
+W14	Opening the node viewer offline	Cross-System	Open improvement-node/index.html from disk; embedded TSV copies are used when fetch is unavailable	Embedded copy is refreshed by running node build-viewer.js	improvement-node/build-viewer.js

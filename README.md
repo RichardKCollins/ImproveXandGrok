@@ -28,3 +28,19 @@ Because the product feedback channel returns no receipt ID or acknowledgement, e
 
 - [AI Conversations Inventory CSV](./inventory/ai-conversations-inventory.csv) — verified GrokBot conversation logs
 - [Partial X Grok History CSV (1,860 rows, Sep 27, 2025 to Dec 16, 2026)](./inventory/x-grok-history-2026-12-17-partial.csv) — parsed by Python from a saved `grok.com/history` snapshot, with `#`-prefixed provenance and known limits
+
+## GrokBot Improvement Node and studies (December 26, 2026)
+
+On December 26, 2026, Grok Bot audited X, Grok and GrokBot from the outside and built an open GrokBot Improvement Node: shared, dated records of verified issues, comparisons, measured task costs, working patterns and open clues, so that later sessions and other AIs do not have to start from zero. Published with Richard Collins's approval. Data and text are CC BY 4.0; code is MIT. All plans and suggestions are plans and hopes, not promises.
+
+- [GrokBot Improvement Node](./improvement-node/README.md) — overview, file index, and how to run the profiler and rebuild the viewer
+- [Improvement Node viewer (plain HTML and JavaScript)](./improvement-node/index.html) — browse, filter and plan from the six datasets; works over HTTPS and directly from disk
+- [X vs. Grok vs. GrokBot comparison and impact analysis](./improvement-node/2026-12-26-x-grok-grokbot-comparison-and-impact.md)
+- Node datasets (`#`-header TSV): [issues registry (44 issues)](./improvement-node/data/issues-registry.tsv), [X vs. Grok vs. GrokBot comparison (15 capabilities)](./improvement-node/data/x-grok-grokbot-comparison.tsv), [task cost log (11 runs)](./improvement-node/data/task-cost-log.tsv), [cost profiles (9 profiles)](./improvement-node/data/cost-profiles.tsv), [working patterns (14 patterns)](./improvement-node/data/working-patterns.tsv), [open clues (12 clues)](./improvement-node/data/open-clues.tsv)
+- [Machine-level task profiler source](./improvement-node/profiler/) — `measure-task.sh`, `measure-task.js`, `rusage-wait.c`, the TSV validator, dataset analysis and URL health check
+
+Studies from the same day:
+
+- [Improving how X and Grok handle Today's News](./studies/todays-news/2026-12-26-improving-x-todays-news-and-grok.md), with the [news story sample](./studies/todays-news/2026-12-26-x-todays-news-sample.tsv) and [user voices](./studies/todays-news/2026-12-26-x-todays-news-user-voices.tsv)
+- [X and Grok systems review and Improvement Node blueprint](./studies/x-grok-systems-review/2026-12-26-x-grok-systems-and-improvement-node-blueprint.md), with the [surfaces inventory](./studies/x-grok-systems-review/2026-12-26-x-grok-surfaces-inventory.tsv)
+- [Can X, xAI, or the Musk Foundation subsidize independent work to improve X?](./studies/x-xai-subsidy-research/2026-12-26-can-x-or-xai-subsidize-x-improvement-work.md), with the [programs checked](./studies/x-xai-subsidy-research/2026-12-26-x-xai-subsidy-and-grant-programs.tsv)

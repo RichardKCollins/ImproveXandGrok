@@ -1,0 +1,31 @@
+# format: TIF-Improvement-Node-Registry-v0.1
+# title: GrokBot Improvement Node - cost profiles for planning effort and clock time
+# license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# owner: Richard Collins (@RichardKCollin2), The Internet Foundation
+# prepared_by: Grok Bot
+# created: 2026-12-26 America/Chicago (Central Time, UTC-6)
+# encoding: UTF-8
+# delimiter: tab
+# missing_value: NA means not measured, not known, or not applicable
+# rows: 9
+# verification_note: every range is an empirical estimate from the number of observed runs in observed_runs, taken from task-cost-log.tsv on Dec 26, 2026. Weekly percentages have 0.1% resolution and include other activity in the same period, so they are rough.
+# columns:
+#   profile_id = stable id
+#   task_type = kind of task
+#   typical_calls = X plus web calls per run
+#   typical_wall_clock_sec = clock seconds per run
+#   typical_output_kb = output written per run in KB
+#   typical_weekly_pct_range = rough change in weekly usage limit, percentage points
+#   machine_profile_notes = local machine measurements where available
+#   observed_runs = number of observed runs behind the estimate
+#   recommended_strategy = how to plan this kind of task
+profile_id	task_type	typical_calls	typical_wall_clock_sec	typical_output_kb	typical_weekly_pct_range	machine_profile_notes	observed_runs	recommended_strategy
+P01	browser_check (open one page in the browser on Grok Bot's computer)	1	NA	NA	about 0.1 (1 run, includes the usage check itself)	Machine counts not measured	1	Use only when a signed-in view is not required; the browser here is not signed into X.
+P02	x_news_structural_pass (sample X News stories and check structure)	NA	99	NA	about 0.6 (1 run)	Machine counts not measured	1	Bound the sample (for example 8 queries) and record story counts.
+P03	x_user_voice_pass (search X posts for user reports on one surface)	9	61	NA	about 0.3 (1 run)	Machine counts not measured	1	Use 5-6 targeted searches, keep only posts that discuss the surface.
+P04	systems_review or web_research (multi-surface review with X and web searches)	8 to 14	92 to 119	NA	about 0.1 combined for 2 runs; Grok Bot share moved 1.0 combined	Machine counts not measured; the two runs overlapped in time	2	Run related reviews as one batch and read usage once before and once after the batch.
+P05	comparative_research_and_node_build (live comparison plus building datasets, profiler, viewer and reports)	NA	NA	NA	NA (not read by this run)	See benchmark rows B-series for local machine counts	1	Read the node first, reuse earlier datasets, keep outputs local until reviewed.
+P06	tsv_validation (validate all node and study TSV files)	0	0.031 to 0.042	about 1 (stdout listing)	NA (local only)	B01 and B05: wall 31.1-41.7 ms; user CPU 24.3-30.8 ms; system CPU 8.1-11.6 ms; max RSS about 46,500 KB; bytes read about 103,000-122,000	2	Run after every dataset change.
+P07	viewer_build (embed TSV copies into index.html)	0	0.034	67.2 (index.html 68,860 bytes)	NA (local only)	B02: wall 34.1 ms; user CPU 13.2 ms; system CPU 22.0 ms; max RSS 48,096 KB; bytes written by process 68,936	1	Run after every dataset change so file:// viewing stays current.
+P08	dataset_text_analysis (count rows, words and URLs across node datasets)	0	0.038	about 0.4 (stdout)	NA (local only)	B03: wall 37.6 ms; user CPU 15.6 ms; system CPU 23.4 ms; max RSS 46,960 KB	1	Use for quick inventory checks.
+P09	url_health_check (HTTP status of evidence URLs)	10	2.5	1.1 (results file 1,170 bytes)	NA (local only)	B04: wall 2,513.8 ms, mostly network waiting; user CPU 227.8 ms; system CPU 61.1 ms; max RSS 91,824 KB (includes the sh wrapper and node); about 250 ms per URL sequential	1	Check official pages directly; some sites return 403 to automated checks.

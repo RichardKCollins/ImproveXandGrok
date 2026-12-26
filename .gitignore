@@ -1,0 +1,11 @@
+# Compiled profiler helper (rebuild from rusage-wait.c with: cc -O2 -o rusage-wait rusage-wait.c)
+improvement-node/profiler/rusage-wait
+
+# Raw scratch downloads from the Dec 26, 2026 subsidy lookup (kept locally only)
+studies/x-xai-subsidy-research/search-raw.txt
+studies/x-xai-subsidy-research/fetch-raw.txt
+studies/x-xai-subsidy-research/*.html
+studies/x-xai-subsidy-research/devc.json
+studies/x-xai-subsidy-research/gllms.txt
+studies/x-xai-subsidy-research/xllms.txt
+studies/x-xai-subsidy-research/xchg.md
