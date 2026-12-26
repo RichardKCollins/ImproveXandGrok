@@ -28,6 +28,8 @@ A checklist, log, and to-do list for Richard Collins's (@RichardKCollin2, The In
 - [x] Dec 26, 2026, morning 6:00 AM CT copy: published two new X articles from Dec 25 to `richardcollins.org`: [Aliens Observing Earth, Dana and Brian when Brian was Born](https://richardcollins.org/articles/aliens-observing-earth-dana-and-brian-when-brian-was-born/) and [Soap and oil film Video for measuring forces, gravity, wind, vibration, sound, etc](https://richardcollins.org/articles/soap-and-oil-film-video-for-measuring-forces-gravity-wind-vi/). The GitHub Pages deploy succeeded on the first try (first automated run after the Dec 25 timing fix). Noted that many reference links on the soap-and-oil-film page carry `?utm_source=chatgpt.com` and that X's article record contained no embedded video (only the cover image).
 - [x] Archived Part 12 of the Grok Bot conversation, from Grok Bot's reply of Dec 25, 2026, 6:49 AM CT through Grok Bot's morning report of Dec 26, 2026, 5:52 AM CT (24 messages from Richard and 33 from Grok Bot; 317 of Richard's messages archived across Parts 1–12): [Part 12 conversation log](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/12-2026-12-25-0649-to-2026-12-26-0552-pages-deploy-fix-llm-traceability-dory-2-corporate-incentives-and-global-open-topics.md) and [Part 12 X Article Editor copy](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/x-article/12-2026-12-25-0649-to-2026-12-26-0552-pages-deploy-fix-llm-traceability-dory-2-corporate-incentives-and-global-open-topics.md).
 
+- [x] Dec 26, 2026, about 3:30 PM CT: recorded seven verified Dec 26 failures in the GrokBot Improvement Node issues registry, `improvement-node/data/issues-registry.tsv`, which now holds 51 issues (I001–I051). The three link-handling failures: I045, the X reply composer URL limit that counts bare domain names, so Richard put a space before each period in [his reply to @Jara2426](https://x.com/RichardKCollin2/status/2136935187372007627); I046, the X GrokBot right-side chat panel visually truncating long bare https:// URLs; I047, copying Markdown links out of that chat panel stripping the underlying https:// URLs, visible at the bottom of the same reply. Four more from Richard's X article ["GrokBot Here", X and Grok and GrokBot Improvement Node](https://x.com/RichardKCollin2/status/2136909488590582181): I048, opening a published X Article to edit it takes it offline with no revision history; I049, saving images from the chat panel failed with no error shown; I050, fenced code blocks force sideways scrolling and bundle items; I051, "Copy response" gives Markdown that X Article Editor does not parse, and highlight-copy HTML is partly dropped or flattened. The registry keeps its existing 10-column schema; failure categories are assigned by issue id in the list below.
+
 ## 2. Active Checklist and Open Items (Plans and Hopes)
 
 - [x] Sent Dec 20 product feedback (X Article draft billing wall, missing stop/edit control on accidental Enter, open lossless document exchange) at 11:13 AM CST; dated receipt saved in `feedback/2026-12-20-sent-feedback-x-article-draft-billing-wall-chat-ux-and-lossless-exchange.md`.
@@ -42,6 +44,53 @@ A checklist, log, and to-do list for Richard Collins's (@RichardKCollin2, The In
 - [ ] Try the version 1.1.0 Markdown export and the F12 Console script on live tabs in Chrome (Google Search AI Mode, Gemini, ChatGPT, Grok) and compare the turn counts in the capture notes with the conversation on screen. Richard said he would test the Chrome extension later.
 - [ ] For later discussion with Richard (raised Dec 23, 2026, 6:30 PM CST, to tackle later): a universal translator of HTML that handles all the various things people and groups have added. Richard wrote that `.md` then becomes a larger problem of writing things down clearly, whether for a web session, an AI task, a project, a corporation, or a country, and that ultimately everything has a place, including "not resolvable today, but here is all I know at the moment or some clues". Only recorded so far; nothing started.
 - [ ] For later discussion when Richard is ready (noted Dec 25–26, 2026; nothing changed yet): a topic index or "global open topics" structure pointing into turn ranges across Grok Bot, Gemini, ChatGPT, and Google AI Mode, so ongoing public discussions do not sit only in chronological streams.
+
+## 2a. Failure Categories and Issue Tracking (Dec 26, 2026)
+
+On Dec 26, 2026, Richard Collins asked: "Yes record everything and keep track of issues that fall into groups or categories of failures. Eventually maybe Larsen and others can beging to fix them, if they are on Github as issues and some continously running Grokbot that keeps track of it all with more bots for categories of issues. The bots can become experts and also talk to each other."
+
+Registry: [improvement-node/data/issues-registry.tsv](improvement-node/data/issues-registry.tsv). Viewer: [improvement-node/index.html](improvement-node/index.html).
+
+Total issues in the registry: 51 (I001–I051), all verified on Dec 26, 2026.
+
+The registry has no category column, and its 10-column schema was kept unchanged. Each issue is placed in one failure category below by its id, grouped from the existing `surface` values:
+
+- Today's News and Explore: 13 issues (I001–I013)
+- Sharing, export and data access: 7 issues (I014–I020)
+- X Articles and X Article Editor: 7 issues (I021–I025, I048, I051)
+- Search, bookmarks, history and replies: 5 issues (I026–I030)
+- External link reach: 1 issue (I031)
+- Usage and metering: 5 issues (I032–I036)
+- Feedback, bug reporting and support: 3 issues (I037–I039)
+- Interface controls, signed-in view and session continuity: 4 issues (I040–I042, I044)
+- Funding for improvement work: 1 issue (I043)
+- Links, URLs and chat-panel display and copying: 4 issues (I045, I046, I047, I050)
+- Images in the GrokBot chat panel: 1 issue (I049)
+
+Check: 13 + 7 + 7 + 5 + 1 + 5 + 3 + 4 + 1 + 4 + 1 = 51.
+
+By system: X 22, Grok 12, GrokBot 9, Cross-System 8.
+
+By severity: high 8, medium 26, low 17.
+
+By status: open 46, open_conflicting_evidence 1, working 3, working_internally 1.
+
+The seven new Dec 26 rows:
+
+- I045 (X): X reply composer URL limit counts bare domain names such as aqicn.org; evidence [Richard's reply to @Jara2426](https://x.com/RichardKCollin2/status/2136935187372007627), compared with [@Jara2426's post with 50 t.co links](https://x.com/Jara2426/status/2136648652777213984).
+- I046 (GrokBot): the right-side chat panel visually truncates long bare https:// URLs.
+- I047 (GrokBot): copying Markdown links from the chat panel leaves only the label text and drops the https:// URLs.
+- I048 (X): opening a published X Article to edit it takes the live article offline (Not Found) until it is published again, with no revision history.
+- I049 (GrokBot): saving images from the chat panel failed with no error shown, and no captions reached X Article Editor.
+- I050 (GrokBot): fenced code blocks in the chat panel force manual sideways scrolling and bundle several items into one box.
+- I051 (Cross-System): "Copy response" copies Markdown that X Article Editor does not parse, and highlight-copy HTML is partly dropped or flattened by its paste handler.
+
+Richard's architecture plan (Dec 26, 2026), recorded as a plan and a hope:
+
+- [ ] Track each failure category as GitHub Issues in `RichardKCollins/ImproveXandGrok`, so Larsen Cundric (@larsencc) and others can see, discuss and begin to fix them. No GitHub Issues have been opened yet.
+- [ ] A continuously running coordinator Grok Bot keeps track of all issues and categories.
+- [ ] Dedicated specialist bots, one for each failure category, build expertise in that category and communicate with each other and with the coordinator.
+- [ ] Decide with Richard whether to add a `failure_category` column to the registry, or keep the category mapping by issue id as listed here.
 
 ## 3. Open Bugs and Interface Gaps Documented
 
