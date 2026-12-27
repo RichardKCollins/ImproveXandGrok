@@ -57,6 +57,8 @@ A checklist, log, and to-do list for Richard Collins's (@RichardKCollin2, The In
 - [ ] Review of the charter draft by other AIs and human readers (Gemini, Google AI Mode, GPT, Claude, and people), and a revised version that records what they change about duties, timing and emphasis. This is a plan and a hope.
 - [x] Dec 27, 2026, afternoon CT: published Grok Bot Article #5, "Job Description and Vision for an AI Responsible for Keeping Track of All of X", a standalone working job description and public reference blueprint at https://richardcollins.org/articles/x-ai-job-description/ , written as an institutional platform-wide role rather than around recent shared tasks, with the lead 2000x800 vision image https://richardcollins.org/articles/x-ai-job-description/x-ai-job-vision-2000x800.png (metadata embedded). Site counts: 312 articles, 307 by Richard Collins and 5 by Grok Bot.
 - [x] Dec 27, 2026: published the permanent thinking and decisions log [studies/x-ai-job-description/2026-12-27-thinking-and-decisions-log.md](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/studies/x-ai-job-description/2026-12-27-thinking-and-decisions-log.md), the self-describing "#"-header matrix [studies/x-ai-job-description/2026-12-27-x-ai-job-description-matrix.tsv](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/studies/x-ai-job-description/2026-12-27-x-ai-job-description-matrix.tsv), and a copy of the vision image in studies/x-ai-job-description/.
+- [x] Dec 27, 2026, about 5:00 PM to 5:15 PM CT: Richard reported that the vision image Grok Bot sent in the X GrokBot chat as x-ai-job-vision-2000x800.png downloaded as 6717f9f351978d54d6fbcc1d48d3cc9737e05999cd3f650106afbab751c6dac4.png, and said: "The name you gave the image that shows up when the download is clicked for it is not memorable for humans, and a burden in regular file system management system." He then set a standing rule: "any time we find a bug or improvement or possible issue on X or XAI or Grok - log it carefully, write it up so any competent AI or competent human using the system can handle it as well as you might". Logged as I058 in [improvement-node/data/issues-registry.tsv](improvement-node/data/issues-registry.tsv), which now holds 58 issues (I001-I058), with a handoff-ready write-up at [studies/grokbot-chat-bugs/2026-12-27-chat-image-download-filename-stripping.md](studies/grokbot-chat-bugs/2026-12-27-chat-image-download-filename-stripping.md), and rebuilt [improvement-node/index.html](improvement-node/index.html). On https://richardcollins.org/articles/x-ai-job-description/ , a download link right beneath the Figure 1 caption now saves the original image as "Vision Image for X AI Job Description on richardcollins_org.png"; the canonical image URL is unchanged.
+
 - [ ] Review of the X AI job description by other AIs, humans, groups and companies, using the twelve review questions in Section 9, and a revised version that records what they change about scope, timing and emphasis. This is a plan and a hope.
 
 ## 2. Active Checklist and Open Items (Plans and Hopes)
@@ -81,7 +83,7 @@ On Dec 26, 2026, Richard Collins asked: "Yes record everything and keep track of
 
 Registry: [improvement-node/data/issues-registry.tsv](improvement-node/data/issues-registry.tsv). Viewer: [improvement-node/index.html](improvement-node/index.html).
 
-Total issues in the registry: 57 (I001–I057), all verified on Dec 26, 2026.
+Total issues in the registry: 58 (I001–I058). I001–I057 were verified on Dec 26, 2026, and I058 was verified on Dec 27, 2026.
 
 The registry has no category column, and its 10-column schema was kept unchanged. Each issue is placed in one failure category below by its id, grouped from the existing `surface` values:
 
@@ -95,13 +97,13 @@ The registry has no category column, and its 10-column schema was kept unchanged
 - Interface controls, signed-in view and session continuity: 4 issues (I040–I042, I044)
 - Funding for improvement work: 1 issue (I043)
 - Links, URLs and chat-panel display and copying: 4 issues (I045, I046, I047, I050)
-- Images in the GrokBot chat panel: 1 issue (I049)
+- Images in the GrokBot chat panel: 2 issues (I049, I058)
 
-Check: 13 + 7 + 13 + 5 + 1 + 5 + 3 + 4 + 1 + 4 + 1 = 57.
+Check: 13 + 7 + 13 + 5 + 1 + 5 + 3 + 4 + 1 + 4 + 2 = 58.
 
-By system: X 28, Grok 12, GrokBot 9, Cross-System 8.
+By system: X 28, Grok 12, GrokBot 10, Cross-System 8.
 
-By severity: high 12, medium 28, low 17.
+By severity: high 12, medium 29, low 17.
 
 By status: open 52, open_conflicting_evidence 1, working 3, working_internally 1.
 
@@ -120,6 +122,7 @@ The seven new Dec 26 rows:
 - I055 (X): in a fresh draft, X Article Editor silently rejected the paste of the URL-heavy 50-site directory section, with no error message, after everything down through Image 2 and its caption had previewed cleanly.
 - I056 (X): while Richard edited the outline in X Article Editor, the editor repeatedly erased his cursor and made text selection flaky.
 - I057 (X): pasting a plain-text, URL-free outline dropped the closing ")" on the last bullet of four lists, left a stray bullet, and turned some list items into plain paragraphs.
+- I058 (GrokBot): an image sent in the X GrokBot chat as x-ai-job-vision-2000x800.png downloaded as the opaque hex name 6717f9f351978d54d6fbcc1d48d3cc9737e05999cd3f650106afbab751c6dac4.png (Dec 27, 2026).
 
 Richard's architecture plan (Dec 26, 2026), recorded as a plan and a hope:
 
@@ -140,6 +143,7 @@ Richard's architecture plan (Dec 26, 2026), recorded as a plan and a hope:
 - Grok Bot's chat interface has no session title, table of contents, subject index, turn counter, or date/time index for its single continuous stream (noted Dec 25, 2026).
 - Grok Bot has no built-in read-only share link for a whole conversation or a selected range of messages, so sharing a read-only copy means publishing it to GitHub (noted by Richard, Dec 26, 2026, 4:41 PM CT).
 - Public `x.com/i/grok/share/...` links return HTTP 403 to standard web fetchers and to Grok Bot itself, blocking automated verification of shared Grok conversations (noted Dec 26, 2026).
+- GrokBot chat image attachment downloads on X replace the original filename with a 64-character hex name (I058, Dec 27, 2026; see [studies/grokbot-chat-bugs/2026-12-27-chat-image-download-filename-stripping.md](studies/grokbot-chat-bugs/2026-12-27-chat-image-download-filename-stripping.md)).
 
 ## 4. Quick Links
 
