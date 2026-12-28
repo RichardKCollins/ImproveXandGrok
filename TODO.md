@@ -178,3 +178,6 @@ Richard's architecture plan (Dec 26, 2026), recorded as a plan and a hope:
 - Dated feedback records: https://github.com/RichardKCollins/ImproveXandGrok/tree/main/feedback
 - Dec 19 sent feedback receipt: https://github.com/RichardKCollins/ImproveXandGrok/blob/main/feedback/2026-12-19-sent-feedback-x-articles-screenshot-bug-and-support.md
 - Lossless publishing scripts: https://github.com/RichardKCollins/richardcollins.org/tree/main/scripts/lossless
+
+## Time, effort, and cost database (Dec 28, 2026)
+- [x] Built studies/effort-and-cost/ (https://github.com/RichardKCollins/ImproveXandGrok/tree/main/studies/effort-and-cost): task-effort-and-cost-log.tsv (16 measured runs, Dec 26-28), task-step-recipes.tsv (8 task types), README.md, build_and_validate.py. Append a row after each substantial job.
