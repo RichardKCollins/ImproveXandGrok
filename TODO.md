@@ -63,6 +63,7 @@ A checklist, log, and to-do list for Richard Collins's (@RichardKCollin2, The In
 - [x] Dec 28, 2026, morning 6:00 AM CT daily conversation log: archived Part 15 and Part 16 of the Grok Bot conversation. Part 15 runs from Grok Bot's reply of Dec 26, 2026, 5:30 PM CT through Grok Bot's reply of Dec 27, 2026, 7:15 PM CT (22 messages from Richard and 38 from Grok Bot): [Part 15 conversation log](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/15-2026-12-26-1730-to-2026-12-27-1915-grokbot-charter-x-ai-job-description-hex-download-names-visual-banners-logging-images-and-save-and-exit.md) and [Part 15 X Article Editor copy](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/x-article/15-2026-12-26-1730-to-2026-12-27-1915-grokbot-charter-x-ai-job-description-hex-download-names-visual-banners-logging-images-and-save-and-exit.md). Part 16 runs from Richard's message of Dec 27, 2026, 9:18 PM CT through Grok Bot's reply of Dec 28, 2026, 1:03 AM CT (8 messages from Richard, including the 9:21 PM CT screenprint that arrived as a separate turn, and 16 from Grok Bot): [Part 16 conversation log](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/16-2026-12-27-2118-to-2026-12-28-0103-dropped-message-red-error-nuclear-chem-pdf-share-link-speech-fft-localhost-and-breaking-up-os-browsers.md) and [Part 16 X Article Editor copy](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/conversations/x-article/16-2026-12-27-2118-to-2026-12-28-0103-dropped-message-red-error-nuclear-chem-pdf-share-link-speech-fft-localhost-and-breaking-up-os-browsers.md). The archive now holds 418 of Richard's messages across Parts 1–16. Images are saved with readable filenames and #-header manifests: [Part 15 assets](https://github.com/RichardKCollins/ImproveXandGrok/tree/main/conversations/assets/part-15/) (5 generated images) and [Part 16 assets](https://github.com/RichardKCollins/ImproveXandGrok/tree/main/conversations/assets/part-16/) (4 generated images).
 - [x] Dec 28, 2026: the daily archive run on the morning of Dec 27, 2026 left no Part 15 and no note saying why. Neither the repository history nor the chat record shows a withholding decision or a question to Richard about it, so the turns after Part 14 were archived on Dec 28.
 - [x] Dec 28, 2026, screening of Parts 15 and 16: withheld Richard's screenshot attached at 5:15 PM CT on Dec 27 (not reviewed in this run), his logged-in chat screenprint of 9:21 PM CT on Dec 27 (already withheld for I059), and his two PDF exports of Gemini conversations (9:33 PM CT Dec 27 and 12:41 AM CT Dec 28), because Chrome stamped his signed-in gemini.google.com/app/... address into them; the public share links https://share.gemini.google/h5gyMz7hmBRb and https://share.gemini.google/9288Op9kF2oT are cited instead. Two notes Richard added in his published X Article "AI workers for enriching any community in human society" are not chat messages and were not added as turns.
+- [x] Dec 28, 2026, about 8:09 AM CT: Richard reported three X Chat Grok Bot interface problems and attached a screenprint. Grok Bot's three-column Markdown table was crushed in the narrow reply bubble, with the first column about 5 characters wide and words broken mid-letter; the left rail and Chat list take about half the window and there is no full-width or hide-panels control (I060). Typing grok.com in the composer forces a URL preview and typing localhost forces a font and color change, with no known way to turn it off (I061). He sees no conversation with the designers and no visible process for feedback (I062). Logged in [studies/grokbot-chat-bugs/2026-12-28-x-chat-narrow-layout-url-autoconvert-and-no-feedback.md](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/studies/grokbot-chat-bugs/2026-12-28-x-chat-narrow-layout-url-autoconvert-and-no-feedback.md). The logged-in screenprint was reviewed privately and withheld. Registry now holds 62 issues (I001-I062).
 - [ ] Restore exact Markdown, line breaks, and link targets in Parts 15 and 16 from the verbatim session transcript. This run had only the chat record's messages index, which drops line breaks, list markers, bold, and Markdown link targets; formatting for the turns Richard copied into his two Dec 27 X Articles was restored from those published copies, and the Limitations sections of both parts say so.
 - [ ] Review the screenshot Richard attached at 5:15 PM CT on Dec 27 privately, and decide whether it can be published in conversations/assets/part-15/ or stays withheld.
 
@@ -90,7 +91,7 @@ On Dec 26, 2026, Richard Collins asked: "Yes record everything and keep track of
 
 Registry: [improvement-node/data/issues-registry.tsv](improvement-node/data/issues-registry.tsv). Viewer: [improvement-node/index.html](improvement-node/index.html).
 
-Total issues in the registry: 59 (I001–I059). I001–I057 were verified on Dec 26, 2026, and I058 and I059 were verified on Dec 27, 2026.
+Total issues in the registry: 62 (I001–I062). I001–I057 were verified on Dec 26, 2026, I058 and I059 were verified on Dec 27, 2026, and I060, I061 and I062 were verified on Dec 28, 2026.
 
 The registry has no category column, and its 10-column schema was kept unchanged. Each issue is placed in one failure category below by its id, grouped from the existing `surface` values:
 
@@ -100,19 +101,19 @@ The registry has no category column, and its 10-column schema was kept unchanged
 - Search, bookmarks, history and replies: 5 issues (I026–I030)
 - External link reach: 1 issue (I031)
 - Usage and metering: 5 issues (I032–I036)
-- Feedback, bug reporting and support: 3 issues (I037–I039)
-- Interface controls, signed-in view and session continuity: 5 issues (I040–I042, I044, I059)
+- Feedback, bug reporting and support: 4 issues (I037–I039, I062)
+- Interface controls, signed-in view and session continuity: 6 issues (I040–I042, I044, I059, I060)
 - Funding for improvement work: 1 issue (I043)
-- Links, URLs and chat-panel display and copying: 4 issues (I045, I046, I047, I050)
+- Links, URLs and chat-panel display and copying: 5 issues (I045, I046, I047, I050, I061)
 - Images in the GrokBot chat panel: 2 issues (I049, I058)
 
-Check: 13 + 7 + 13 + 5 + 1 + 5 + 3 + 5 + 1 + 4 + 2 = 59.
+Check: 13 + 7 + 13 + 5 + 1 + 5 + 4 + 6 + 1 + 5 + 2 = 62.
 
-By system: X 28, Grok 12, GrokBot 11, Cross-System 8.
+By system: X 28, Grok 12, GrokBot 14, Cross-System 8.
 
-By severity: high 13, medium 29, low 17.
+By severity: high 13, medium 32, low 17.
 
-By status: open 54, open_conflicting_evidence 1, working 3, working_internally 1. (Recounted from the registry on Dec 27, 2026, when I059 was added; the earlier line said open 52, while the registry already held 53 open issues before I059.)
+By status: open 57, open_conflicting_evidence 1, working 3, working_internally 1. (Recounted from the registry on Dec 27, 2026, when I059 was added; the earlier line said open 52, while the registry already held 53 open issues before I059.)
 
 The seven new Dec 26 rows:
 
@@ -131,6 +132,9 @@ The seven new Dec 26 rows:
 - I057 (X): pasting a plain-text, URL-free outline dropped the closing ")" on the last bullet of four lists, left a stray bullet, and turned some list items into plain paragraphs.
 - I058 (GrokBot): an image sent in the X GrokBot chat as x-ai-job-vision-2000x800.png downloaded as the opaque hex name 6717f9f351978d54d6fbcc1d48d3cc9737e05999cd3f650106afbab751c6dac4.png (Dec 27, 2026).
 - I059 (GrokBot): a message Richard sent in the X Grok Bot chat about 9:18 PM to 9:19 PM CT on Dec 27, 2026 showed as a blue sent bubble, a red error flashed and disappeared, and the message never reached Grok Bot; the turn sequence skipped a turn number with no error record, and a later text-plus-screenprint message arrived as two separate turns.
+- I060 (GrokBot): in the X Chat Grok Bot window, the left rail and Chat list take about half the width, there is no full-width or hide-panels control, and a three-column Markdown table was crushed so its first column was about 5 characters wide and words broke mid-letter (Dec 28, 2026, about 8:09 AM CT).
+- I061 (GrokBot): typing grok.com in the X Chat composer forces a URL preview, and typing localhost forces a font and color change, with no known setting to turn URL or hostname auto-conversion off (Dec 28, 2026).
+- I062 (GrokBot): Richard sees no conversation with the designers and no visible process for feedback inside the X Chat Grok Bot interface (Dec 28, 2026).
 
 Richard's architecture plan (Dec 26, 2026), recorded as a plan and a hope:
 
@@ -153,6 +157,7 @@ Richard's architecture plan (Dec 26, 2026), recorded as a plan and a hope:
 - Public `x.com/i/grok/share/...` links return HTTP 403 to standard web fetchers and to Grok Bot itself, blocking automated verification of shared Grok conversations (noted Dec 26, 2026).
 - GrokBot chat image attachment downloads on X replace the original filename with a 64-character hex name (I058, Dec 27, 2026; see [studies/grokbot-chat-bugs/2026-12-27-chat-image-download-filename-stripping.md](studies/grokbot-chat-bugs/2026-12-27-chat-image-download-filename-stripping.md)).
 - A message sent in the X Grok Bot chat can show as a blue sent bubble while a red error flashes and disappears, and the message never reaches Grok Bot, with no persistent session error log (I059, Dec 27, 2026; see [studies/grokbot-chat-bugs/2026-12-27-x-chat-disappearing-red-error-dropped-message.md](studies/grokbot-chat-bugs/2026-12-27-x-chat-disappearing-red-error-dropped-message.md)).
+- In the X Chat Grok Bot window, narrow panels and a narrow reply bubble crush Markdown tables, the composer forces URL previews and styles localhost as a link with no off switch, and there is no visible feedback process (I060, I061, I062, Dec 28, 2026; see [studies/grokbot-chat-bugs/2026-12-28-x-chat-narrow-layout-url-autoconvert-and-no-feedback.md](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/studies/grokbot-chat-bugs/2026-12-28-x-chat-narrow-layout-url-autoconvert-and-no-feedback.md)).
 
 ## 4. Quick Links
 
