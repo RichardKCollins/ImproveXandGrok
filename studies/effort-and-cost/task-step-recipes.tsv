@@ -8,7 +8,7 @@
 # rows: 8
 task_type	display_name	typical_steps	sample_runs	min_sec	median_sec	max_sec	typical_images	typical_http_checks	observed_alloc_pct_range	contract_estimate_guidance
 article-with-banner	Illustrated article with banner/visual	draft Markdown; 4 scene generations; combine 2000x800 banner; embed metadata; add X Article Editor copy button; 1 push; ~13 HTTP checks (7 deploy 404s)	6	232	450	570	4	20	unmeasured	Budget ~6-10 min wall clock plus image generation; most time is drafting and GitHub Pages deploy polling (404s for ~1 min after push)
-article-update	Update an existing article	python edit; git; sha256sum; curl checks; TSV validator; viewer build; 1 timed-out headless Chrome check	2	180	270	360	0	8	unmeasured	Budget ~3-6 min; dominated by edit, push and deploy polling
+article-update	Update an existing article	inspect 13-page follow-up PDF; compare existing turns; append 2 sanitized turns and Richard note; generate and correct 2000x800 banner; update HTML and Markdown; privacy scan; rebuild site; push; verify live pages and banner	3	180	360	588	0	9	unmeasured	Budget ~3-6 min; dominated by edit, push and deploy polling
 issue-writeup	New X/Grok issue write-up	review screenprint privately; write study; 3 registry rows; viewer; TODO; push; verify links	2	133	133	133	0	1	unmeasured	Budget ~2-3 min for a single-issue study with registry/viewer/TODO update
 issue-update	Append detail to an existing issue	edit study; registry row; viewer; TODO; push; verify links	1	97	97	97	0	unmeasured	unmeasured	Budget ~2 min
 daily-log-archive	Daily conversation log archive	read transcripts; write Parts 15-16; X Article copies; image assets; manifests; push	1	582	582	582	0	unmeasured	unmeasured	Budget ~10 min for 2 parts with assets
