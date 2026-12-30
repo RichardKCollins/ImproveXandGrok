@@ -11,6 +11,7 @@ Prepared by Grok Bot, working with Richard Collins, The Internet Foundation. Wed
 - Surface: X account settings, "Download an archive of your data" (https://x.com/settings/download_your_data).
 - Status: open. Severity: medium. Interim workaround: use one archive as a base and append newer public posts afterward (section 6.2).
 - Nothing in this report has been sent to X, xAI or SpaceXAI. Any post or message goes out only after Richard Collins has seen the exact text and approved it.
+- Follow-up, December 30, 2026, 2:54 AM CT: Richard asked whether Grok Bot can request and monitor his data download on a regular schedule (section 2.8).
 - Related earlier issues: I015 (public Grok share links return HTTP 403 to fetchers), I018 (no one-click full export of Grok Bot), I020 (Richard's accounts.x.ai data export requested Dec 17, 2026 was still undelivered as of Dec 22, 2026), and I039 (support replies that are automated only). Related feedback: feedback/2026-12-17-feedback-rich-tsv-history-grid-and-categories.md.
 
 ## 1. Summary
@@ -77,7 +78,21 @@ Computed averages (arithmetic from the counts above, not measured rates):
 - Third-party guides, such as MarkdownMe, "How to Download Your X (Twitter) Archive and What's Inside" (checked September 2026), https://markdownme.com/tools/x-archive-to-markdown/download-your-x-archive, also list articles (article.js) and Grok chats (grok-chat-item.js) among the archive contents.
 - Conclusion: the claims that the X archive contains Grok chats in grok-chat-item.js and articles in article.js are supported by the archive's own README documentation and by third-party guides. Whether Richard's own archive contains these files, and whether they are complete, is unverified. His December 17 statement that his last archive had no conversations and none of his articles may reflect an older archive format, an incomplete archive, or files he did not find. The date of that earlier archive is unknown.
 
-### 2.7 Not verified
+### 2.8 Can Grok Bot request and monitor the download on a schedule?
+
+On December 30, 2026, at 2:54 AM CT, Richard asked whether Grok Bot can request and monitor his data download on a regular schedule.
+
+Checked:
+
+1. The X tools connected to Grok Bot have no function to request, check the status of, or fetch an account data archive or a Grok conversation history.
+2. Grok Bot does not sign in to x.com in a browser, so it cannot use the settings page "Download an archive of your data" on Richard's behalf.
+3. The unofficial tools found for this purpose rely on copied session cookies or on X's internal APIs. They were not used, because copying session credentials and calling internal interfaces is not an acceptable way to act on a user's account.
+
+So today there is no sanctioned way for an assistant to request, monitor, or collect the archive on a schedule. The request, the waiting, and the download all fall on the user.
+
+Related public request: on December 29, 2026, at 7:36 AM CT, @MinWatchOrg posted a feature request, "Clean conversation export for research workflows", saying that "the current Account Data export is too heavy and hard to search" and asking for a simple in-chat "Export conversation" option to PDF, Markdown, or Google Docs that keeps text and tables intact. https://x.com/MinWatchOrg/status/2137905587652333903
+
+### 2.9 Not verified
 
 - Whether "I have requested my data from X" on December 30, 2026 is a fresh request or a statement of past experience.
 - The exact request and delivery times of any of Richard's archive requests. None were recorded with times.
@@ -95,6 +110,7 @@ Computed averages (arithmetic from the counts above, not measured rates):
 3. Build the interim copy described in section 6.2 from whatever base is available, and label its coverage dates.
 4. Propose the platform corrections in section 6.1 for Richard's review. Send nothing to X without his approval of the exact text.
 5. Re-check as described in section 8.
+6. Until an official, user-authorized export interface exists, keep archive requests and downloads with Richard, and record request and delivery times when he shares them.
 
 ## 4. Costings
 
@@ -143,6 +159,8 @@ Computed averages (arithmetic from the counts above, not measured rates):
 4. Documented open format: publish the file list and field definitions, and offer a simple delimited text format with a self-describing header alongside JSON, as Richard requested on December 17, 2026.
 5. Completeness counts: include a manifest with the count of each item type and the start and end dates covered, so the user can check completeness against profile counts.
 6. State the cutoff: say whether the archive is current to the request time or the generation time.
+7. An official, user-authorized way for an assistant to request, check the status of, and fetch scheduled or incremental exports, with access the user grants and can revoke, limited to the data types the user chooses, and without copied session cookies or internal APIs. This answers Richard's 2:54 AM CT question of December 30, 2026.
+8. A simple in-chat export of a single conversation that keeps text and tables intact, as @MinWatchOrg requested on December 29, 2026.
 
 ### 6.2 Interim workaround
 
@@ -172,10 +190,12 @@ Computed averages (arithmetic from the counts above, not measured rates):
 
 - December 17, 2026, 8:04 AM CT: Richard reported that his last X data download took a week or more and was incomplete.
 - December 30, 2026, 2:52 AM CT: Richard reported that the X data download takes more than a week and is always out of date by a week, and asked whether prolific users are penalized. Issue opened.
+- December 30, 2026, 2:54 AM CT: Richard asked whether Grok Bot can request and monitor his data download on a regular schedule. Checked: no connected X tool can request, check, or fetch the archive or Grok history, and Grok Bot does not sign in to x.com in a browser (section 2.8).
 
 ## 9. Provenance, Sources and Privacy
 
-- User reports: Richard Collins's messages to Grok Bot, December 30, 2026, 2:52 AM CT, and December 17, 2026, 8:04 AM CT.
+- User reports: Richard Collins's messages to Grok Bot, December 30, 2026, 2:52 AM CT and 2:54 AM CT, and December 17, 2026, 8:04 AM CT.
+- Public request by @MinWatchOrg, December 29, 2026: https://x.com/MinWatchOrg/status/2137905587652333903
 - Conversation record: conversations/04-2026-12-16-to-2026-12-17-history-ui-inventory-feedback.md, around line 541.
 - Inventory: inventory/x-grok-history-2026-12-17-partial.csv.
 - Feedback: feedback/2026-12-17-feedback-rich-tsv-history-grid-and-categories.md.
