@@ -99,7 +99,7 @@ Related public request: on December 29, 2026, at 7:36 AM CT, @MinWatchOrg posted
 - Whether the archive's contents are cut off at the time of the request or at the time the archive is generated. The README sentence "at the time the archive was generated" suggests generation time, but this is not confirmed.
 - Why the archive is slow for Richard: account size, media volume, queue load, or something else.
 - Whether any penalty on prolific users is intended. This report treats the penalty as an effect only.
-- Whether Richard's delivered archives actually lacked grok-chat-item.js and article.js. For the September 15, 2026 archive, the file listing shows grok-chat-item.js present and article.js absent; contents remain uninspected (section 2.10).
+- Whether Richard's delivered archives actually lacked grok-chat-item.js and article.js. For the September 15, 2026 archive, grok-chat-item.js is present and article.js is absent; measured contents are in section 2.12.
 - How many other users experience waits longer than a few days.
 - How long a ready archive remains downloadable.
 
@@ -115,7 +115,7 @@ At 3:06 AM CT on December 30, 2026, Richard made a file listing of his X archive
 - data/article-metadata.js: 186,182
 - data/article.js: **absent**, although the archive README documents it as holding article titles and content.
 
-The absence of article.js is consistent with part of Richard's December 17 report that his download had none of his articles. A Grok chat file is present in this September 15 archive; it is not known whether this is the same archive he described on December 17, when he said he was fairly certain there were no conversations. The contents have not yet been inspected, so the completeness of posts and chats is unverified, and it is unknown whether article text exists elsewhere in the archive. Why article.js is missing is unknown.
+The absence of article.js is consistent with part of Richard's December 17 report that his download had none of his articles. A Grok chat file is present in this September 15 archive; it is not known whether this is the same archive he described on December 17, when he said he was fairly certain there were no conversations. The contents had not yet been inspected at the time of this listing; see section 2.12 for later measurements. It is unknown whether article text exists elsewhere in the archive. Why article.js is missing is unknown.
 
 At 3:10 AM CT on December 30, 2026, Richard wrote (exact wording):
 
@@ -132,6 +132,16 @@ At 3:17 AM CT on December 30, 2026, Richard wrote (exact wording):
 Observed in his file manager: the extracted folder name is twitter-2026-09-15- followed by a long hex string of about 64 characters. Neither that identifier nor his local path is published here.
 
 The archive contains data/manifest.js and data/README.txt, but both are inside data/. Their contents were not inspected for this follow-up. Why X includes the hex string in the archive name is unverified. This is related to I058, where downloaded image attachments also received long hexadecimal names.
+
+### 2.12 Follow-up: measured contents of the X archive dated September 15, 2026
+
+On December 30, 2026, Richard ran a local checking script (https://richardcollins.org/tools/xcheck/check-x-archive.py) on the same archive. Only dates and counts are recorded here, not the content of his posts or conversations.
+
+- **End of coverage:** the latest post is from August 18, 2026, 08:50:58 UTC (3:50:58 AM CT), and the latest Grok message is from August 18, 2026, 08:51:29 UTC (3:51:29 AM CT). That is 28 days before the September 15, 2026 date in the archive's name. X search shows that Richard posted actively during those weeks, for example https://x.com/RichardKCollin2/status/2099540357293687167 on September 14, 2026. His December 17 partial grok.com history lists 204 conversations in August 2026, compared with 85 in the archive. The request date for this archive is unknown. One possible explanation is that the archive stops at the request time; this is unverified.
+- **Articles:** article-metadata.js has 304 records, created from April 30, 2024 to August 17, 2026. Of these, 283 have firstPublishedAtMs and 282 have tweetId. Its fields contain only identifiers, times, state, and visibility, with no titles or text. article.js, which the archive README documents as holding article titles and content, is absent.
+- **Posts:** tweets.js has 4,413 records from January 6, 2023 to August 18, 2026, including 3,307 replies and 93 edits. The longest text in that file is 390 characters, and 2,552 records end in an ellipsis. note-tweet.js has 2,596 full texts, the longest 24,973 characters, but has no field linking each full text to its post ID.
+- **Grok chats:** grok-chat-item.js has 20,328 messages in 2,537 conversations, from December 16, 2023 to August 18, 2026. It has no conversation titles or topics. 1,863 messages reference posts.
+- **Comparison for October 2025 through July 2026:** the archive and the December 17 partial list both total 1,239 conversations. Matching totals do not by themselves prove that the two lists contain exactly the same conversations.
 
 ## 3. Plannings
 
@@ -197,6 +207,7 @@ The archive contains data/manifest.js and data/README.txt, but both are inside d
 12. Completeness manifest: list every documented file and flag missing parts, such as article.js, with the reason or a warning that the export is incomplete.
 13. Short archive and folder name: use a name such as x-archive-2026-09-15, and store the archive identifier in a file at the root of the downloaded archive.
 14. Root-level index: place an index at the archive root listing each file's size, record count, date range, and purpose, together with a chat index of each conversation's date, title, and topic. This combines with and extends the completeness manifest above, and would make large archives easier to navigate.
+15. Link each long post in note-tweet.js to its post ID, include full article titles and text for every article, and include chat titles and topics (section 2.12). Deliver an archive current to a clearly stated time, or offer a final incremental download.
 
 ### 6.2 Interim workaround
 
@@ -218,6 +229,8 @@ The archive contains data/manifest.js and data/README.txt, but both are inside d
 
 7. Download and unzip a test archive. Confirm that both the zip and the extracted folder use a short dated name, that the identifier is stored in a root-level file, and that the root index and chat index match the extracted files.
 
+8. After a fix, download an archive for a test account with recent posts, long posts, articles, and Grok conversations. Confirm that the stated cutoff matches the data, that articles have titles and text, that each long post links to its post ID, and that each chat has a title and topic.
+
 ## 8. Monitorings and Watchings for Changes
 
 - When Richard reports that the archive arrived, record the delivery time in CT, the wait, the file list, and the counts.
@@ -235,6 +248,8 @@ The archive contains data/manifest.js and data/README.txt, but both are inside d
 - December 30, 2026, 3:06 AM CT: Richard listed the files in his archive dated September 15, 2026; grok-chat-item.js was present and article.js absent. At 3:10 AM CT he reported that the download had no options (section 2.10).
 
 - December 30, 2026, 3:17 AM CT: Richard reported that the long archive name makes the extracted folder unwieldy and proposed storing the hex identifier and an index at the archive root (section 2.11).
+
+- December 30, 2026, morning CT: measured contents of the September 15, 2026 archive were added (section 2.12). Records end August 18, 2026.
 
 ## 9. Provenance, Sources and Privacy
 
