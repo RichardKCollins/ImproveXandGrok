@@ -144,3 +144,17 @@ The terminal shows only the name of the folder or result file created.
 - Archive README description of grok-chat-item.js and postIds (https://github.com/seramo/twitter-archive-docs).
 - xf source: https://github.com/automationkit/xf, src/parser.rs.
 - No private conversation text, handles from private chats, or local file paths are included.
+
+## 10. Follow-up, December 30, 2026, 3:38 AM CT
+
+Richard added (exact wording):
+
+> The file name I usually select from the conversation or make up. The words are my prompts to Grok about the post, and the link is to the conversation, which ought to keep track of the post and context but is hard to impossible.
+
+So the words he saves with a share link are his own prompts to Grok about the post, and the share link points to the conversation. In his view the conversation itself ought to keep track of the post and its context, but getting back to that post and context from the link is hard to impossible. The local file name is chosen by him, from the conversation or made up.
+
+Public example: his reply https://x.com/RichardKCollin2/status/2137812408018022628 replies to https://x.com/IntCyberDigest/status/2137462053095059498. The link preview X shows for the share link carries the title "ESP32-C3 Wi-Fi Timer for Precise Distance Measurement". This is consistent with share links carrying a title taken from the conversation, while the archive carries none.
+
+Newer share links can look like https://x.com/i/grok/share/ followed by a prefix, an underscore and a UUID. The local program's share-link pattern accepts letters, digits, underscores and hyphens, so it covers this form.
+
+Program change: before comparing the words of his reply with the text of a conversation, the program now removes leading @handles and links (including t.co links), unescapes HTML entities, normalizes whitespace and ignores case, on both sides. Tested with synthetic data.
