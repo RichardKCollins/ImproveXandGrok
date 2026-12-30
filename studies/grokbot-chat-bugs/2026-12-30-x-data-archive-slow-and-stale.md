@@ -76,7 +76,7 @@ Computed averages (arithmetic from the counts above, not measured rates):
 - It lists grok-chat-item.js with fields accountId, createdAt, chatId, message, sender, postIds, grokMode, and attachments, plus a grok_chat_media folder of images and PDFs shared in Grok conversations.
 - It lists article-metadata.js (author, creation, update, visibility, tweet ID, first publication, draft or published state) and article.js (article ID, title, content split by sections, cover media, media).
 - Third-party guides, such as MarkdownMe, "How to Download Your X (Twitter) Archive and What's Inside" (checked September 2026), https://markdownme.com/tools/x-archive-to-markdown/download-your-x-archive, also list articles (article.js) and Grok chats (grok-chat-item.js) among the archive contents.
-- Conclusion: the claims that the X archive contains Grok chats in grok-chat-item.js and articles in article.js are supported by the archive's own README documentation and by third-party guides. Whether Richard's own archive contains these files, and whether they are complete, is unverified. His December 17 statement that his last archive had no conversations and none of his articles may reflect an older archive format, an incomplete archive, or files he did not find. The date of that earlier archive is unknown.
+- Conclusion: the claims that the X archive contains Grok chats in grok-chat-item.js and articles in article.js are supported by the archive's own README documentation and by third-party guides. Whether Richard's own archive contains these files, and whether they are complete, is unverified. His December 17 statement that his last archive had no conversations and none of his articles may reflect an older archive format, an incomplete archive, or files he did not find. The date of that earlier archive is unknown. See section 2.10 for a later file listing of his September 15, 2026 archive.
 
 ### 2.8 Can Grok Bot request and monitor the download on a schedule?
 
@@ -99,9 +99,29 @@ Related public request: on December 29, 2026, at 7:36 AM CT, @MinWatchOrg posted
 - Whether the archive's contents are cut off at the time of the request or at the time the archive is generated. The README sentence "at the time the archive was generated" suggests generation time, but this is not confirmed.
 - Why the archive is slow for Richard: account size, media volume, queue load, or something else.
 - Whether any penalty on prolific users is intended. This report treats the penalty as an effect only.
-- Whether Richard's delivered archives actually lacked grok-chat-item.js and article.js.
+- Whether Richard's delivered archives actually lacked grok-chat-item.js and article.js. For the September 15, 2026 archive, the file listing shows grok-chat-item.js present and article.js absent; contents remain uninspected (section 2.10).
 - How many other users experience waits longer than a few days.
 - How long a ready archive remains downloadable.
+
+### 2.10 Follow-up: file listing of Richard's X archive dated September 15, 2026
+
+At 3:06 AM CT on December 30, 2026, Richard made a file listing of his X archive dated September 15, 2026. The archive is 300.7 MiB zipped and 389,704,004 bytes unzipped. Selected entries, with unzipped sizes in bytes:
+
+- data/grok-chat-item.js: 69,046,393
+- data/grok_chat_media: 46,290,340
+- data/tweets.js: 7,458,495
+- data/note-tweet.js: 5,577,932
+- data/tweets_media: 229,504,538
+- data/article-metadata.js: 186,182
+- data/article.js: **absent**, although the archive README documents it as holding article titles and content.
+
+The absence of article.js is consistent with part of Richard's December 17 report that his download had none of his articles. A Grok chat file is present in this September 15 archive; it is not known whether this is the same archive he described on December 17, when he said he was fairly certain there were no conversations. The contents have not yet been inspected, so the completeness of posts and chats is unverified, and it is unknown whether article text exists elsewhere in the archive. Why article.js is missing is unknown.
+
+At 3:10 AM CT on December 30, 2026, Richard wrote (exact wording):
+
+> The download had NO OPTIONS so I cannot just say "download my articles keeping the images in a separate folder" or "download a list of all mh chats and dates and topics".
+
+The 300.7 MiB zip exceeds the 25 MB chat upload limit, so he cannot upload the whole archive to a chat. Even the unzipped grok-chat-item.js alone is larger than that limit. Only selected entries relevant to this issue are published here.
 
 ## 3. Plannings
 
@@ -161,6 +181,10 @@ Related public request: on December 29, 2026, at 7:36 AM CT, @MinWatchOrg posted
 6. State the cutoff: say whether the archive is current to the request time or the generation time.
 7. An official, user-authorized way for an assistant to request, check the status of, and fetch scheduled or incremental exports, with access the user grants and can revoke, limited to the data types the user chooses, and without copied session cookies or internal APIs. This answers Richard's 2:54 AM CT question of December 30, 2026.
 8. A simple in-chat export of a single conversation that keeps text and tables intact, as @MinWatchOrg requested on December 29, 2026.
+9. Selectable export by type: let the user choose posts, articles, Grok conversations, or other types before downloading (Richard's 3:10 AM CT report, December 30, 2026).
+10. Media separate or excluded: let the user download text and receive images and other media as a separate download or in a separate folder, or leave media out. Offer files small enough to share, including under the 25 MB chat upload limit.
+11. Chat index: offer a downloadable list of all chats with date, title, and topic.
+12. Completeness manifest: list every documented file and flag missing parts, such as article.js, with the reason or a warning that the export is incomplete.
 
 ### 6.2 Interim workaround
 
@@ -178,6 +202,8 @@ Related public request: on December 29, 2026, at 7:36 AM CT, @MinWatchOrg posted
 4. Find the newest dated item of each type and compare it with the request time and the generation time stated in the archive, to learn the cutoff.
 5. After any platform change, repeat the timing and completeness checks, and check that incremental and per-type exports, if added, contain the same items as the full archive for the same period.
 
+6. After a fix, request an articles-only export and confirm that both article metadata and article content are present. Request exports with media separate and with media excluded, download a chat index, and simulate a missing article.js to confirm that the manifest flags it.
+
 ## 8. Monitorings and Watchings for Changes
 
 - When Richard reports that the archive arrived, record the delivery time in CT, the wait, the file list, and the counts.
@@ -191,6 +217,8 @@ Related public request: on December 29, 2026, at 7:36 AM CT, @MinWatchOrg posted
 - December 17, 2026, 8:04 AM CT: Richard reported that his last X data download took a week or more and was incomplete.
 - December 30, 2026, 2:52 AM CT: Richard reported that the X data download takes more than a week and is always out of date by a week, and asked whether prolific users are penalized. Issue opened.
 - December 30, 2026, 2:54 AM CT: Richard asked whether Grok Bot can request and monitor his data download on a regular schedule. Checked: no connected X tool can request, check, or fetch the archive or Grok history, and Grok Bot does not sign in to x.com in a browser (section 2.8).
+
+- December 30, 2026, 3:06 AM CT: Richard listed the files in his archive dated September 15, 2026; grok-chat-item.js was present and article.js absent. At 3:10 AM CT he reported that the download had no options (section 2.10).
 
 ## 9. Provenance, Sources and Privacy
 
