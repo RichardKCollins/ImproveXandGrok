@@ -392,9 +392,518 @@ Both notes are logged at https://richardcollins.org/improvement-node/ . The long
 >     edit_info.initial.editTweetIds[]  4320  19
 >     edit_info.initial.editableUntil  4320  24
 >     edit_info.initial.editsRemaining  4320  1
->     edit_info.initial.isEditEligibl
-> [Archive note: 21,153 characters from the middle of this message were omitted from the exported chat record and are not reproduced here.]
-> total text (characters): 56861935
+>     edit_info.initial.isEditEligible  4320  0
+>     entities.hashtags[].indices[]  8  3
+>     entities.hashtags[].text  8  21
+>     entities.media[].display_url  46  20
+>     entities.media[].expanded_url  46  64
+>     entities.media[].id  46  19
+>     entities.media[].id_str  46  19
+>     entities.media[].indices[]  46  3
+>     entities.media[].media_url  46  87
+>     entities.media[].media_url_https  46  88
+>     entities.media[].sizes.large.h  46  4
+>     entities.media[].sizes.large.resize  46  3
+>     entities.media[].sizes.large.w  46  4
+>     entities.media[].sizes.medium.h  46  4
+>     entities.media[].sizes.medium.resize  46  3
+>     entities.media[].sizes.medium.w  46  4
+>     entities.media[].sizes.small.h  46  3
+>     entities.media[].sizes.small.resize  46  3
+>     entities.media[].sizes.small.w  46  3
+>     entities.media[].sizes.thumb.h  46  3
+>     entities.media[].sizes.thumb.resize  46  4
+>     entities.media[].sizes.thumb.w  46  3
+>     entities.media[].type  46  5
+>     entities.media[].url  46  23
+>     entities.symbols[].indices[]  3  3
+>     entities.symbols[].text  3  9
+>     entities.urls[].display_url  1165  48
+>     entities.urls[].expanded_url  1165  356
+>     entities.urls[].indices[]  1165  3
+>     entities.urls[].url  1165  23
+>     entities.user_mentions[].id  3085  19
+>     entities.user_mentions[].id_str  3085  19
+>     entities.user_mentions[].indices[]  3085  3
+>     entities.user_mentions[].name  3085  49
+>     entities.user_mentions[].screen_name  3085  15
+>     extended_entities.media[].additional_media_info.monetizable  14  0
+>     extended_entities.media[].display_url  46  20
+>     extended_entities.media[].expanded_url  46  64
+>     extended_entities.media[].id  46  19
+>     extended_entities.media[].id_str  46  19
+>     extended_entities.media[].indices[]  46  3
+>     extended_entities.media[].media_url  46  87
+>     extended_entities.media[].media_url_https  46  88
+>     extended_entities.media[].sizes.large.h  46  4
+>     extended_entities.media[].sizes.large.resize  46  3
+>     extended_entities.media[].sizes.large.w  46  4
+>     extended_entities.media[].sizes.medium.h  46  4
+>     extended_entities.media[].sizes.medium.resize  46  3
+>     extended_entities.media[].sizes.medium.w  46  4
+>     extended_entities.media[].sizes.small.h  46  3
+>     extended_entities.media[].sizes.small.resize  46  3
+>     extended_entities.media[].sizes.small.w  46  3
+>     extended_entities.media[].sizes.thumb.h  46  3
+>     extended_entities.media[].sizes.thumb.resize  46  4
+>     extended_entities.media[].sizes.thumb.w  46  3
+>     extended_entities.media[].type  46  5
+>     extended_entities.media[].url  46  23
+>     extended_entities.media[].video_info.aspect_ratio[]  14  3
+>     extended_entities.media[].video_info.duration_millis  14  6
+>     extended_entities.media[].video_info.variants[].bitrate  14  8
+>     extended_entities.media[].video_info.variants[].content_type  14  21
+>     extended_entities.media[].video_info.variants[].url  14  106
+>     favorite_count  4413  3
+>     favorited  4413  0
+>     full_text  4413  390
+>     id  4413  19
+>     id_str  4413  19
+>     in_reply_to_screen_name  3263  15
+>     in_reply_to_status_id  3244  19
+>     in_reply_to_status_id_str  3244  19
+>     in_reply_to_user_id  3307  19
+>     in_reply_to_user_id_str  3307  19
+>     lang  4413  3
+>     possibly_sensitive  1195  0
+>     retweet_count  4413  1
+>     retweeted  4413  0
+>     source  4413  71
+>     truncated  4413  0
+>   reposts: 1
+>   replies: 3307
+>   other posts: 1105
+>   posts ending in an ellipsis (possibly cut short here): 2552
+>
+> == Post headers (data/tweet-headers.js)
+>   records: 4413
+>   earliest (UTC): 2023-01-06 18:25:44
+>   latest (UTC):   2026-08-18 08:50:58
+>     2023: 46
+>     2024: 391
+>     2025: 2798
+>     2026: 1178
+>   fields (name, records having it, longest value in characters):
+>     created_at  4413  30
+>     tweet_id  4413  19
+>     user_id  4413  19
+>
+> == Long posts (data/note-tweet.js)
+>   records: 2596
+>   earliest (UTC): 2023-12-17 01:28:06
+>   latest (UTC):   2026-08-18 08:50:58
+>     2023: 9
+>     2024: 296
+>     2025: 1597
+>     2026: 694
+>   records with text: 2596
+>   longest text (characters): 24973
+>   total text (characters): 3414320
+>   fields (name, records having it, longest value in characters):
+>     core.cashtags[].fromIndex  5  4
+>     core.cashtags[].text  5  9
+>     core.cashtags[].toIndex  5  4
+>     core.hashtags[].fromIndex  27  4
+>     core.hashtags[].text  27  33
+>     core.hashtags[].toIndex  27  4
+>     core.mentions[].fromIndex  126  5
+>     core.mentions[].screenName  126  20
+>     core.mentions[].toIndex  126  5
+>     core.styletags[].fromIndex  178  5
+>     core.styletags[].styleTypes[].name  178  6
+>     core.styletags[].styleTypes[].originalName  178  6
+>     core.styletags[].styleTypes[].value  178  1
+>     core.styletags[].toIndex  178  5
+>     core.text  2596  24973
+>     core.urls[].displayUrl  1993  48
+>     core.urls[].expandedUrl  1993  188
+>     core.urls[].fromIndex  1993  5
+>     core.urls[].shortUrl  1993  23
+>     core.urls[].toIndex  1993  5
+>     createdAt  2596  24
+>     lifecycle.name  2596  6
+>     lifecycle.originalName  2596  6
+>     lifecycle.value  2596  1
+>     noteTweetId  2596  19
+>     updatedAt  2596  24
+>
+> == Community posts (data/community-tweet.js)
+>   records: 6
+>   earliest (UTC): 2025-08-04 17:11:49
+>   latest (UTC):   2025-10-19 23:42:13
+>     2025: 6
+>   records with text: 6
+>   longest text (characters): 295
+>   total text (characters): 1756
+>   fields (name, records having it, longest value in characters):
+>     community_id  6  19
+>     community_id_str  6  19
+>     created_at  6  30
+>     display_text_range[]  6  3
+>     entities.urls[].display_url  1  19
+>     entities.urls[].expanded_url  1  26
+>     entities.urls[].indices[]  1  3
+>     entities.urls[].url  1  23
+>     entities.user_mentions[].id  5  19
+>     entities.user_mentions[].id_str  5  19
+>     entities.user_mentions[].indices[]  5  2
+>     entities.user_mentions[].name  5  18
+>     entities.user_mentions[].screen_name  5  14
+>     favorite_count  6  1
+>     favorited  6  0
+>     full_text  6  295
+>     id  6  19
+>     id_str  6  19
+>     in_reply_to_screen_name  6  14
+>     in_reply_to_status_id  6  19
+>     in_reply_to_status_id_str  6  19
+>     in_reply_to_user_id  6  19
+>     in_reply_to_user_id_str  6  19
+>     lang  6  2
+>     possibly_sensitive  1  0
+>     retweet_count  6  1
+>     retweeted  6  0
+>     scopes.followers  6  0
+>     source  6  71
+>     truncated  6  0
+>
+> == Article records (data/article-metadata.js)
+>   records: 304
+>   earliest (UTC): 2024-04-30 22:22:16
+>   latest (UTC):   2026-08-17 21:54:15
+>     2024: 16
+>     2025: 171
+>     2026: 117
+>   fields (name, records having it, longest value in characters):
+>     authorId  304  19
+>     createdAtMs  304  13
+>     firstPublishedAtMs  283  13
+>     lifecycleState.lifecycle.name  304  9
+>     lifecycleState.lifecycle.originalName  304  9
+>     lifecycleState.lifecycle.value  304  1
+>     lifecycleState.modifiedAtSecs  304  13
+>     modifiedAtMs  304  13
+>     tweetId  282  19
+>     visibilitySetting.publicVisibility.description  283  31
+>   state 3,Draft,Draft,1714515736000: 1
+>   state 3,Draft,Draft,1729424753000: 1
+>   state 3,Draft,Draft,1734457258000: 1
+>   state 1,Published,Published,1734466514000: 1
+>   state 1,Published,Published,1740567369000: 1
+>   state 3,Draft,Draft,1734725817000: 1
+>   state 1,Published,Published,1740566866000: 1
+>   state 1,Published,Published,1735202525000: 1
+>   state 1,Published,Published,1735239272000: 1
+>   state 1,Published,Published,1735327755000: 1
+>   state 1,Published,Published,1735352305000: 1
+>   state 1,Published,Published,1735417553000: 1
+>   state 1,Published,Published,1735491205000: 1
+>   state 1,Published,Published,1735573968000: 1
+>   state 1,Published,Published,1735577528000: 1
+>   state 1,Published,Published,1735669850000: 1
+>   state 1,Published,Published,1735720385000: 1
+>   state 1,Published,Published,1735868617000: 1
+>   state 1,Published,Published,1740566808000: 1
+>   state 1,Published,Published,1736113596000: 1
+>   state 3,Draft,Draft,1736573299000: 1
+>   state 1,Published,Published,1736838445000: 1
+>   state 1,Published,Published,1736864514000: 1
+>   state 1,Published,Published,1736877887000: 1
+>   state 1,Published,Published,1736947518000: 1
+>   state 1,Published,Published,1736995073000: 1
+>   state 1,Published,Published,1737021259000: 1
+>   state 1,Published,Published,1737164700000: 1
+>   state 1,Published,Published,1737185867000: 1
+>   state 1,Published,Published,1737224897000: 1
+>   state 1,Published,Published,1740570522000: 1
+>   state 1,Published,Published,1737371504000: 1
+>   state 1,Published,Published,1737571551000: 1
+>   state 1,Published,Published,1737711221000: 1
+>   state 1,Published,Published,1737864346000: 1
+>   state 1,Published,Published,1737891839000: 1
+>   state 1,Published,Published,1737905665000: 1
+>   state 1,Published,Published,1737924906000: 1
+>   state 1,Published,Published,1737960230000: 1
+>   state 1,Published,Published,1737984059000: 1
+>   state 3,Draft,Draft,1769223000000: 1
+>   state 1,Published,Published,1769193085000: 1
+>   state 1,Published,Published,1769357745000: 1
+>   state 1,Published,Published,1769404784000: 1
+>   state 1,Published,Published,1769421517000: 1
+>   state 1,Published,Published,1769570847000: 1
+>   state 1,Published,Published,1769583136000: 1
+>   state 1,Published,Published,1769621479000: 1
+>   state 1,Published,Published,1769890844000: 1
+>   state 1,Published,Published,1769936583000: 1
+>   state 1,Published,Published,1769984713000: 1
+>   state 1,Published,Published,1769988806000: 1
+>   state 1,Published,Published,1770031572000: 1
+>   state 1,Published,Published,1770116724000: 1
+>   state 1,Published,Published,1770206832000: 1
+>   state 1,Published,Published,1770349159000: 1
+>   state 1,Published,Published,1770521084000: 1
+>   state 1,Published,Published,1770608442000: 1
+>   state 3,Draft,Draft,1770632378000: 1
+>   state 1,Published,Published,1770702024000: 1
+>   state 1,Published,Published,1770783608000: 1
+>   state 1,Published,Published,1770794157000: 1
+>   state 1,Published,Published,1770886977000: 1
+>   state 1,Published,Published,1770916734000: 1
+>   state 1,Published,Published,1771092486000: 1
+>   state 1,Published,Published,1771150556000: 1
+>   state 3,Draft,Draft,1771662538000: 1
+>   state 1,Published,Published,1771693787000: 1
+>   state 1,Published,Published,1771783831000: 1
+>   state 1,Published,Published,1771794247000: 1
+>   state 1,Published,Published,1771804651000: 1
+>   state 3,Draft,Draft,1771873029000: 1
+>   state 3,Draft,Draft,1772995866000: 1
+>   state 1,Published,Published,1773045227000: 1
+>   state 1,Published,Published,1773145022000: 1
+>   state 1,Published,Published,1773306824000: 1
+>   state 1,Published,Published,1773796863000: 1
+>   state 1,Published,Published,1773939125000: 1
+>   state 1,Published,Published,1774735068000: 1
+>   state 1,Published,Published,1775085932000: 1
+>   state 1,Published,Published,1775093032000: 1
+>   state 1,Published,Published,1775579462000: 1
+>   state 1,Published,Published,1776145459000: 1
+>   state 1,Published,Published,1776335852000: 1
+>   state 1,Published,Published,1776401230000: 1
+>   state 1,Published,Published,1776506778000: 1
+>   state 1,Published,Published,1776619460000: 1
+>   state 1,Published,Published,1777564978000: 1
+>   state 3,Draft,Draft,1777751508000: 1
+>   state 1,Published,Published,1777993541000: 1
+>   state 1,Published,Published,1778305295000: 1
+>   state 1,Published,Published,1778343022000: 1
+>   state 1,Published,Published,1778352852000: 1
+>   state 1,Published,Published,1778547882000: 1
+>   state 1,Published,Published,1778595917000: 1
+>   state 1,Published,Published,1779234085000: 1
+>   state 1,Published,Published,1779795403000: 1
+>   state 1,Published,Published,1779894967000: 1
+>   state 1,Published,Published,1779997147000: 1
+>   state 1,Published,Published,1780009063000: 1
+>   state 1,Published,Published,1780077266000: 1
+>   state 1,Published,Published,1780411442000: 1
+>   state 1,Published,Published,1780585518000: 1
+>   state 1,Published,Published,1780595434000: 1
+>   state 1,Published,Published,1780667898000: 1
+>   state 3,Draft,Draft,1780946113000: 1
+>   state 1,Published,Published,1781452554000: 1
+>   state 1,Published,Published,1781463480000: 1
+>   state 1,Published,Published,1781650898000: 1
+>   state 1,Published,Published,1781666795000: 1
+>   state 1,Published,Published,1782075403000: 1
+>   state 1,Published,Published,1782653444000: 1
+>   state 1,Published,Published,1782913232000: 1
+>   state 1,Published,Published,1783060679000: 1
+>   state 1,Published,Published,1783111352000: 1
+>   state 1,Published,Published,1783443144000: 1
+>   state 1,Published,Published,1783530361000: 1
+>   state 1,Published,Published,1783613993000: 1
+>   state 1,Published,Published,1783711312000: 1
+>   state 1,Published,Published,1784043141000: 1
+>   state 1,Published,Published,1784072155000: 1
+>   state 1,Published,Published,1784219572000: 1
+>   state 1,Published,Published,1784228916000: 1
+>   state 1,Published,Published,1784245298000: 1
+>   state 1,Published,Published,1784759974000: 1
+>   state 3,Draft,Draft,1784816131000: 1
+>   state 1,Published,Published,1784921243000: 1
+>   state 1,Published,Published,1785176922000: 1
+>   state 1,Published,Published,1785702737000: 1
+>   state 1,Published,Published,1785796015000: 1
+>   state 1,Published,Published,1785961868000: 1
+>   state 1,Published,Published,1785968163000: 1
+>   state 1,Published,Published,1786026646000: 1
+>   state 1,Published,Published,1786372458000: 1
+>   state 1,Published,Published,1786401127000: 1
+>   state 1,Published,Published,1786407816000: 1
+>   state 1,Published,Published,1786430544000: 1
+>   state 1,Published,Published,1786561506000: 1
+>   state 1,Published,Published,1786573252000: 1
+>   state 3,Draft,Draft,1786736598000: 1
+>   state 1,Published,Published,1786782100000: 1
+>   state 1,Published,Published,1786820987000: 1
+>   state 1,Published,Published,1786949361000: 1
+>   state 1,Published,Published,1787005663000: 1
+>   state 1,Published,Published,1738002327000: 1
+>   state 1,Published,Published,1738050548000: 1
+>   state 1,Published,Published,1738096910000: 1
+>   state 1,Published,Published,1738140637000: 1
+>   state 1,Published,Published,1738150021000: 1
+>   state 1,Published,Published,1738177678000: 1
+>   state 1,Published,Published,1738186984000: 1
+>   state 1,Published,Published,1738219402000: 1
+>   state 1,Published,Published,1738358342000: 1
+>   state 1,Published,Published,1740566584000: 1
+>   state 1,Published,Published,1738519097000: 1
+>   state 1,Published,Published,1738590750000: 1
+>   state 1,Published,Published,1740566703000: 1
+>   state 1,Published,Published,1738696675000: 1
+>   state 1,Published,Published,1740566758000: 1
+>   state 1,Published,Published,1740566355000: 1
+>   state 1,Published,Published,1738821847000: 1
+>   state 1,Published,Published,1738897945000: 1
+>   state 1,Published,Published,1739049000000: 1
+>   state 1,Published,Published,1739195839000: 1
+>   state 1,Published,Published,1739129383000: 1
+>   state 1,Published,Published,1739137990000: 1
+>   state 1,Published,Published,1739176472000: 1
+>   state 1,Published,Published,1739234626000: 1
+>   state 1,Published,Published,1739244366000: 1
+>   state 1,Published,Published,1739255351000: 1
+>   state 1,Published,Published,1739403808000: 1
+>   state 1,Published,Published,1739446890000: 1
+>   state 1,Published,Published,1739486538000: 1
+>   state 1,Published,Published,1739522048000: 1
+>   state 1,Published,Published,1739602963000: 1
+>   state 1,Published,Published,1739609372000: 1
+>   state 1,Published,Published,1739683079000: 1
+>   state 1,Published,Published,1739706934000: 1
+>   state 1,Published,Published,1739748916000: 1
+>   state 1,Published,Published,1739849727000: 1
+>   state 1,Published,Published,1740565796000: 1
+>   state 1,Published,Published,1739886993000: 1
+>   state 3,Draft,Draft,1739938732000: 1
+>   state 1,Published,Published,1739981071000: 1
+>   state 1,Published,Published,1740021400000: 1
+>   state 1,Published,Published,1740572952000: 1
+>   state 1,Published,Published,1740118153000: 1
+>   state 1,Published,Published,1740148940000: 1
+>   state 1,Published,Published,1740189761000: 1
+>   state 1,Published,Published,1740206705000: 1
+>   state 1,Published,Published,1740245775000: 1
+>   state 1,Published,Published,1740565161000: 1
+>   state 1,Published,Published,1740547118000: 1
+>   state 1,Published,Published,1740579773000: 1
+>   state 1,Published,Published,1740612240000: 1
+>   state 3,Draft,Draft,1740695002000: 1
+>   state 3,Draft,Draft,1740660438000: 1
+>   state 1,Published,Published,1740790047000: 1
+>   state 1,Published,Published,1740821300000: 1
+>   state 1,Published,Published,1740852184000: 1
+>   state 1,Published,Published,1740886233000: 1
+>   state 1,Published,Published,1740993385000: 1
+>   state 1,Published,Published,1741013363000: 1
+>   state 1,Published,Published,1741019593000: 1
+>   state 1,Published,Published,1741049031000: 1
+>   state 1,Published,Published,1741157949000: 1
+>   state 1,Published,Published,1741196345000: 1
+>   state 1,Published,Published,1741281531000: 1
+>   state 1,Published,Published,1741288562000: 1
+>   state 1,Published,Published,1741321880000: 1
+>   state 1,Published,Published,1741561882000: 1
+>   state 1,Published,Published,1741543153000: 1
+>   state 3,Draft,Draft,1742804551000: 1
+>   state 3,Draft,Draft,1742804473000: 1
+>   state 1,Published,Published,1741820873000: 1
+>   state 1,Published,Published,1741861670000: 1
+>   state 1,Published,Published,1741912997000: 1
+>   state 1,Published,Published,1741975507000: 1
+>   state 1,Published,Published,1741997937000: 1
+>   state 1,Published,Published,1742079346000: 1
+>   state 3,Draft,Draft,1742217512000: 1
+>   state 1,Published,Published,1742219404000: 1
+>   state 1,Published,Published,1742259199000: 1
+>   state 1,Published,Published,1742267443000: 1
+>   state 3,Draft,Draft,1742339549000: 1
+>   state 3,Draft,Draft,1742435156000: 1
+>   state 1,Published,Published,1742370709000: 1
+>   state 1,Published,Published,1742419226000: 1
+>   state 1,Published,Published,1742455286000: 1
+>   state 1,Published,Published,1742500708000: 1
+>   state 1,Published,Published,1743571174000: 1
+>   state 1,Published,Published,1742570902000: 1
+>   state 3,Draft,Draft,1742611363000: 1
+>   state 1,Published,Published,1742708164000: 1
+>   state 1,Published,Published,1742683105000: 1
+>   state 1,Published,Published,1742850758000: 1
+>   state 3,Draft,Draft,1742854537000: 1
+>   state 1,Published,Published,1742885403000: 1
+>   state 1,Published,Published,1742892456000: 1
+>   state 3,Draft,Draft,1742942354000: 1
+>   state 3,Draft,Draft,1742957516000: 1
+>   state 1,Published,Published,1742994680000: 1
+>   state 1,Published,Published,1743019455000: 1
+>   state 1,Published,Published,1743045622000: 1
+>   state 1,Published,Published,1743048656000: 1
+>   state 1,Published,Published,1743154252000: 1
+>   state 3,Draft,Draft,1743129305000: 1
+>   state 1,Published,Published,1743228704000: 1
+>   state 1,Published,Published,1743272138000: 1
+>   state 3,Draft,Draft,1743381243000: 1
+>   state 1,Published,Published,1743427795000: 1
+>   state 1,Published,Published,1743574025000: 1
+>   state 1,Published,Published,1743610880000: 1
+>   state 1,Published,Published,1744129463000: 1
+>   state 1,Published,Published,1743929750000: 1
+>   state 1,Published,Published,1743959015000: 1
+>   state 1,Published,Published,1743959029000: 1
+>   state 1,Published,Published,1744038685000: 1
+>   state 1,Published,Published,1744134663000: 1
+>   state 1,Published,Published,1744277307000: 1
+>   state 1,Published,Published,1744395359000: 1
+>   state 1,Published,Published,1744397118000: 1
+>   state 3,Draft,Draft,1744882783000: 1
+>   state 1,Published,Published,1746104980000: 1
+>   state 1,Published,Published,1747472855000: 1
+>   state 1,Published,Published,1749003975000: 1
+>   state 1,Published,Published,1749629231000: 1
+>   state 1,Published,Published,1749821880000: 1
+>   state 3,Draft,Draft,1750678628000: 1
+>   state 1,Published,Published,1751208682000: 1
+>   state 1,Published,Published,1754863467000: 1
+>   state 1,Published,Published,1762257046000: 1
+>   state 1,Published,Published,1762437312000: 1
+>   state 1,Published,Published,1763054040000: 1
+>   state 1,Published,Published,1763146388000: 1
+>   state 1,Published,Published,1764185521000: 1
+>   state 1,Published,Published,1764657011000: 1
+>   state 1,Published,Published,1764677138000: 1
+>   state 1,Published,Published,1764839492000: 1
+>   state 1,Published,Published,1764846883000: 1
+>   state 1,Published,Published,1764893251000: 1
+>   state 1,Published,Published,1764902206000: 1
+>   state 1,Published,Published,1764906485000: 1
+>   state 1,Published,Published,1764910795000: 1
+>   state 1,Published,Published,1765852349000: 1
+>   state 1,Published,Published,1766035128000: 1
+>   state 1,Published,Published,1766163636000: 1
+>   state 1,Published,Published,1766189450000: 1
+>   state 1,Published,Published,1766842356000: 1
+>   state 1,Published,Published,1766936147000: 1
+>   state 1,Published,Published,1767128719000: 1
+>   state 1,Published,Published,1768198091000: 1
+>   state 1,Published,Published,1768244088000: 1
+>   state 1,Published,Published,1768305752000: 1
+>   state 1,Published,Published,1768330222000: 1
+>   state 3,Draft,Draft,1768380563000: 1
+>   state 1,Published,Published,1768538496000: 1
+>   state 1,Published,Published,1768755768000: 1
+>   state 1,Published,Published,1769274765000: 1
+>   state 3,Draft,Draft,1769223122000: 1
+>   state 1,Published,Published,1769016301000: 1
+>   state 3,Draft,Draft,1769223151000: 1
+>   state 1,Published,Published,1769035922000: 1
+>   state 1,Published,Published,1769120904000: 1
+>
+> == Article text (data/article.js)
+>   FILE NOT PRESENT
+>
+> == Grok messages (data/grok-chat-item.js)
+>   records: 20328
+>   earliest (UTC): 2023-12-16 09:18:29
+>   latest (UTC):   2026-08-18 08:51:29
+>     2023: 200
+>     2024: 506
+>     2025: 13682
+>     2026: 5940
+>   records with text: 20275
+>   longest text (characters): 204256
+>   total text (characters): 56861935
 >   fields (name, records having it, longest value in characters):
 >     accountId  20328  19
 >     attachments[].fileName  95  110
@@ -1247,7 +1756,7 @@ Press Post to send it, or tell me what to change.
 - Change: Richard Collins's message of Dec 30, 2026, 3:23 AM CT, line 98: home-computer terminal prompt, showing user name, machine name, and local folder, replaced with a neutral placeholder.
 - Change: Richard Collins's message of Dec 30, 2026, 3:48 AM CT, line 1: home-computer path replaced with a neutral placeholder.
 - Change: Grok Bot's reply of Dec 30, 2026, 4:12 AM CT, line 4: quotations from private Grok conversations withheld.
-- Richard's message of Dec 30, 2026, 3:23 AM CT pasted a long terminal report. The exported chat record omitted 21,153 characters from the middle of that message; a bracketed archive note marks the place. The available beginning and end are kept, with terminal prompts neutralized.
+- Richard's message of Dec 30, 2026, 3:23 AM CT pasted a long terminal report. The exported chat record used for the first archive omitted 21,153 characters from the middle of that message. On Dec 30, 2026, the middle was restored from the full chat record, where the message is 25,149 characters. The restored middle was screened before publishing: it holds only report headings, file names, field names, counts, dates, and article state and timestamp lines, with no home-computer details, private messages, contact details, or private Grok conversation text or titles, so nothing in it was redacted. The two home-computer terminal prompts at the beginning and end of the message stay replaced with a neutral placeholder.
 - Screening found no passwords, login codes, API keys, payment details, or private contact details in the text of this part.
 
 *Preserved from the Grok Bot chat. Source: the main Grok Bot chat record, Richard Collins's messages and Grok Bot's delivered replies only (Part 20; sources described under Limitations).*
