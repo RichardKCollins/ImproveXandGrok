@@ -68,6 +68,10 @@ Use a test account and harmless sample files with no private information.
 5. If an upload fails, record the time, the visible wording, the HTTP status and console error with credentials removed, the number of loaded messages, and the browser's memory use.
 6. Refresh the page and try the same PDF and the same pasted image again. Compare the results.
 
+### 2.5 Recurrence, December 30, 2026
+
+At 9:10 AM CT on December 30, 2026, Richard wrote: "I want to show you a screen print but that is failing for the same reason this session uploads fail when it sits a while." Screenshots had uploaded successfully at 8:23 AM and 9:00 AM CT that morning. This failure came about 10 minutes after a successful upload, during an active session that began around 8:01 AM CT. No error text or screenshot was received. Whether a refresh cleared it is unknown. The short gap suggests that idle time alone may not explain the failure; the cause remains unverified.
+
 ## 3. Plannings
 
 1. Keep this issue open and use the refresh workaround until the platform is fixed. Before refreshing, copy any unsent composer text to a safe place.
@@ -180,6 +184,8 @@ The failure of a file that succeeded after the refresh argues against a fixed fi
 ### 8.1 Monitoring log
 
 - December 29, 2026, 3:25 PM CT: Richard reported the failure and the refresh workaround. Issue opened. No independent reproduction test was performed.
+
+- December 30, 2026, 9:10 AM CT: Richard reported another upload failure, about 10 minutes after a successful screenshot upload at 9:00 AM CT (section 2.5). Issue remains open.
 
 ## 9. Provenance, Sources and Privacy
 
