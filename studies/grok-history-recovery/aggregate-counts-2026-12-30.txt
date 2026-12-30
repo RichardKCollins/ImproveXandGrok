@@ -1,0 +1,115 @@
+Grok conversation history recovery: aggregate counts
+December 30, 2026, by Grok Bot, working with Richard Collins, The Internet Foundation.
+License: CC BY 4.0.
+Counts only. No conversation text, saved-file names, share links, handles, or per-conversation rows.
+Source: the Grok conversation file of Richard Collins's X archive dated September 15, 2026, and a zip of
+1,319 saved text files containing Grok share links. Both were processed privately.
+
+Archive contents (program)
+conversations: 2537
+messages: 20328
+first message: 2023-12-16 (UTC)
+last message: 2026-08-18 (UTC)
+conversations whose first message is only a link to an X post: 1935
+  of which the link names the poster handle: 1935
+  of which Richard wrote at least one later message: 1731
+  distinct posts opened this way: 1914
+messages with postIds: 1863
+  written by Grok: 1842
+  written by Richard: 21
+conversations in which Grok cited posts (postIds on Grok messages): 1001
+opened-by-link conversations in which Grok cited the opened post: 244
+conversation titles in the archive: 0
+
+Saved text files (program, earlier matching)
+saved text files: 1319
+saved files matched to a conversation: 901
+conversations covered by matched saved files: 897
+saved files dated after August 18, 2026: 396
+saved files not matched: 22
+
+Saved text files (program, generic match-saved-texts.py)
+matched: 855
+ambiguous: 5
+not matched: 458
+too short: 1
+conversations matched to at least one saved file: 851
+agreement with earlier matching, where both matched: 854 agree, 0 disagree
+matched only by the generic script: 1
+matched only by the earlier matching: 46
+
+Conversations started October 16, 2025 to August 18, 2026 (program)
+conversations: 1206
+with a saved file: 897
+without a saved file: 309
+with a saved file, only one message from Richard: 4 (0.4%)
+without a saved file, only one message from Richard: 116 (37.5%)
+with a saved file, self-introduction found by keyword: 476 (53.1%)
+without a saved file, self-introduction found by keyword: 54 (17.5%)
+
+Titles from the grok.com history page saved December 17, 2026 (approximate match by date and words)
+conversations given a title: 1109
+
+Keyword counts across all conversations (program, keyword match)
+conversations in which Grok says it generated images: 17
+conversations in which Richard asked Grok not to rewrite, edit, or copy: 34
+
+Sample of 120 conversations read and labeled (judgment), by stratum
+saved: 40
+unsaved multi-turn explain: 25
+unsaved one-exchange: 20
+pre-2025: 20
+unsaved own-prompt: 15
+
+Primary purpose in the sample of 120 (judgment)
+DISCUSS_EXPERIENCE: 36
+ASK_FACTS: 29
+EXPLAIN_ONLY: 13
+IMPROVE_XG: 8
+CHECK_CLAIM: 8
+ASK_EXPLAIN: 5
+OWN_IDEAS: 5
+AI_BEHAVIOR: 5
+PROPOSE_IMPROVE: 3
+ASK_COST: 3
+FIND_SOURCES: 1
+UNDERSTAND_POSTER: 1
+MAKE_IMAGE: 1
+WRITE_TEXT: 1
+CODING: 1
+
+Primary or secondary purpose in the sample of 120 (judgment)
+DISCUSS_EXPERIENCE: 55
+ASK_FACTS: 34
+AI_BEHAVIOR: 13
+CHECK_CLAIM: 13
+EXPLAIN_ONLY: 13
+IMPROVE_XG: 10
+PROPOSE_IMPROVE: 9
+OWN_IDEAS: 9
+ASK_EXPLAIN: 8
+ASK_COST: 5
+FIND_SOURCES: 3
+EVALUATE_AI: 1
+UNDERSTAND_POSTER: 1
+MAKE_IMAGE: 1
+WRITE_TEXT: 1
+CODING: 1
+
+Primary purpose by stratum (judgment)
+pre-2025 (20): ASK_FACTS 9, IMPROVE_XG 7, ASK_EXPLAIN 2, FIND_SOURCES 1, PROPOSE_IMPROVE 1
+unsaved own-prompt (15): OWN_IDEAS 4, ASK_FACTS 4, DISCUSS_EXPERIENCE 2, ASK_EXPLAIN 2, CODING 1, MAKE_IMAGE 1, AI_BEHAVIOR 1
+unsaved one-exchange (20): EXPLAIN_ONLY 13, ASK_FACTS 4, ASK_EXPLAIN 1, WRITE_TEXT 1, AI_BEHAVIOR 1
+unsaved multi-turn explain (25): DISCUSS_EXPERIENCE 17, ASK_FACTS 4, UNDERSTAND_POSTER 1, AI_BEHAVIOR 1, IMPROVE_XG 1, ASK_COST 1
+saved (40): DISCUSS_EXPERIENCE 17, CHECK_CLAIM 8, ASK_FACTS 8, PROPOSE_IMPROVE 2, AI_BEHAVIOR 2, ASK_COST 2, OWN_IDEAS 1
+
+Keyword rule test on saved text files (program)
+held-out files: 72
+rules agreed with hand labels: 27 (37.5%)
+always guessing the most common label: 24 (33.3%)
+
+gc.py version 1.2 on the real conversation file (program)
+conversations: 2537
+messages: 20328
+opened by a bare post link: 1935
+verification against the source: all checks passed

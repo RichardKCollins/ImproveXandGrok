@@ -1,0 +1,104 @@
+Purpose codebook for Grok conversations
+Version of December 30, 2026, by Grok Bot, working with Richard Collins, The Internet Foundation.
+License: CC BY 4.0.
+
+This codebook was developed from Richard Collins's Grok conversations on X. It is a starting point
+for classifying conversations by why a person asked Grok. It is a judgment aid, not a measurement.
+Purpose, outcome, value to readers, and topic are recorded separately.
+
+Background from Richard (December 30, 2026)
+- He usually discusses, from his own experience, things in the posts, or things related to Grok or
+  to how AIs should behave.
+- "Explain this post" also means discussing the post and offering value to a conversation.
+- He posts a reply with the Grok share link when Grok adds value for any reader and might increase
+  discussion. He may hold back when the conversation was too harsh, Grok got lost, or the system had
+  problems, and he abandons many conversations once he understands the post.
+
+How to label
+1. Give one primary purpose: the main reason visible in the conversation.
+2. Add one secondary purpose when a second reason is clearly present.
+3. Purpose is about intent, not tone. A critical statement can still be a discussion from experience.
+4. Record topic in its own column. "Finding papers" is a purpose; "gravitation" is a topic.
+5. Record who assigned each label (a person or a program) and when.
+
+Purpose codes
+
+1. DISCUSS_EXPERIENCE
+   The person discusses the post, or a related subject, from their own experience, views, or past work.
+   Signs: they say who they are, give their view, recall earlier work, address the poster, or ask Grok
+   to comment without rewriting them.
+
+2. AI_BEHAVIOR
+   How AIs or Grok should behave: memory, responsibility, honesty, not rewriting the person's words,
+   sources and credit, serious rather than joke answers.
+
+3. IMPROVE_XG
+   Improving X, Grok, or xAI as products: interface, saving and exporting conversations, feedback,
+   timeouts, memory features, links that fail, feeds and summaries.
+
+4. ASK_FACTS
+   Asks for facts, numbers, specifications, history, or how something works.
+
+5. ASK_EXPLAIN
+   Asks what a concept, term, or subject means, in the person's own prompt rather than only by posting a link.
+
+6. EXPLAIN_ONLY
+   The conversation is only the post link ("Explain this post") and one Grok answer, with no later request.
+   This records what happened. It does not mean the person had no purpose: they may have stopped once
+   they understood the post.
+
+7. CHECK_CLAIM
+   Questions whether a claim, image, number, or presentation is true, clear, accessible, or hype.
+
+8. UNDERSTAND_POSTER
+   Asks who the poster is, their background, or why the post matters.
+
+9. ASK_COST
+   Asks about cost, price, scale, or affordability.
+
+10. FIND_SOURCES
+    Asks for papers, references, sources, or links.
+
+11. PROPOSE_IMPROVE
+    Proposes changes to systems, institutions, or practices in the subject of the post.
+
+12. OWN_IDEAS
+    Develops the person's own research, designs, or calculations.
+
+13. EVALUATE_AI
+    Corrects or judges Grok's answer in that conversation. Often secondary.
+
+14. MAKE_IMAGE
+    Asks Grok to make an image.
+
+15. WRITE_TEXT
+    Asks Grok to write, rewrite, or improve text.
+
+16. CODING
+    Asks for a program or code.
+
+Outcome (separate from purpose)
+The outcome Richard described is one of: posted a reply; held it back because the conversation was too
+harsh, Grok got lost, or X had problems; or stopped once he understood the post.
+The conversation history does not record whether a reply was posted. A saved text file is evidence that
+the text was kept, not proof that a reply was posted.
+Evidence that can be seen in a conversation:
+- stopped after explanation: one exchange, no later user turn.
+- continued discussion: later user turns discuss or ask more.
+- repeated prompt: an identical user message appears again.
+- Grok lost or wrong: wrong link, misread request, empty answer, confusion.
+- system problem: timeout, answer cut off, invalid links, interface failure.
+- harsh criticism: strong criticism of Grok, X, or xAI.
+- corrected Grok: the person points out an error and Grok accepts it.
+
+Value to readers (separate from purpose)
+What Grok added that any reader could use: explanation of the post, poster background, numbers or
+calculations, sources or papers, related posts, code, images, rewritten text, or little or none.
+Also whether it might increase discussion. This is a judgment.
+
+Measured versus judged
+Measured columns come from the archive and from matching saved files: dates, message counts, opening
+post link, cited posts, links, saved files.
+Judgment columns are purpose, outcome interpretation, value, and topic.
+Simple keyword rules did not label purpose reliably: on 72 held-out saved text files they agreed with
+hand labels 37.5% of the time, against 33.3% for always guessing the most common label.

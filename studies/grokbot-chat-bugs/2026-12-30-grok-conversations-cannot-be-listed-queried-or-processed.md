@@ -158,3 +158,17 @@ Public example: his reply https://x.com/RichardKCollin2/status/21378124080180226
 Newer share links can look like https://x.com/i/grok/share/ followed by a prefix, an underscore and a UUID. The local program's share-link pattern accepts letters, digits, underscores and hyphens, so it covers this form.
 
 Program change: before comparing the words of his reply with the text of a conversation, the program now removes leading @handles and links (including t.co links), unescapes HTML entities, normalizes whitespace and ignores case, on both sides. Tested with synthetic data.
+
+## 11. Correction and follow-up, December 30, 2026, later morning
+
+Section 2.4 said that the archive does not record which post a conversation explains. That is true of separate fields, but not of the message text. Measured with gc.py version 1.2 on the Grok conversation file of the September 15, 2026 archive:
+
+- In 1,935 of the 2,537 conversations, the first message, written by Richard, is only a link to an X post. That is the post the conversation explains, and the link names the poster.
+- In 1,731 of those 1,935, Richard wrote at least one later message.
+- postIds appears on 1,863 messages: 1,842 written by Grok and 21 written by Richard. Only 244 of the 1,935 opening posts also appear among the posts Grok cited in that conversation.
+
+So the explained post and its poster can be read directly for those 1,935 conversations. The text of that post, the share link, and the title are still not in the archive.
+
+gc.py version 1.2 records the opening post link as the explained post, labels postIds on Grok messages as cited posts, treats cited posts only as possible evidence when matching replies that contain a Grok share link, keeps files added to the library folder when rebuilding, and accepts GC_TZ for another time zone. It was run on the real conversation file in a private scratch copy, and all verification checks passed. See studies/grok-history-recovery/ and Grok Bot Article #15, https://richardcollins.org/articles/grok-history-tools/.
+
+The ongoing problem remains: there is no regular way to download new Grok conversations.
