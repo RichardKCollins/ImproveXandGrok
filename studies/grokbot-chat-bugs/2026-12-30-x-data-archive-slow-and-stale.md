@@ -123,6 +123,16 @@ At 3:10 AM CT on December 30, 2026, Richard wrote (exact wording):
 
 The 300.7 MiB zip exceeds the 25 MB chat upload limit, so he cannot upload the whole archive to a chat. Even the unzipped grok-chat-item.js alone is larger than that limit. Only selected entries relevant to this issue are published here.
 
+### 2.11 Follow-up: long archive folder name and request for a root-level index
+
+At 3:17 AM CT on December 30, 2026, Richard wrote (exact wording):
+
+> That huge long name of the zip folder makes the created unzipped folder name grossly unwieldy. That hex code can be a file in the root of the downloaded archive, where an index would make large active people on X's archives more accessible.
+
+Observed in his file manager: the extracted folder name is twitter-2026-09-15- followed by a long hex string of about 64 characters. Neither that identifier nor his local path is published here.
+
+The archive contains data/manifest.js and data/README.txt, but both are inside data/. Their contents were not inspected for this follow-up. Why X includes the hex string in the archive name is unverified. This is related to I058, where downloaded image attachments also received long hexadecimal names.
+
 ## 3. Plannings
 
 1. Keep this issue open. Record the request time and delivery time of Richard's current or next X archive request, in CT, when he shares them.
@@ -185,6 +195,8 @@ The 300.7 MiB zip exceeds the 25 MB chat upload limit, so he cannot upload the w
 10. Media separate or excluded: let the user download text and receive images and other media as a separate download or in a separate folder, or leave media out. Offer files small enough to share, including under the 25 MB chat upload limit.
 11. Chat index: offer a downloadable list of all chats with date, title, and topic.
 12. Completeness manifest: list every documented file and flag missing parts, such as article.js, with the reason or a warning that the export is incomplete.
+13. Short archive and folder name: use a name such as x-archive-2026-09-15, and store the archive identifier in a file at the root of the downloaded archive.
+14. Root-level index: place an index at the archive root listing each file's size, record count, date range, and purpose, together with a chat index of each conversation's date, title, and topic. This combines with and extends the completeness manifest above, and would make large archives easier to navigate.
 
 ### 6.2 Interim workaround
 
@@ -204,6 +216,8 @@ The 300.7 MiB zip exceeds the 25 MB chat upload limit, so he cannot upload the w
 
 6. After a fix, request an articles-only export and confirm that both article metadata and article content are present. Request exports with media separate and with media excluded, download a chat index, and simulate a missing article.js to confirm that the manifest flags it.
 
+7. Download and unzip a test archive. Confirm that both the zip and the extracted folder use a short dated name, that the identifier is stored in a root-level file, and that the root index and chat index match the extracted files.
+
 ## 8. Monitorings and Watchings for Changes
 
 - When Richard reports that the archive arrived, record the delivery time in CT, the wait, the file list, and the counts.
@@ -219,6 +233,8 @@ The 300.7 MiB zip exceeds the 25 MB chat upload limit, so he cannot upload the w
 - December 30, 2026, 2:54 AM CT: Richard asked whether Grok Bot can request and monitor his data download on a regular schedule. Checked: no connected X tool can request, check, or fetch the archive or Grok history, and Grok Bot does not sign in to x.com in a browser (section 2.8).
 
 - December 30, 2026, 3:06 AM CT: Richard listed the files in his archive dated September 15, 2026; grok-chat-item.js was present and article.js absent. At 3:10 AM CT he reported that the download had no options (section 2.10).
+
+- December 30, 2026, 3:17 AM CT: Richard reported that the long archive name makes the extracted folder unwieldy and proposed storing the hex identifier and an index at the archive root (section 2.11).
 
 ## 9. Provenance, Sources and Privacy
 
