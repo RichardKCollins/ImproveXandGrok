@@ -341,9 +341,7 @@ The Bangla content-balance work is still running. I checked its counts against t
 
 > Here is what I wrote to someone I know in Dhaka:
 >
-> "I asked GrokBot to do a survey (random sample of 1000 pages on the Bangla wikipedia) and to analyze it to see if it is meeting the needs of all Bangla speakers.  It is looking at other things as well.
->
-> Suggestions, comments from you and others are welcome, but  I am not set up yet to handle many people or at all. I will see about taking feedback and getting it to GrokBot to log and organize and maybe implement. Just the survey is using most of my weekly allocation, so I am probably going to have to allocate money to cover that if it grows. Or ask people to contribute, if it seems worthwhile."
+> [The text of Richard's message to a contact, about the Bangla Wikipedia survey, is withheld pending his review.]
 >
 > That is ongoing at https://richardcollins.org/surveys/bangla-wikipedia/
 
