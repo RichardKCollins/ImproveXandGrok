@@ -180,6 +180,14 @@ The reminder should have informed Richard of his full situation and told him tha
 - Let the user dismiss the notice and reopen it later from the Usage page. Remember dismissal for the same threshold during that week.
 - If credits expire or have other conditions, link to those conditions in plain language.
 
+#### Additional corrections from the December 31, 2026, 1:42 PM CT follow-up
+
+- Name the paying account and the plan in the notice.
+- List the apps sharing the weekly limit, with each app's share.
+- Give the credit balance and state what those credits cover.
+- Use one consistent name for each kind of credit across X, grok.com, and Grok Bot.
+- See section 10 for details.
+
 ### 6.3 Wording for other states (proposed)
 
 - Low credits: "You have used this week's included usage. Your remaining credits are $X. Grok Bot will continue using credits until they run out." Primary action: "View usage details". Secondary action: "Buy Credits".
@@ -221,6 +229,7 @@ Use test accounts or simulated billing data. Do not make real purchases for test
 
 - December 31, 2026, 1:37 PM CT: Richard sent the screenshot and asked whether the notice was scamming him. Grok Bot reported 90.1% of weekly usage and $50 of unused credits.
 - December 31, 2026: Richard asked for this to be logged as an error. Issue I073 opened. No independent reproduction was performed.
+- December 31, 2026, 1:42 PM CT: Richard asked which account and which credits the notice concerns. Follow-up recorded in section 10. Issue remains open.
 
 ## 9. Provenance, Sources and Privacy
 
@@ -232,3 +241,73 @@ Use test accounts or simulated billing data. Do not make real purchases for test
 - Related write-up: I064, https://github.com/RichardKCollins/ImproveXandGrok/blob/main/studies/grokbot-chat-bugs/2026-12-29-grokbot-faded-gray-progress-notes-contrast.md
 - Contrast guidance: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html and https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html
 - Human readers can browse all issues at https://richardcollins.org/improvement-node/
+
+## 10. Follow-up, December 31, 2026, 1:42 PM CT: Which Account, Apps, and Credits the Notice Concerns
+
+### 10.1 Investigations: Richard Collins's question
+
+On December 31, 2026, at 1:42 PM CT, Richard wrote in the Grok Bot conversation in X Chat:
+
+> What I do not know is "Do I have X credits" and "GrokBot credits" and is this note about GrokBot in X or in Grok.com"  Is it talking about my X account that also pays grokbot access? or was this a separate grokbot account not applicable to X where I am working? Are you using my X credits when you work? It needs to be complete, transparent and unambiguous.
+
+The original notice does not name the account, the plan, the apps, or the kind of credits involved. It appeared while Richard was working with Grok Bot in X Chat, but it does not say whether it applies to that place only or also to grok.com and other apps.
+
+### 10.2 Investigations: verified from Grok Bot's usage report at 1:42 PM CT
+
+- Plan: Premium. Weekly limit: 91.4% used.
+- The limit is shared with "the other apps on the plan". The report does not name those apps.
+- Of the 91.4%, Grok Bot used 87.4%. The difference between these two reported figures is 4.0 percentage points. This is a calculated difference; the report does not say which apps used it.
+- Reset: Saturday, January 2, 2027, at 6:25 PM CT.
+- $50 of "additional usage credits", unused. These pay for Grok Bot after the included usage runs out.
+- The notice in X Chat matches this Grok Bot usage: the same reset time (Saturday, January 2, at 6:25 PM) and about the same percentage (90% in the earlier notice, compared with 90.1% at 1:37 PM CT and 91.4% at 1:42 PM CT). The match is evidence that the notice concerns this Grok Bot usage; the notice itself does not state which account or apps it covers.
+- Grok Bot's public X reads use its own free access, not X API (developer) credits. X API credits are a separate product.
+
+### 10.3 Analyses: unanswered questions that the notice and settings should answer
+
+1. Which account is the Premium plan billed through: X Premium, grok.com, or another account? Is that the X account Richard uses, and how are his X, grok.com, and Grok Bot accounts linked?
+2. Which other apps share the weekly limit, and how much did each one use?
+3. Can the $50 of credits pay for anything besides Grok Bot, and how do they relate to X credits, X API credits, and grok.com?
+
+These questions remain unanswered. The available information supports only a narrower answer about Grok Bot's public X reads: those use Grok Bot's own free access rather than X API developer credits. It does not establish every billing relationship among X, grok.com, and Grok Bot. A person should not have to ask an AI which account is being charged.
+
+### 10.4 Plannings and corrections
+
+- Name the paying account and the plan in the notice itself, for example which service bills the plan and which signed-in account it belongs to. Show the same information in Usage settings, together with the linked accounts.
+- State where the notice applies, such as Grok Bot in X Chat, the Grok Bot app, Grok on X, and grok.com, as applicable.
+- List every app that shares the weekly limit, with each app's share of the usage. Put a short list in the notice and the full breakdown one click away.
+- Give the credit balance for each kind of credit, say what each can and cannot pay for, and say what happens when each runs out. If the user holds no balance of a particular kind, say so explicitly.
+- Use one consistent name for each kind of credit across X, grok.com, and Grok Bot. Distinguish additional usage credits from X API (developer) credits and from any other X or grok.com credits that exist.
+- Show a single account and usage page that makes the whole billing arrangement complete, transparent, and unambiguous, and let Grok Bot read and show the same details.
+- Steps: identify the billing and usage data already held for each account; agree on consistent names; add the fields to the notice, the settings, and the data available to Grok Bot; then test with linked and separate accounts.
+
+Proposed wording, using placeholders only for details that are still unknown:
+
+> Account: [paying account]. Plan: Premium, billed through [billing service].
+>
+> You have used 91.4% of this week's included usage, shared by [list of apps]. Grok Bot used 87.4%; [other apps and their shares]. The included usage resets on Saturday, January 2, 2027, at 6:25 PM CT.
+>
+> Additional usage credits: $50. These pay for [products covered]. They are separate from [other kinds of credits]. When the included usage runs out, Grok Bot will continue working and use these credits.
+>
+> [View account and usage details]
+
+### 10.5 Costings
+
+- Measured or recorded for this follow-up: 1 follow-up turn from Richard; 1 additional usage report; 3 groups of unanswered questions; 4 percentage figures for weekly usage across the two reports at 1:37 and 1:42 PM CT (90% displayed in the notice, 90.1%, 91.4%, and 87.4%).
+- Estimated additional effort, not measured: about 4 to 8 hours to gather and document the billing relationships, about 1 to 3 working days to add consistent account, app, and credit details across X, grok.com, and Grok Bot, and about 4 to 8 hours for testing. This is in addition to the estimates in section 4.2.
+
+### 10.6 Testings
+
+- Use a test account billed through X, another billed through grok.com, and accounts that are linked or separate. Each notice and its settings page name the correct paying account and plan.
+- Check that the per-app usage shares, allowing for displayed rounding, add up to the total weekly percentage, and that every sharing app is named.
+- Check each kind of credit balance against the billing record, and confirm that spending one kind changes only the products that kind covers.
+- Compare the names of credits across X, grok.com, Grok Bot notices, Usage settings, and Grok Bot's own usage report. The same credit has the same name everywhere.
+- Confirm that public X reads by Grok Bot do not deduct X API developer credits.
+- Ask a reader who has not seen this issue to identify, from the notice alone, who pays, which apps are covered, and which credits will be used.
+
+### 10.7 Monitorings and watchings for changes
+
+- At each weekly check for I073, compare the wording of the notice, Usage settings, and Grok Bot's usage report across X Chat and grok.com where available.
+- Watch for changes to plan names, shared limits, account linking, and credit names.
+- Keep I073 open until the questions in section 10.3 are answered by the notice and settings and the tests above pass.
+
+December 31, 2026, 1:42 PM CT: follow-up added. Issue remains open.
