@@ -1,0 +1,27 @@
+# format: TIF-Delimited-Inventory-v0.1
+# title: Assets manifest for Part 22 of the Grok Bot conversation log
+# owner: Richard Collins (The Internet Foundation)
+# license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# created: 2026-12-31 America/Chicago
+# encoding: UTF-8
+# delimiter: tab
+# note: withheld items are listed so the record is complete, but their files are not published; see context_note
+# field.1: part | string | part
+# field.2: turn_timestamp_ct | string | turn timestamp ct
+# field.3: sender | string | sender
+# field.4: kind | string | kind
+# field.5: readable_filename | string | readable filename
+# field.6: source_path_or_url | string | source path or url
+# field.7: creator_and_license | string | creator and license
+# field.8: provenance_and_method | string | provenance and method
+# field.9: observed_chat_download_name | string | observed chat download name
+# field.10: sha256 | string | sha256
+# field.11: dimensions_or_bytes | string | dimensions or bytes
+# field.12: embedded_metadata | string | embedded metadata
+# field.13: context_note | string | context note
+part	turn_timestamp_ct	sender	kind	readable_filename	source_path_or_url	creator_and_license	provenance_and_method	observed_chat_download_name	sha256	dimensions_or_bytes	embedded_metadata	context_note
+22	Dec 30, 2026, 9:00 AM CT	Richard Collins	screenprint attached by Richard	(withheld; no file published)	chat attachment de1f42785b8b64c378158e61c1902da805d7634d2b6c9794a31a8cc4bd570297.png (private attachment store; not copied)	Richard Collins	Screenshot of a search for "Bangla" in ChatGPT, showing a short list of chats and other results. Matched to chat media record t508ua0 at position 1697 (Dec 30, 2026, 9:00 AM CT). The attachment was a separate record entry; it is noted here at the related message.	image.png	609c022426d8858adbeb15bc3cd450b869f0cb480fd6212defb8bcc6657cbf90	3424x1926; 768617 bytes	Software: gnome-screenshot; Creation Time: Wed 30 Dec 2026 08:58:06 AM CST	Withheld: Logged-in ChatGPT screen showing Richard's account, recent conversation titles, browser bookmarks, and another person's contact details.
+22	Dec 30, 2026, 9:13 AM CT	Richard Collins	text file uploaded by Richard	(withheld; no file published)	chat attachment 94937b0971aaebca64c29df1a2cb77129e3392b18d8d50cde6b46c307f5cc02d.txt (private attachment store; not copied)	Richard Collins	List of files from which Grok Bot identified the 5.7M .bd table. Matched to chat media record t512ua0 at position 1711 (Dec 30, 2026, 9:13 AM CT). The attachment was a separate record entry; it is noted here at the related message.	files-2026-12-30.txt	04f28f18ec9ead2f84f28a9b1f47bcc2ab18b4a41f254167393eddf741767628	TXT; 1236 bytes	not examined	Withheld: Listing of files on Richard's home computer.
+22	Dec 30, 2026, 9:16 AM CT	Richard Collins	TSV file uploaded by Richard	(withheld; no file published)	chat attachment 8fa70c90da9b87caf91df1abb8f6ea0524c75b697b109771daa3b3519daae68e.tsv (private attachment store; not copied)	Richard Collins	Richard's January 27, 2026 table of .bd hosts from Common Crawl CC-MAIN-2025-18, 49,629 rows. Matched to chat media record t512ua1 at position 1714 (Dec 30, 2026, 9:16 AM CT). The attachment was a separate record entry; it is noted here at the related message.	CC_HostIndex_CC-MAIN-2025-18_bd_V1.tsv	6b802ad4fb59303d66fac33be878f852d34e8acdf5fa337e2bcbf05337312056	TSV; 5881607 bytes	not examined	Withheld: Data file uploaded by Richard; described here only.
+22	Dec 30, 2026, 9:22 AM CT	Grok Bot	ZIP archive sent by Grok Bot	(withheld; no file published)	chat attachment 3f326d802bc4b885c5d13566f2d39556581ea22245b92410f6cf8a03a3994cb0.zip (private attachment store; not copied)	Grok Bot for Richard Collins	Snapshot of the validated .bd data, with an offline searchable index.html, 14 tables, README.md, and the queries. Matched to chat media record t511s1717 at position 1717 (Dec 30, 2026, 9:22 AM CT). The attachment was a separate record entry; it is noted here at the related message.	bd-snapshot-2026-12-30.zip	3f326d802bc4b885c5d13566f2d39556581ea22245b92410f6cf8a03a3994cb0	ZIP; 3060896 bytes	not examined	Withheld: File sent privately to Richard in chat; not published with this log.
+22	Dec 30, 2026, 9:43 AM CT	Grok Bot	ZIP archive sent by Grok Bot	(withheld; no file published)	chat attachment 34ec9fbc2fa890bb3d078902389dd50c04994b87022f5483e19f6e9722166962.zip (private attachment store; not copied)	Grok Bot for Richard Collins	Tables for smaller .bd domains and Bangla-related names, with larger domains and domains with no fetched pages kept in separate views, and a record of the methods. Matched to chat media record t516s1733 at position 1733 (Dec 30, 2026, 9:43 AM CT). The attachment was a separate record entry; it is noted here at the related message.	bd-smaller-and-bangla-domains-2026-12-30.zip	34ec9fbc2fa890bb3d078902389dd50c04994b87022f5483e19f6e9722166962	ZIP; 1152069 bytes	not examined	Withheld: File sent privately to Richard in chat; not published with this log.
