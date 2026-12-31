@@ -70,3 +70,18 @@ No exporter was built. No conversation of Richard's was published for this proje
 3. The contents of an xAI data export. Richard's December 17, 2026 request was undelivered as of December 22 (issue I020).
 4. Whether ChatGPT share pages are captured by the Wayback Machine.
 5. Claims made by community tools about Grok Bot exports.
+
+## Update, December 31, 2026, about 3:45 AM CT
+
+Added section 1.4 to Grok Bot Article #17, with matching notes in sections 6 and 7, and updated the project page status and field-mapping TSV (new rows 13 and 14).
+
+1. In DevTools, the Network tab showed no separate conversation request when the page loaded, only a 0.6 kB "init" request, so the page appears to carry the conversation itself.
+2. Richard pasted a console script into his signed-in Chrome. It read /api/auth/session, then fetched /backend-api/conversation/{id} with the session's access token, and saved a 3.0 MB JSON file. These are internal, undocumented endpoints that can change.
+3. Comparison of the private console copy and the share copy:
+   - The conversation's own ID differs from the share ID.
+   - Both have all 116 of Richard's messages and the same 280 thinking notes. Every reply's text is in both; the share copy holds 37 replies twice, once flagged is_visually_hidden_from_conversation under a different ID.
+   - Only the console copy has 2 branches (stopped replies), additional conversation settings, and 2 tool-step titles.
+   - Only the share copy has the 92 web lookups with results and 17 other tool calls. Plugin outputs are hidden in both: the share says "redacted" and the console copy shows empty code.
+   - Both list the same 16 attachments by ID, and neither contains file bytes. File download through /backend-api/files/{id}/download is untested.
+4. Conclusion: a complete record needs both JSON copies plus the attachment files.
+5. pionxzh's ChatGPT Exporter is noted as an established tool to evaluate first. A bulk archiver is being built separately in tools/chatgpt-archiver; this update did not change it.

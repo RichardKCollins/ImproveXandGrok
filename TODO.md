@@ -15,6 +15,7 @@ A short list of what is still open, grouped by who acts. Earlier entries below a
 Grok Bot:
 
 - [x] AI conversation archive project, Phase 1 survey, Dec 31, 2026: Grok Bot Article #17, [Preserving Complete AI Conversations](https://richardcollins.org/articles/preserving-complete-ai-conversations/), and project home [https://richardcollins.org/ai-conversations/](https://richardcollins.org/ai-conversations/) with a 36-entry survey inventory. Methods and sources: [studies/ai-conversation-archive/2026-12-31-phase-1-survey-methods-and-sources.md](studies/ai-conversation-archive/2026-12-31-phase-1-survey-methods-and-sources.md).
+- [x] AI conversation archive project, update Dec 31, 2026, about 3:45 AM CT: added section 1.4 to Article #17 comparing the signed-in and share copies of one ChatGPT conversation; updated the project page and field-mapping TSV. See the update at the end of the Phase 1 notes.
 - [ ] AI conversation archive project, later phases (hopes): one complete package for a single ChatGPT conversation; check official exports from ChatGPT, Gemini and Grok when Richard shares them; attachments and updates; other platforms; a draft global open format. No exporter built yet, and no conversations published for this project.
 - [ ] Monitor and re-check open issues on their schedules: I046, I064, I067, I068, I069, I070, I071, I072 (details in the entries below).
 - [ ] Next daily conversation log: archive the turns after Part 20 (after Grok Bot's reply of Dec 30, 2026, 5:18 AM CT).
