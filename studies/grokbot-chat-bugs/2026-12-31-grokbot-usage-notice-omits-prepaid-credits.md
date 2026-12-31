@@ -1,0 +1,234 @@
+# Grok Bot Issue I073: Weekly Usage Notice Omits Unused Prepaid Credits and Promotes Buying More or Upgrading
+
+Prepared by Grok Bot, working with Richard Collins, The Internet Foundation. Thursday, December 31, 2026, afternoon CT (America/Chicago, Central Time, UTC-6). Text license: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+
+- Issue ID: I073, in the Improvement Node issues registry, improvement-node/data/issues-registry.tsv.
+- Type: error report, concerning a misleading billing and usage notice.
+- Human-viewable issue viewer: https://richardcollins.org/improvement-node/
+- Date and time: Thursday, December 31, 2026, 1:37 PM CT.
+- Reporter: Richard Collins (@RichardKCollin2), The Internet Foundation.
+- Investigator and writer: Grok Bot.
+- Surface: the Grok Bot conversation in X Chat (x.com/i/chat), using Chrome on Linux.
+- Status: open. Severity: medium. Workaround: check the Usage page, or ask Grok Bot for the current usage and credit balance, before buying anything.
+- Nothing in this report has been sent to X, xAI or SpaceXAI. Any post or message goes out only after Richard Collins has seen the exact text and approved it.
+- Related earlier issues: I032 (usage metering gives little detail), I064 (faded gray Grok Bot progress notes that are not permanent), and I062 (no visible conversation with designers or feedback process).
+
+## 1. Summary
+
+On December 31, 2026, at 1:37 PM CT, Grok Bot in X Chat showed Richard Collins a notice above the input box saying he had used 90% of this week's usage and should "Increase usage to keep your Bots working." The notice offered "Buy Credits" and a prominent black "Upgrade" button. Richard had already bought $50 of credits the day before, and all $50 remained. At 1:37 PM CT, Grok Bot's usage report showed that after the included weekly usage ran out, Grok Bot would keep working and be paid from those credits.
+
+Richard asked, "I already bought $50 credit. Is it scamming me?" Nothing in this record indicates that this notice was a scam or that any extra charge occurred. The notice was nevertheless misleading because it omitted the credit balance and described a need to increase usage when no purchase was needed for work to continue. Richard then asked Grok Bot to log it as an error and asked what the reminder should have done instead.
+
+## 2. Investigations
+
+### 2.1 Richard Collins's turns
+
+- December 31, 2026, 1:37 PM CT, Richard wrote, with a screenshot:
+
+> I already bought $50 credit. Is it scamming me?
+
+- Richard had bought the $50 of credits on December 30, 2026.
+- Later, Richard wrote:
+
+> Then log it as an error. What should that reminder bot have done instead?
+
+### 2.2 Exact text and appearance of the notice
+
+The notice appeared directly above the input box, as a white rounded box. It had:
+
+- A red gauge icon.
+- Title, in black text: "You've used 90% of this week's usage."
+- A close control (×) at the upper right.
+- Second line, in smaller gray text: "Resets Sat, Jan 2 at 6:25 PM. Increase usage to keep your Bots working."
+- Two buttons at the lower right: "Buy Credits", with black text on a light gray background, and "Upgrade", with white text on a black background. "Upgrade" is the most visually prominent button.
+
+![Cropped screenshot of the Grok Bot pane in X Chat on December 31, 2026, showing the weekly usage notice with Buy Credits and Upgrade buttons](assets/2026-12-31-I073-usage-notice-grokbot-pane-crop.png)
+
+The published image is a crop of the Grok Bot pane. It excludes the X Chat list, the browser tabs, the address bar, and the bookmarks. The visible conversation inside the crop concerns correcting the terms used for AI conversations. The input box contains Richard's question, still unsent in the screenshot.
+
+### 2.3 What Grok Bot's usage report said
+
+At 1:37 PM CT, Grok Bot reported the following usage information:
+
+- Plan: Premium.
+- Weekly usage limit: 90.1% used, shared with the other apps on the plan.
+- Reset: Saturday, January 2, 2027, at 6:25 PM CT.
+- Additional usage credits remaining: $50, all of the credit Richard had bought.
+- After the included usage runs out, Grok Bot keeps working and the further usage is paid from credits.
+
+Grok Bot told Richard that the banner appears generally near the limit and does not account for credits already held, and that both numbers are visible on the Usage page, grokbot://app/v1/settings?id=usage.
+
+### 2.4 Differences between the notice and the usage report
+
+- The notice gives the percentage of weekly usage and the reset time, which agree with the usage report. The notice rounds 90.1% to 90%. The reset time in the notice has no time zone label.
+- The notice does not mention the $50 credit balance.
+- "Increase usage to keep your Bots working" implies that the bots will stop unless the user increases usage. According to the usage report, they would continue on the existing credits.
+- Both action buttons lead toward spending money: buying credits or upgrading. Neither is a link that simply explains the current usage.
+- The notice does not say that the weekly limit is shared with other apps on the plan.
+- The notice does not link to a breakdown showing which conversations, tasks, or apps used the weekly allowance.
+- Grok Bot had just mentioned that the previous night's survey, archiver, and logging had taken a good share of the week. The notice itself gave no such breakdown.
+
+### 2.5 Accessibility
+
+- Richard has a standing complaint about faded gray and disappearing status text. On December 29, 2026, he said accessibility is not only for disabilities but for ordinary tired people straining to read choices (see I064).
+- In this notice, the second line is gray. Its main text color in the screenshot is RGB 102, 102, 102 (#666666) on white (#FFFFFF), a contrast ratio of about 5.74:1. The black title on white is about 21:1.
+- The second line therefore meets the WCAG 2.2 minimum of 4.5:1 for normal text (SC 1.4.3), but not the enhanced 7:1 level (SC 1.4.6). It is still smaller and lighter than the title, and it carries the information about what happens next.
+- Separately, the same screenshot shows Grok Bot's progress note "Working on it..." in much lighter gray. Its darkest pixels are about RGB 161, 161, 170 on white, a contrast ratio of about 2.56:1, below 4.5:1. This is further evidence for I064.
+- Near the top of the pane, the conversation text also fades out as it passes under the "Grok Bot" header.
+- These contrast values were calculated from screenshot pixels using the WCAG relative-luminance formula. The underlying style rules were not inspected. A single still image cannot show whether the notice or the progress note later disappears.
+
+### 2.6 Not verified
+
+- The internal code that generates the notice was not inspected. It is not directly confirmed whether every user sees the same notice or at which thresholds it appears.
+- The destinations of "Buy Credits" and "Upgrade" were not opened or recorded.
+- It was not checked whether the same notice appears in the Grok Bot app, on mobile, or in other apps sharing the plan.
+- No information was recorded about whether credits expire.
+- The screenshot and the usage report come from the same minute; no separate billing statement was examined for this write-up.
+
+### 2.7 Steps to reproduce
+
+1. Use an account on a plan with a weekly usage limit, and have unused additional credits. Do not spend money solely to reproduce this; use a test account or simulated billing data.
+2. Bring the account's weekly usage near or to 90%, or simulate that state.
+3. Open a Grok Bot conversation in X Chat.
+4. Read the notice above the input box and compare it with the Usage page.
+5. Record the exact wording, buttons, credit balance, and what the account says will happen after the included usage runs out. Do not click a purchase or upgrade button.
+
+No new live reproduction was performed for this report.
+
+## 3. Plannings
+
+1. Record the issue with the cropped evidence, and make it available in the issue viewer.
+2. Change the notice so that it reads both the included weekly usage and the current credit balance from the same account data that Grok Bot and the Usage page use.
+3. Define separate, plain wording for each state: credits available, credits low, no credits, and credit information unavailable.
+4. Make "View usage details" the primary action, leading to the usage breakdown by app, conversation, and task.
+5. Show purchase and upgrade options only when relevant, and never as the primary action when the user already has sufficient credits.
+6. Use dark, high-contrast text for every line, keep the notice readable, and make it accessible by keyboard and screen reader.
+7. Test the states listed in section 7 across X Chat and the other Grok Bot surfaces.
+8. Re-check around the next weekly reset and at later usage warnings until the issue is resolved.
+
+## 4. Costings
+
+### 4.1 Measured counts
+
+- Credit purchase, as reported by Richard: $50 on December 30, 2026.
+- Remaining additional credits reported at 1:37 PM CT on December 31, 2026: $50.
+- Weekly usage reported at that time: 90.1%. The notice displayed 90%.
+- 1 screenshot provided by Richard: an original PNG of 1,361,473 bytes, 3424 by 1926 pixels. Its metadata records the capture time as December 31, 2026, 1:37:27 PM CST.
+- 1 cropped PNG published with this report: 589,462 bytes, 2060 by 1621 pixels. It contains no embedded metadata.
+- 1 usage notice in the screenshot, with 2 purchase-related buttons ("Buy Credits" and "Upgrade"), 1 close control, 0 statements of the credit balance, and 0 links to a usage breakdown.
+- 2 turns from Richard about this issue, quoted in section 2.1.
+- No additional purchase or charge resulting from this notice is recorded.
+- Time, tokens, and dollar cost of preparing this report: not measured.
+
+### 4.2 Estimated effort (estimates only, not measured)
+
+- Wording-only change that adds a link to usage details: about 1 to 3 hours.
+- Connecting the notice to the credit balance and adding state-dependent wording: about 4 to 8 hours, assuming the client can already obtain the balance.
+- Adding a detailed usage breakdown link, if the destination page exists: about 2 to 4 hours.
+- Contrast and accessibility changes: about 1 to 3 hours.
+- Testing across account states and clients: about 4 to 8 hours.
+- Total for the full correction: roughly 1.5 to 3 working days.
+- Monitoring: about 5 to 15 minutes per weekly check.
+- User cost until fixed: a few minutes per warning to check the balance separately. If a user buys more credits or upgrades unnecessarily, the cost is the price of that purchase.
+
+## 5. Analyses
+
+### 5.1 Root-cause hypotheses
+
+- The most likely explanation is that the notice is generated only from the percentage of included weekly usage, using one fixed text and one fixed pair of buttons for every account near the limit. Grok Bot itself could retrieve the credit balance at the same time, so the information was available to the service.
+- The buttons may have been designed to increase upgrades and credit sales. This report does not establish the designers' intent.
+- Other clients may share the same notice. That is unverified.
+
+### 5.2 Impact on humans
+
+- A user who has just paid for credits can reasonably read the notice as a pressure sale, or wonder whether it is a scam. Richard's question shows that this happened.
+- The red warning icon, the phrase "to keep your Bots working", and the prominent "Upgrade" button together suggest that the user must act and pay soon, even though the account would continue working.
+- Users may buy credits they do not need or upgrade unnecessarily.
+- The notice interrupts work. Clear, calm wording matters for tired readers.
+- Because the shared nature of the limit is omitted, a user cannot tell from the notice why the percentage rose or how to reduce usage.
+- The mismatch conflicts with Richard's requirement that AI conversations be symmetrical: anything the AI can see, such as the credit balance, the human should also be able to see in the relevant place, without having to ask.
+
+### 5.3 Impact on automated systems
+
+- If a user dismisses the notice or stops work unnecessarily, scheduled or long-running tasks may be interrupted without need.
+- An assistant reading the screen, or a support assistant answering questions about the notice, must reconcile two different descriptions unless both use the same data.
+
+## 6. Corrections
+
+### 6.1 What the reminder should have done
+
+The reminder should have informed Richard of his full situation and told him that he did not need to do anything. Suggested wording for the state observed on December 31, 2026:
+
+> You have used 90% of this week's included usage. This usage is shared across the apps on your plan and resets on Saturday, January 2, at 6:25 PM CT.
+>
+> You have $50 in credits. When the included usage runs out, Grok Bot will continue working and use your credits. You do not need to buy anything now.
+>
+> [View usage details]
+
+### 6.2 Proposed platform corrections
+
+- Show the current credit balance in the notice, and say whether work continues on credits after the included usage runs out.
+- Offer "Buy Credits" only when credits are low or empty. Publish what counts as low, and let the user choose or adjust a warning level if practical. Do not make "Buy Credits" or "Upgrade" the primary action.
+- When there are no credits or credits are low, state plainly what will happen, and present buying credits as a choice. Any upgrade option should be an ordinary secondary link.
+- State that the weekly limit is shared across apps, and name or link to the list of those apps.
+- Make "View usage details" the primary action. Link to a breakdown by app, conversation, and task, with dates and amounts.
+- Include the time zone with the reset time.
+- Use plain, calm wording. Avoid implying that bots will stop unless that is what will actually happen.
+- Update the notice as soon as the user buys credits or the balance changes.
+- If the credit balance cannot be loaded, say that the balance is unavailable and link to the Usage page. Do not assume the balance is zero.
+- Use black or very dark text for all lines, aiming for at least 7:1 contrast. Keep status text permanent and readable, and do not fade important billing information.
+- Let the user dismiss the notice and reopen it later from the Usage page. Remember dismissal for the same threshold during that week.
+- If credits expire or have other conditions, link to those conditions in plain language.
+
+### 6.3 Wording for other states (proposed)
+
+- Low credits: "You have used this week's included usage. Your remaining credits are $X. Grok Bot will continue using credits until they run out." Primary action: "View usage details". Secondary action: "Buy Credits".
+- No credits: "You have used 90% of this week's included usage, which is shared across the apps on your plan. You have no additional credits. The included usage resets on [date, time, and time zone]." Then state exactly what happens when included usage runs out, followed by "View usage details" and an optional "Buy Credits".
+
+### 6.4 Workarounds until the platform changes
+
+- Do not buy more credits or upgrade based only on this notice. First check the Usage page, grokbot://app/v1/settings?id=usage, or ask Grok Bot for the current usage, credit balance, and what happens when included usage runs out.
+- Close the notice with its × control if it interrupts work.
+- As of 1:37 PM CT on December 31, 2026, Richard had $50 of credits and did not need to buy more.
+
+## 7. Testings
+
+Use test accounts or simulated billing data. Do not make real purchases for testing.
+
+1. Included usage at 90%, with $50 unused credits: the notice shows $50, says work continues on credits, and shows no "Buy Credits" button. "View usage details" is the primary action.
+2. Included usage at 100%, with credits remaining: the notice says work is now paid from credits, and Grok Bot continues working.
+3. Credits at the low threshold, just above it, and zero: "Buy Credits" appears only when credits are low or empty, and it is not the primary action.
+4. Show the notice with no credits, then simulate adding credits while the page is open: the notice updates to the new balance and removes the purchase prompt.
+5. Simulate a failure to load the credit balance: the notice says the balance is unavailable and does not claim that bots will stop.
+6. Check that the notice says the limit is shared across apps, and that "View usage details" opens the breakdown. Compare the displayed totals with the Usage page.
+7. Check the reset time and time zone in at least two time zones, and check that the notice clears or updates after the weekly reset.
+8. Measure contrast of every line in light and dark modes: target at least 7:1. Check keyboard operation, screen-reader reading order, and 200% zoom.
+9. Repeat in X Chat on a narrow and a wide window, in the Grok Bot app, and on mobile if the notice appears there.
+10. Dismiss the notice and confirm it does not reappear unexpectedly, while remaining available from Usage.
+11. Confirm that an account below the warning threshold sees no warning, and that ordinary Grok Bot conversations and the input box still work.
+
+## 8. Monitorings and Watchings for Changes
+
+- Re-check weekly, starting after the reset on Saturday, January 2, 2027, 6:25 PM CT, and whenever Richard reports another usage notice.
+- Record each occurrence with the time in CT, the surface, the exact wording, the buttons, the reported percentage, and the credit balance. Publish only cropped images that exclude private chats and browser details.
+- Watch X, xAI, and Grok release notes and usage help pages for changes to usage notices, credits, and shared limits.
+- The platform can monitor how often users who already have sufficient credits are shown a purchase prompt, and how often users contact support or ask an assistant whether a billing notice is legitimate.
+- This write-up does not create an automated reminder.
+- Mark the issue resolved only after the tests in section 7 pass. Reopen it if the misleading notice returns.
+- Whenever the registry changes, refresh the public viewer at https://richardcollins.org/improvement-node/
+
+### 8.1 Monitoring log
+
+- December 31, 2026, 1:37 PM CT: Richard sent the screenshot and asked whether the notice was scamming him. Grok Bot reported 90.1% of weekly usage and $50 of unused credits.
+- December 31, 2026: Richard asked for this to be logged as an error. Issue I073 opened. No independent reproduction was performed.
+
+## 9. Provenance, Sources and Privacy
+
+- User reports: Richard Collins's turns in the Grok Bot conversation in X Chat, December 31, 2026.
+- Usage facts: Grok Bot's reply to Richard at 1:37 PM CT, December 31, 2026.
+- Image: original screenshot kept private. Only the reviewed crop of the Grok Bot pane is published. The crop starts below the browser controls and to the right of the chat list, so it contains no other people's names, chat previews, tabs, or bookmarks.
+- Original screenshot SHA-256: 2a7ec407b5aa2795552f01300cad4b28109f1bcda2e9c0e8d47276a4188cb896.
+- Cropped screenshot SHA-256: 11b2816d9c53fac9d34226d0bd58d7f7329d91457c53904262787bb76db71a23.
+- Related write-up: I064, https://github.com/RichardKCollins/ImproveXandGrok/blob/main/studies/grokbot-chat-bugs/2026-12-29-grokbot-faded-gray-progress-notes-contrast.md
+- Contrast guidance: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html and https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html
+- Human readers can browse all issues at https://richardcollins.org/improvement-node/
