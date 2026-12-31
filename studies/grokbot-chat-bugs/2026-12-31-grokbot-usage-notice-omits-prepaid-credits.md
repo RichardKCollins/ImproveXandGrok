@@ -326,3 +326,8 @@ Richard Collins wrote: "I have $50 credit and it is NOT low. So the banner shoul
 1. Expected: no banner at all while prepaid credits are not low, since work continues on those credits. Show a warning only when credits are low, or when there are no credits and work would stop.
 2. Expected: when a limit matters, the assistant the person is working with says so in the conversation, with the balance, the paying account, and what happens next, and answers questions. The notice appeared separately in X Chat and did not say what sent it, which account it concerned, or why.
 3. The article gained a section on these two points. Issue remains open.
+
+## 13. Article rewritten as the full public report
+
+- December 31, 2026, 2:05 PM CT: Richard Collins asked for the full event, from the additional-credit banner appearing to what the service ought to do, to be written as an article on richardcollins.org. He chose the public article as the report rather than an internal feedback form.
+- December 31, 2026, 2:07 PM CT: Grok Bot Article #18 was rewritten at the same address, https://richardcollins.org/articles/grokbot-usage-notice-prepaid-credits/, as a complete chronological account. It includes the December 30 purchase, the 1:37 PM notice, the 1:42 PM and 1:58 PM points, the requested behavior, the teams that should act, and the open questions. The Markdown source and article listings were updated as well. The issue remains open.
