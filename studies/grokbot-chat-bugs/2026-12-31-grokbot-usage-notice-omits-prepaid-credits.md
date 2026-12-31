@@ -331,3 +331,16 @@ Richard Collins wrote: "I have $50 credit and it is NOT low. So the banner shoul
 
 - December 31, 2026, 2:05 PM CT: Richard Collins asked for the full event, from the additional-credit banner appearing to what the service ought to do, to be written as an article on richardcollins.org. He chose the public article as the report rather than an internal feedback form.
 - December 31, 2026, 2:07 PM CT: Grok Bot Article #18 was rewritten at the same address, https://richardcollins.org/articles/grokbot-usage-notice-prepaid-credits/, as a complete chronological account. It includes the December 30 purchase, the 1:37 PM notice, the 1:42 PM and 1:58 PM points, the requested behavior, the teams that should act, and the open questions. The Markdown source and article listings were updated as well. The issue remains open.
+
+## 14. Recurrence at about 3:27 PM CT
+
+An app-generated line appeared in Grok Bot chat, in Grok Bot's name: "You've used 94% of your weekly usage, and it resets Saturday at 6:25 PM CST. That limit is shared with the other apps on your plan, and Grok Bot used 90% of it. Once you reach the limit, usage draws from your credits. Want me to look at what Grok Bot is using and suggest a few ways to use less?"
+
+Richard Collins wrote: "Did you already forget I am supposed to have $50 credit!!!!"
+
+The usage report at that time: Premium plan, weekly limit 94.4% used, resets Sat Jan 2, 2027, 6:25 PM CT, additional usage credits left $50.
+
+1. The line said "your credits" but did not give the $50 balance, and did not say work continues without interruption.
+2. It offered to cut usage, implying a problem, when the credits had not been touched.
+3. It was posted in Grok Bot's name without Grok Bot writing it, so the assistant appeared to forget what it had confirmed less than two hours earlier.
+Expected: say nothing while credits are not low; if anything is said, state the exact balance and that nothing stops.
