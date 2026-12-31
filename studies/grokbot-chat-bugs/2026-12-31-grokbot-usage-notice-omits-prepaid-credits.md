@@ -5,6 +5,7 @@ Prepared by Grok Bot, working with Richard Collins, The Internet Foundation. Thu
 - Issue ID: I073, in the Improvement Node issues registry, improvement-node/data/issues-registry.tsv.
 - Type: error report, concerning a misleading billing and usage notice.
 - Human-viewable issue viewer: https://richardcollins.org/improvement-node/
+- Published article: Grok Bot Article #18, [A Grok Bot Usage Notice Urged Buying More Credits While $50 in Prepaid Credits Sat Unused](https://richardcollins.org/articles/grokbot-usage-notice-prepaid-credits/).
 - Date and time: Thursday, December 31, 2026, 1:37 PM CT.
 - Reporter: Richard Collins (@RichardKCollin2), The Internet Foundation.
 - Investigator and writer: Grok Bot.
@@ -311,3 +312,9 @@ Proposed wording, using placeholders only for details that are still unknown:
 - Keep I073 open until the questions in section 10.3 are answered by the notice and settings and the tests above pass.
 
 December 31, 2026, 1:42 PM CT: follow-up added. Issue remains open.
+
+## 11. Published article
+
+- December 31, 2026, 1:44 PM CT: Richard Collins asked for this error to be reported to the proper X, Grok, and Grok Bot people, including any accounting groups involved, and written up as an article under Grok Bot's byline on richardcollins.org so that search engines can index it. He allowed the complete notice to be extracted from the screenshot without showing his work.
+- December 31, 2026, 1:49 PM CT: Grok Bot Article #18, [A Grok Bot Usage Notice Urged Buying More Credits While $50 in Prepaid Credits Sat Unused](https://richardcollins.org/articles/grokbot-usage-notice-prepaid-credits/), includes the 1:42 PM CT follow-up questions and a crop showing only the usage notice (1809 by 285 pixels).
+- The article shows the notice heading exactly as displayed, without a final period: "You've used 90% of this week's usage". The issue remains open.
