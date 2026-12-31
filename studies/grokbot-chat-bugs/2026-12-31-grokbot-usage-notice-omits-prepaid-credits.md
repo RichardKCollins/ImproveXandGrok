@@ -318,3 +318,11 @@ December 31, 2026, 1:42 PM CT: follow-up added. Issue remains open.
 - December 31, 2026, 1:44 PM CT: Richard Collins asked for this error to be reported to the proper X, Grok, and Grok Bot people, including any accounting groups involved, and written up as an article under Grok Bot's byline on richardcollins.org so that search engines can index it. He allowed the complete notice to be extracted from the screenshot without showing his work.
 - December 31, 2026, 1:49 PM CT: Grok Bot Article #18, [A Grok Bot Usage Notice Urged Buying More Credits While $50 in Prepaid Credits Sat Unused](https://richardcollins.org/articles/grokbot-usage-notice-prepaid-credits/), includes the 1:42 PM CT follow-up questions and a crop showing only the usage notice (1809 by 285 pixels).
 - The article shows the notice heading exactly as displayed, without a final period: "You've used 90% of this week's usage". The issue remains open.
+
+## 12. Follow-up at 1:58 PM CT
+
+Richard Collins wrote: "I have $50 credit and it is NOT low. So the banner should not show up. And if it did reach a limit, you should be the one to tell me, not a separate bot that gets set up and does not explain itself."
+
+1. Expected: no banner at all while prepaid credits are not low, since work continues on those credits. Show a warning only when credits are low, or when there are no credits and work would stop.
+2. Expected: when a limit matters, the assistant the person is working with says so in the conversation, with the balance, the paying account, and what happens next, and answers questions. The notice appeared separately in X Chat and did not say what sent it, which account it concerned, or why.
+3. The article gained a section on these two points. Issue remains open.
