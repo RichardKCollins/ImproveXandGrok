@@ -1,0 +1,12 @@
+// Opens the archiver page when the toolbar icon is clicked.
+// SPDX-License-Identifier: MIT
+chrome.action.onClicked.addListener(async () => {
+  const url = chrome.runtime.getURL('archive.html');
+  const tabs = await chrome.tabs.query({ url });
+  if (tabs.length) {
+    await chrome.tabs.update(tabs[0].id, { active: true });
+    if (tabs[0].windowId !== undefined) await chrome.windows.update(tabs[0].windowId, { focused: true });
+  } else {
+    await chrome.tabs.create({ url });
+  }
+});
