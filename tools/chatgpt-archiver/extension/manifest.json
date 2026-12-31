@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "ChatGPT Conversation Archiver",
+  "name": "ChatGPT (OpenAI) Conversation Archiver",
   "version": "0.1.0",
-  "description": "Backs up all of your own ChatGPT conversations and their files to your Downloads folder. Nothing is sent anywhere else.",
+  "description": "ChatGPT (OpenAI): backs up all of your own conversations, their turns and their files to your Downloads folder. Nothing is sent anywhere else.",
   "permissions": [
     "downloads",
     "storage",
@@ -15,7 +15,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Open ChatGPT Conversation Archiver"
+    "default_title": "Open ChatGPT (OpenAI) Conversation Archiver"
   },
   "icons": {},
   "optional_host_permissions": [

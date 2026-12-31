@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Offline viewer for conversations saved by ChatGPT Conversation Archiver.
+"""ChatGPT (OpenAI) conversations saved on this computer: offline viewer.
 
-Version 0.1.1, December 31, 2026. SPDX-License-Identifier: MIT.
+Version 0.1.3, December 31, 2026. SPDX-License-Identifier: MIT.
 Usage:
     python3 chatgpt-viewer-2026-12-31.py ARCHIVE_FOLDER_OR_CONVERSATION_JSON
 
@@ -81,7 +81,7 @@ def file_id_from_pointer(p):
 
 def extract_files(conv):
     """Same rules as the extension: attachments, file content references,
-    asset pointers, and sandbox links in assistant messages that have no file id."""
+    asset pointers, and sandbox links in assistant turns that have no file id."""
     files = {}
     sandbox = {}
 
@@ -286,6 +286,421 @@ def is_main(m):
     return kind in ("text", "multimodal_text", "audio_transcription")
 
 
+
+AI_NAME = "ChatGPT (OpenAI)"
+VIEWER_VERSION = "0.1.3"
+HOME_TITLE = "ChatGPT (OpenAI) conversations saved on this computer"
+
+
+def D(value):
+    return value if isinstance(value, dict) else {}
+
+
+def first_name(*values):
+    for value in values:
+        if isinstance(value, str) and value.strip():
+            return clean(value.strip())
+    return ""
+
+
+def person_from_data(conv):
+    """Find an explicitly stored person or account name; never infer one from conversation text."""
+    for key in ("person_name", "account_name", "user_name", "display_name", "user_display_name", "owner_name"):
+        name = first_name(conv.get(key))
+        if name:
+            return name, key
+    for key in ("owner", "account", "user", "author", "creator"):
+        obj = conv.get(key)
+        if isinstance(obj, dict):
+            for sub in ("name", "display_name", "displayName", "username", "full_name"):
+                name = first_name(obj.get(sub))
+                if name:
+                    return name, key + "." + sub
+            for nested in ("user", "profile"):
+                inner = D(obj.get(nested))
+                name = first_name(inner.get("name"), inner.get("display_name"), inner.get("displayName"))
+                if name:
+                    return name, key + "." + nested
+    for nid, node in (conv.get("mapping") or {}).items():
+        m = D(D(node).get("message"))
+        author = D(m.get("author"))
+        if author.get("role") != "user":
+            continue
+        am = D(author.get("metadata"))
+        md = D(m.get("metadata"))
+        candidates = [
+            (author.get("name"), "author.name"),
+            (author.get("display_name"), "author.display_name"),
+            (am.get("name"), "author.metadata.name"),
+            (am.get("display_name"), "author.metadata.display_name"),
+            (am.get("displayName"), "author.metadata.displayName"),
+            (md.get("user_name"), "metadata.user_name"),
+            (md.get("display_name"), "metadata.display_name"),
+            (md.get("account_name"), "metadata.account_name"),
+        ]
+        for value, field in candidates:
+            name = first_name(value)
+            if name:
+                return name, "saved turn " + field
+    return "", ""
+
+
+def classify(m):
+    if not m:
+        return "", ""
+    author = D(m.get("author"))
+    role = clean(author.get("role") or "unknown")
+    ct = m.get("content")
+    kind = D(ct).get("content_type") or ""
+    recipient = m.get("recipient")
+    if role == "user":
+        return "person", ""
+    if role == "tool":
+        real = clean(D(author.get("metadata")).get("real_author") or "")
+        name = author.get("name") or (real[5:] if real.startswith("tool:") else "")
+        return "tool_result", clean(name or "(name not recorded)")
+    if role == "assistant":
+        if recipient and recipient != "all":
+            return "tool_call", clean(recipient)
+        if kind == "thoughts":
+            return "thinking", ""
+        if kind in ("reasoning_recap", "reasoning_summary"):
+            return "reasoning", ""
+        if kind in ("model_editable_context",):
+            return "memory", ""
+        return "reply", ""
+    if role == "system":
+        return "system", ""
+    return "other", role
+
+
+def actor_label(category, tool, person):
+    return {
+        "person": person + " wrote",
+        "reply": "ChatGPT replied",
+        "tool_call": "ChatGPT used tool " + clean(tool),
+        "tool_result": "Tool " + clean(tool) + " returned",
+        "thinking": "ChatGPT thinking notes",
+        "reasoning": "ChatGPT reasoning summary",
+        "memory": "ChatGPT saved context",
+        "system": "ChatGPT system instructions",
+        "": "Empty node",
+    }.get(category, "Turn from " + clean(tool or category))
+
+
+def pretty_json(value):
+    if isinstance(value, str):
+        return clean(value)
+    return clean(json.dumps(value, ensure_ascii=False, indent=2))
+
+
+def meaningful(value):
+    return value is not None and value != "" and value != [] and value != {}
+
+
+# Technical bookkeeping remains available in the complete original record.
+BOOKKEEPING = {
+    "turn_id", "turn_exchange_id", "working_turn_id", "parent_id", "request_id",
+    "shared_conversation_id", "can_save", "cot_version", "chime_version",
+    "model_slug", "resolved_model_slug", "default_model_slug", "thinking_effort",
+    "reasoning_status", "serialization_metadata", "message_source",
+    "safe_urls", "tool_icons", "is_visually_hidden_from_conversation",
+    "finish_details", "is_complete", "attachments",
+}
+
+EXTRA_TITLES = {
+    "dil_v2_reasoning": "ChatGPT recorded tool activity, search queries and sources",
+    "search_result_groups": "Search results recorded by ChatGPT",
+    "content_references": "Citations, files and other content references",
+    "genui_components": "Generated objects and components",
+    "flora_browser_screenshots": "ChatGPT browser screenshots",
+    "invoked_resource": "Resource used by ChatGPT",
+    "model_dil_v2": "Generated rendering data",
+}
+
+
+def hidden_flags(m):
+    flags = []
+    for prefix, obj in (("", m), ("metadata.", D(m.get("metadata"))), ("content.", D(m.get("content")))):
+        for k, value in obj.items():
+            if value and re.fullmatch(r"(?:is_)?(?:visually_)?hidden(?:_from_conversation)?|hidden_from_user|is_hidden_from_user", k):
+                flags.append(prefix + k)
+            elif k == "visibility" and isinstance(value, str) and value.lower() in ("hidden", "invisible"):
+                flags.append(prefix + k)
+    return flags
+
+
+def content_has_text(ct):
+    if not isinstance(ct, dict):
+        return meaningful(ct)
+    if isinstance(ct.get("parts"), list):
+        return any(meaningful(p) for p in ct["parts"])
+    for k in ("text", "content", "result", "thoughts", "model_set_context", "user_instructions", "user_profile"):
+        if meaningful(ct.get(k)):
+            return True
+    return False
+
+
+def turn_content(m, context_queries=None):
+    """Return the primary text and additional recorded details, all as inert text."""
+    category, tool = classify(m)
+    ct = m.get("content") or {}
+    md = D(m.get("metadata"))
+    text = message_text(m)
+    if category in ("tool_call", "tool_result"):
+        if not content_has_text(ct):
+            text = ("No tool arguments were saved in this turn." if category == "tool_call"
+                    else "No returned content was saved in this turn.")
+        elif isinstance(ct, dict):
+            # Preserve the original arguments or result exactly, including code language.
+            if ct.get("content_type") == "code" and isinstance(ct.get("text"), str):
+                text = clean(ct["text"])
+                if ct.get("language"):
+                    text = "Language: " + clean(ct["language"]) + "\n\n" + text
+            extra_content = {k: x for k, x in ct.items()
+                             if k not in ("content_type", "parts", "text", "content", "result", "language",
+                                          "thoughts") and meaningful(x)}
+            if extra_content:
+                text += "\n\nAdditional tool content:\n" + pretty_json(extra_content)
+    elif isinstance(ct, dict):
+        if ct.get("content_type") == "thoughts":
+            chunks = []
+            for t in ct.get("thoughts") or []:
+                if isinstance(t, dict):
+                    extra = {k: x for k, x in t.items()
+                             if k not in ("summary", "content", "finished") and meaningful(x)}
+                    if extra:
+                        chunks.append(pretty_json(extra))
+            if chunks:
+                text = "\n\n".join(x for x in [text, "Additional thinking notes:\n" + "\n".join(chunks)] if x)
+        elif isinstance(ct.get("parts"), list):
+            extra_content = {k: x for k, x in ct.items() if k not in ("content_type", "parts") and meaningful(x)}
+            if extra_content:
+                text = "\n\n".join(x for x in [text, pretty_json(extra_content)] if x)
+
+    sections = []
+    other_fields = []
+    queries = []
+    qseen = set()
+
+    def find_queries(obj, key=""):
+        if isinstance(obj, dict):
+            for k, x in obj.items():
+                find_queries(x, k)
+        elif isinstance(obj, list):
+            for x in obj:
+                find_queries(x, key)
+        elif isinstance(obj, str) and obj.strip() and key.lower() in (
+                "q", "query", "queries", "search_query", "search_queries", "search_term", "search_terms"):
+            if obj not in qseen:
+                qseen.add(obj)
+                queries.append(obj)
+
+    def scan_query_source(obj):
+        find_queries(obj)
+        if isinstance(obj, str):
+            try:
+                parsed = json.loads(obj)
+            except (ValueError, TypeError):
+                return
+            if isinstance(parsed, (dict, list)):
+                find_queries(parsed)
+
+    if category == "tool_call":
+        scan_query_source(ct)
+        if isinstance(ct, dict):
+            for p in ct.get("parts") or []:
+                scan_query_source(p)
+            scan_query_source(ct.get("text"))
+    dil = md.get("dil_v2_reasoning")
+    if isinstance(dil, dict):
+        scan_query_source(dil.get("appData"))
+    for k in ("search_query", "search_queries", "queries", "query"):
+        if k in md:
+            find_queries(md[k], k)
+    if queries:
+        sections.append("Search queries:\n" + "\n".join("%d. %s" % (i + 1, q) for i, q in enumerate(queries)))
+
+    simple = []
+    priority = ["dil_v2_reasoning", "search_result_groups", "content_references",
+                "flora_browser_screenshots", "genui_components", "invoked_resource"]
+    keys = [k for k in priority if k in md] + [k for k in md if k not in priority]
+    for k in keys:
+        x = md[k]
+        if not meaningful(x) or k in BOOKKEEPING or k.startswith("poll_"):
+            continue
+        if k == "dil_v2_reasoning" and isinstance(x, dict) and isinstance(x.get("appData"), dict):
+            app = x["appData"]
+            items = app.get("items") or []
+            if not items and not app.get("tool_count"):
+                continue
+            shown = {a: b for a, b in app.items() if a not in ("messages", "icon") and meaningful(b)}
+            lines = []
+            if isinstance(items, list):
+                for it in items:
+                    if not isinstance(it, dict):
+                        lines.append(pretty_json(it))
+                        continue
+                    filtered = {a: b for a, b in it.items()
+                                if a not in ("icon", "moreQueriesLabel", "moreResourcesLabel", "showLessLabel", "isActive")
+                                and meaningful(b)}
+                    lines.append(pretty_json(filtered))
+            rest = {a: b for a, b in shown.items() if a not in ("items", "version")}
+            if rest:
+                lines.insert(0, pretty_json(rest))
+            sections.append(EXTRA_TITLES[k] + ":\n" + "\n\n".join(lines))
+            continue
+        if k in ("model_dil_v2", "web_search_excluded_hosts", "hide_inline_actions",
+                 "disable_turn_actions", "open_thread_summary", "model_switcher_deny",
+                 "is_thinking_preamble_message"):
+            other_fields.append(k)
+            continue
+        if k == "content_references" and isinstance(x, list):
+            lines = []
+            for ref in x:
+                if not isinstance(ref, dict):
+                    lines.append(pretty_json(ref))
+                    continue
+                title = "hidden by ChatGPT" if ref.get("type") == "hidden" else clean(ref.get("type") or "reference")
+                filtered = {a: b for a, b in ref.items()
+                            if a not in ("safe_urls",) and meaningful(b)}
+                if ref.get("type") == "hidden" and ref.get("safe_urls"):
+                    filtered["safe_urls"] = ref["safe_urls"]
+                lines.append("[" + title + "]\n" + pretty_json(filtered))
+            sections.append(EXTRA_TITLES[k] + ":\n" + "\n\n".join(lines))
+            continue
+        if k == "search_result_groups" and isinstance(x, list):
+            lines = []
+            for group in x:
+                if isinstance(group, dict) and isinstance(group.get("entries"), list):
+                    for entry in group["entries"]:
+                        if isinstance(entry, dict):
+                            vals = []
+                            for field in ("title", "url", "snippet", "attribution", "pub_date", "ref_id"):
+                                if meaningful(entry.get(field)):
+                                    vals.append(field + ": " + (clean(entry[field]) if isinstance(entry[field], str)
+                                                               else clean(dump(entry[field]))))
+                            for field, value in entry.items():
+                                if field not in ("type", "title", "url", "snippet", "attribution", "pub_date", "ref_id") and meaningful(value):
+                                    vals.append(field + ": " + (value if isinstance(value, str) else clean(dump(value))))
+                            lines.append("\n".join(vals))
+                        else:
+                            lines.append(pretty_json(entry))
+                    rest = {a: b for a, b in group.items() if a not in ("type", "entries", "domain") and meaningful(b)}
+                    if rest:
+                        lines.append(pretty_json(rest))
+                else:
+                    lines.append(pretty_json(group))
+            if lines:
+                sections.append(EXTRA_TITLES[k] + ":\n\n" + "\n\n".join(x for x in lines if x))
+            continue
+        if isinstance(x, (str, int, float, bool)) and "\n" not in clean(x) and k not in EXTRA_TITLES:
+            value = clean(x)
+            if k in ("reasoning_start_time", "reasoning_end_time") and isinstance(x, (int, float)):
+                value = fmt_time(x) + " (" + clean(x) + ")"
+            simple.append(k + ": " + value)
+        else:
+            sections.append(EXTRA_TITLES.get(k, k) + ":\n" + pretty_json(x))
+    if simple:
+        sections.append("Other recorded details:\n" + "\n".join(simple))
+    return clean(text), [clean(s) for s in sections], other_fields
+
+
+def collect_file_details(conv):
+    """Collect recorded file metadata across a conversation without inventing missing values."""
+    catalog = {}
+
+    def remember(fid, obj=None, name=""):
+        fid = clean(fid)
+        if not fid:
+            return
+        f = catalog.setdefault(fid, {"name": "", "size": None, "mime": "", "library_file_id": "", "paths": []})
+        if name and not f["name"]:
+            f["name"] = clean(name)
+        if isinstance(obj, dict):
+            if not f["name"]:
+                f["name"] = first_name(obj.get("name"), obj.get("file_name"), obj.get("filename"),
+                                       obj.get("title") if fid else "")
+            if f["size"] is None:
+                for k in ("size", "size_bytes", "bytes", "file_size"):
+                    if obj.get(k) is not None and obj.get(k) != "":
+                        f["size"] = obj[k]
+                        break
+            if not f["mime"]:
+                f["mime"] = first_name(obj.get("mime_type"), obj.get("mimeType"), obj.get("mime"),
+                                       obj.get("content_type") if isinstance(obj.get("content_type"), str)
+                                       and "/" in obj.get("content_type") else "")
+            if not f["library_file_id"] and obj.get("library_file_id"):
+                f["library_file_id"] = clean(obj["library_file_id"])
+        return f
+
+    refs = defaultdict(list)
+
+    def ref(nid, fid):
+        if fid not in refs[nid]:
+            refs[nid].append(fid)
+
+    nodes = conv.get("mapping") or {}
+    # Read explicit attachments first so their exact names take priority.
+    for nid, node in nodes.items():
+        m = D(D(node).get("message"))
+        md = D(m.get("metadata"))
+        for j, a in enumerate(md.get("attachments") or []):
+            if isinstance(a, dict):
+                fid = a.get("id") or ("attachment-without-id:%s:%d" % (nid, j))
+                remember(fid, a)
+                ref(nid, clean(fid))
+        for cr in md.get("content_references") or []:
+            if isinstance(cr, dict) and cr.get("type") in ("file", "attachment", "image") and (
+                    cr.get("id") or cr.get("file_id") or cr.get("name")):
+                fid = cr.get("id") or cr.get("file_id") or ("reference-without-id:%s:%s" % (nid, cr.get("name")))
+                remember(fid, cr)
+                ref(nid, clean(fid))
+
+    for nid, node in nodes.items():
+        m = D(D(node).get("message"))
+        if not m:
+            continue
+
+        def walk(obj, path):
+            if isinstance(obj, list):
+                for x in obj:
+                    walk(x, path)
+                return
+            if isinstance(obj, dict):
+                for key in ("asset_pointer", "audio_asset_pointer"):
+                    fid = file_id_from_pointer(obj.get(key))
+                    if fid:
+                        remember(fid, obj)
+                        ref(nid, fid)
+                fid = obj.get("file_id")
+                if isinstance(fid, str) and fid:
+                    remember(fid, obj)
+                    ref(nid, fid)
+                for k, x in obj.items():
+                    if k == "validationWarnings":
+                        continue
+                    walk(x, path + "." + k)
+            elif isinstance(obj, str):
+                if obj.startswith(("sediment://", "file-service://")):
+                    fid = file_id_from_pointer(obj)
+                    if fid:
+                        remember(fid)
+                        ref(nid, fid)
+                if "sandbox:/mnt/data/" in obj:
+                    for match in SANDBOX.finditer(obj):
+                        from urllib.parse import unquote
+                        p = unquote(match.group(1))
+                        role = D(m.get("author")).get("role")
+                        sid = "sandbox:%s:%s" % (m.get("id") or nid, p)
+                        remember(sid, name=p.split("/")[-1])
+                        catalog[sid]["paths"] = [p]
+                        catalog[sid]["sandbox"] = True
+                        ref(nid, sid)
+        walk(m.get("content"), "content")
+        walk(m.get("metadata"), "metadata")
+    return catalog, refs
+
 def inside(root, path):
     try:
         r = os.path.realpath(root)
@@ -308,7 +723,17 @@ CREATE TABLE nodes (
 );
 CREATE TABLE pieces (
  id INTEGER PRIMARY KEY, conv INTEGER, node INTEGER, part INTEGER,
- parts INTEGER, text TEXT
+ parts INTEGER, text TEXT, extra INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE turn_info (
+ node INTEGER PRIMARY KEY, category TEXT, tool TEXT, model TEXT, details TEXT
+);
+CREATE TABLE conversation_info (
+ conv INTEGER PRIMARY KEY, person TEXT, person_source TEXT, counts TEXT,
+ default_model TEXT, settings BLOB
+);
+CREATE TABLE file_info (
+ conv INTEGER, fid TEXT, details TEXT, side TEXT, PRIMARY KEY(conv,fid)
 );
 CREATE INDEX pieces_node ON pieces(node,part);
 CREATE TABLE branches (
@@ -423,7 +848,7 @@ def build(source, dbpath, report_lines):
     counts = {
         "conversations": db.execute("SELECT count(*) FROM conversations").fetchone()[0],
         "nodes": db.execute("SELECT count(*) FROM nodes").fetchone()[0],
-        "messages": db.execute("SELECT coalesce(sum(messages),0) FROM conversations").fetchone()[0],
+        "turns": db.execute("SELECT coalesce(sum(messages),0) FROM conversations").fetchone()[0],
         "pieces": db.execute("SELECT count(*) FROM pieces").fetchone()[0],
     }
     counts.update(totals)
@@ -548,25 +973,82 @@ def add_conversation(db, conv, fp, rel, digest, source, root, manifests, totals,
         if f.get("name"):
             name_to_key.setdefault(f["name"], k)
 
+    catalog, detailed_refs = collect_file_details(conv)
+
+    # Default order follows the current branch and inserts each other branch
+    # at the exact point where it separates from the current branch.
+    current_path = set(branches[0][1]) if branches else set()
+    default_sequence = []
+    default_seen = set()
+    starts = ([branches[0][1][0]] if branches and branches[0][1] else []) + roots + list(mapping)
+    for start in starts:
+        stack2 = [start]
+        while stack2:
+            x = stack2.pop()
+            if x in default_seen:
+                continue
+            default_seen.add(x)
+            default_sequence.append(x)
+            cs = children.get(x, [])
+            following = [c for c in cs if c not in current_path] + [c for c in cs if c in current_path]
+            stack2.extend(reversed(following))
+    # Put records that are part of any cycle problem into the complete default sequence too.
+    for x in order:
+        if x not in default_seen:
+            default_seen.add(x)
+            default_sequence.append(x)
+
+    turn_counts = defaultdict(int)
     node_pieces = {}
+    node_ids = {}
     for seq, nid in enumerate(order):
         n = mapping[nid]
         m = n.get("message")
+        category, tool, model = "", "", ""
+        sections, other_fields = [], []
         if m:
             role = clean((m.get("author") or {}).get("role") or "unknown")
             ct = m.get("content") or {}
             kind = clean(ct.get("content_type") or "") if isinstance(ct, dict) else ""
+            md = D(m.get("metadata"))
+            category, tool = classify(m)
+            turn_counts[category] += 1
+            model = first_name(md.get("model_slug"), md.get("resolved_model_slug"), m.get("model_slug"), md.get("model"), m.get("model"))
             labels = []
-            if (m.get("metadata") or {}).get("is_visually_hidden_from_conversation"):
-                labels.append("Hidden in ChatGPT")
-            recipient = m.get("recipient")
-            if recipient and recipient != "all":
-                labels.append("Sent to " + clean(recipient))
+            hidden = hidden_flags(m)
+            if hidden:
+                labels.append("hidden by ChatGPT (" + ", ".join(hidden) + ")")
+            if md.get("tool_hide_expanded_content"):
+                labels.append("tool details hidden by ChatGPT (metadata.tool_hide_expanded_content)")
+            if any(isinstance(cr, dict) and cr.get("type") == "hidden" for cr in (md.get("content_references") or [])):
+                labels.append("contains references hidden by ChatGPT")
+            if md.get("is_redacted"):
+                labels.append("redacted by ChatGPT")
+            finish = D(md.get("finish_details"))
+            finish_type = clean(finish.get("type") or "")
+            status = clean(m.get("status") or "")
+            content_preview = message_text(m) if kind == "reasoning_recap" else ""
+            if (finish_type in ("interrupted", "cancelled", "canceled", "stopped", "error", "max_tokens")
+                    or status in ("interrupted", "cancelled", "canceled", "stopped", "failed")
+                    or content_preview.strip().lower() == "stopped thinking"):
+                reason = clean(finish.get("reason") or finish_type or status or content_preview)
+                labels.append("Stopped or interrupted (" + reason + ")")
+                turn_counts["stopped"] += 1
+            if nid not in current_path:
+                labels.append("Other branch, outside the current branch")
             if len(children.get(nid, [])) > 1:
-                labels.append("Branches into %d paths" % len(children[nid]))
-            text = message_text(m)
+                labels.append("Branches into %d paths here" % len(children[nid]))
+            text, sections, other_fields = turn_content(m)
+            dil = D(md.get("dil_v2_reasoning"))
+            items = D(dil.get("appData")).get("items") or []
+            if isinstance(items, list):
+                turn_counts["recorded_tool_activity"] += len(items)
         else:
-            role, kind, labels, text = "", "", ["Empty node (no message)"], ""
+            role, kind, labels, text = "", "", ["Empty node (no turn)"], ""
+            if nid not in current_path:
+                labels.append("Other branch, outside the current branch")
+            if len(children.get(nid, [])) > 1:
+                labels.append("Branches into %d paths here" % len(children[nid]))
 
         raw = zlib.compress(dump(n).encode("utf-8", "surrogatepass"))
         cur = db.execute(
@@ -574,13 +1056,27 @@ def add_conversation(db, conv, fp, rel, digest, source, root, manifests, totals,
             (ci, nid, role, kind, fmt_time(m.get("create_time")) if m else "",
              "; ".join(labels), clean(n.get("parent") or ""), int(bool(m and is_main(m))), raw))
         node_db = cur.lastrowid
-        chunks = [text[i:i + PIECE_CHARS] for i in range(0, len(text), PIECE_CHARS)] or [""]
+        chunks = [(text[i:i + PIECE_CHARS], 0) for i in range(0, len(text), PIECE_CHARS)] or [("", 0)]
+        if sections:
+            extra_text = "\n\n".join(sections)
+            chunks += [(extra_text[i:i + PIECE_CHARS], 1) for i in range(0, len(extra_text), PIECE_CHARS)]
         ids = []
-        for j, chunk in enumerate(chunks):
-            c = db.execute("INSERT INTO pieces(conv,node,part,parts,text) VALUES (?,?,?,?,?)",
-                           (ci, node_db, j + 1, len(chunks), chunk))
+        for j, (chunk, extra) in enumerate(chunks):
+            c = db.execute("INSERT INTO pieces(conv,node,part,parts,text,extra) VALUES (?,?,?,?,?,?)",
+                           (ci, node_db, j + 1, len(chunks), chunk, extra))
             ids.append(c.lastrowid)
         node_pieces[nid] = ids
+        node_ids[nid] = node_db
+        if m:
+            details = {
+                "turn_id": clean(m.get("id") or nid),
+                "other_fields": other_fields,
+                "channel": clean(m.get("channel") or ""),
+                "status": clean(m.get("status") or ""),
+                "recipient": clean(m.get("recipient") or ""),
+            }
+            db.execute("INSERT INTO turn_info VALUES (?,?,?,?,?)",
+                       (node_db, category, tool, model, dump(details)))
 
         if m:
             lf, ls = extract_files({"mapping": {nid: n}})
@@ -604,7 +1100,24 @@ def add_conversation(db, conv, fp, rel, digest, source, root, manifests, totals,
                     add_file(node_db, k, name)
                     attached_keys.add(k)
 
-    # Keep every saved attachment reachable, even if no message identifies it.
+        if m:
+            existing = {r[0] for r in db.execute("SELECT fid FROM files WHERE node=?", (node_db,))}
+            for fid in detailed_refs.get(nid, []):
+                info = catalog[fid]
+                key = fid
+                if info.get("sandbox") and info.get("name") in name_to_key:
+                    key = name_to_key[info["name"]]
+                    alias = catalog.setdefault(key, {"name": info["name"], "size": None, "mime": "",
+                                                     "library_file_id": "", "paths": []})
+                    for path in info.get("paths", []):
+                        if path not in alias["paths"]:
+                            alias["paths"].append(path)
+                if key not in existing:
+                    add_file(node_db, key, catalog[key].get("name") or global_files.get(key, {}).get("name", ""))
+                    attached_keys.add(key)
+                    existing.add(key)
+
+    # Keep every saved attachment reachable, even if no turn identifies it.
     for p in present:
         if p not in referenced:
             r = str((fdir / p).relative_to(root))
@@ -614,6 +1127,52 @@ def add_conversation(db, conv, fp, rel, digest, source, root, manifests, totals,
     missing_files = db.execute(
         "SELECT count(DISTINCT fid) FROM files WHERE conv=? AND path IS NULL", (ci,)).fetchone()[0]
     totals["missing_attachment_references"] += missing_files
+
+    # Attribute each distinct file to the first side that attached or referred to it.
+    # A person's explicit attachment takes priority if both sides refer to the same file.
+    side_by_file = {}
+    for x in default_sequence:
+        m0 = mapping[x].get("message")
+        if m0 and D(m0.get("author")).get("role") == "user":
+            for a0 in D(m0.get("metadata")).get("attachments") or []:
+                if isinstance(a0, dict) and a0.get("id"):
+                    side_by_file[clean(a0["id"])] = "person"
+    file_rows = db.execute(
+        "SELECT f.*, n.role, n.node_id FROM files f LEFT JOIN nodes n ON n.id=f.node WHERE f.conv=? ORDER BY f.id",
+        (ci,)).fetchall()
+    position = {x: i for i, x in enumerate(default_sequence)}
+    file_rows.sort(key=lambda r: position.get(r[8], len(position)) if r[8] is not None else len(position))
+    for fr in file_rows:
+        _, _, _, fid, fname, fpath, _, role, _ = fr
+        key = fid if fid else "unlinked:" + clean(fpath)
+        if key not in side_by_file:
+            side_by_file[key] = "person" if role == "user" else ("chatgpt" if role in ("assistant", "tool") else "other")
+        info = dict(catalog.get(fid) or {"name": "", "size": None, "mime": "", "library_file_id": "", "paths": []})
+        if not info.get("name"):
+            info["name"] = first_name(global_files.get(fid, {}).get("name"), info.get("name"))
+            if not info["name"] and fname and fname != fid:
+                info["name"] = fname
+        if fpath:
+            try:
+                info["local_size"] = (root / fpath).stat().st_size
+            except OSError:
+                pass
+    for key, side in side_by_file.items():
+        turn_counts[side + "_files"] += 1
+    for fr in file_rows:
+        fid = fr[3]
+        if fid in catalog:
+            db.execute("INSERT OR REPLACE INTO file_info(conv,fid,details,side) VALUES (?,?,?,?)",
+                       (ci, fid, dump(catalog[fid]), side_by_file[fid]))
+        else:
+            key = fid if fid else "unlinked:" + clean(fr[5])
+            db.execute("INSERT OR REPLACE INTO file_info(conv,fid,details,side) VALUES (?,?,?,?)",
+                       (ci, fid, dump({"name": fr[4], "size": None, "mime": "", "paths": []}), side_by_file[key]))
+    person, person_source = person_from_data(conv)
+    settings = {k: value for k, value in conv.items() if k not in ("mapping", "linear_conversation")}
+    db.execute("INSERT INTO conversation_info VALUES (?,?,?,?,?,?)",
+               (ci, person, person_source, dump(dict(turn_counts)), clean(conv.get("default_model_slug") or ""),
+                zlib.compress(dump(settings).encode("utf-8", "surrogatepass"))))
 
     def store_order(branch, nids):
         pos = 0
@@ -641,9 +1200,56 @@ def add_conversation(db, conv, fp, rel, digest, source, root, manifests, totals,
         db.execute("INSERT INTO branches VALUES (?,?,?)", (ci, bi, title))
         store_order(bi, path)
     store_order(-1, order)
+    store_order(-2, default_sequence)
 
 
-CSS = """
+def count_lines(counts, person):
+    c = counts or {}
+    lines = [
+        "%s wrote: %d turns" % (person, c.get("person", 0)),
+        "ChatGPT replied: %d turns" % c.get("reply", 0),
+        "Tool calls: %d" % c.get("tool_call", 0),
+        "Tool results: %d" % c.get("tool_result", 0),
+        "ChatGPT thinking notes: %d" % c.get("thinking", 0),
+        "ChatGPT reasoning summaries: %d" % c.get("reasoning", 0),
+    ]
+    other = sum(c.get(k, 0) for k in ("memory", "system", "other"))
+    if other:
+        lines.append("Other system, context or unidentified turns: %d" % other)
+    lines += [
+        "Attachments and files from %s: %d" % (person, c.get("person_files", 0)),
+        "Attachments and files from ChatGPT: %d" % c.get("chatgpt_files", 0),
+    ]
+    if c.get("other_files"):
+        lines.append("Files not attributed to either side: %d" % c["other_files"])
+    if c.get("recorded_tool_activity"):
+        lines.append("Additional tool activities recorded within turns: %d" % c["recorded_tool_activity"])
+    return lines
+
+
+def latest_person_setting(parent):
+    saved = []
+    for folder in parent.glob("ChatGPT-viewer-*"):
+        if folder.is_symlink() or not folder.is_dir() or not inside(parent, folder):
+            continue
+        for f in folder.glob("person-name-setting-*.json"):
+            if f.is_symlink() or not f.is_file():
+                continue
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+                if isinstance(d, dict) and isinstance(d.get("person_name"), str) and isinstance(d.get("saved_ns"), int):
+                    saved.append((d["saved_ns"], d["person_name"]))
+            except (OSError, ValueError):
+                pass
+    return max(saved)[1] if saved else ""
+
+
+CSS = """article.tool{border-left:7px solid #654000}
+.notice{border:2px solid #654000;background:#fff8df;color:#111;padding:8px 10px;margin:8px 0;overflow-wrap:anywhere}
+.ai{font-weight:700;font-size:1.15rem;color:#111;margin:0}
+h3{font-size:1.05rem;margin:14px 0 6px}
+.record-details{border-top:1px solid #555;margin-top:12px;padding-top:8px}
+
 body{font-family:system-ui,sans-serif;font-size:19px;line-height:1.55;color:#111;background:#fff;margin:0}
 main{max-width:1100px;margin:0 auto;padding:20px 24px 60px}
 a{color:#003c9d;text-decoration:underline}
@@ -692,7 +1298,7 @@ def number(q, key, default=1):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "ChatGPTArchiveViewer/0.1"
+    server_version = "ChatGPTArchiveViewer/0.1.3"
 
     def log_message(self, fmt, *args):
         pass
@@ -722,16 +1328,39 @@ class Handler(BaseHTTPRequestHandler):
     def page(self, title, body, status=200):
         home = self.url()
         search = self.url("search")
+        full_title = AI_NAME + " — " + title
         doc = (
             '<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><style>%s</style></head><body><main>'
-            '<nav><a href="%s">All saved conversations</a></nav>'
-            '<form action="%s" method="get"><label for="q">Search all saved messages, including hidden messages and other branches</label><br>'
+            '<p class="ai">%s</p>'
+            '<nav><a href="%s">All saved ChatGPT (OpenAI) conversations</a>%s</nav>'
+            '<form action="%s" method="get"><label for="q">Search all saved turns, including hidden turns and other branches</label><br>'
             '<input id="q" type="search" name="q" value="%s"> <button type="submit">Search</button></form>'
             '%s</main></body></html>'
-        ) % (E(title), CSS, E(home), E(search), E(getattr(self, "query_text", "")), body)
+        ) % (E(full_title), CSS, E(HOME_TITLE), E(home), self.a("Person's name setting", "person-name"),
+             E(search), E(getattr(self, "query_text", "")), body)
         self.send_bytes(doc.encode("utf-8"), status=status)
+
+    def conv_info(self, db, ci):
+        row = db.execute("SELECT person,person_source,counts,default_model FROM conversation_info WHERE conv=?", (ci,)).fetchone()
+        override = getattr(self.server, "person_name", "")
+        stored = row["person"] if row else ""
+        return {
+            "person": override or stored or "Person",
+            "source": ("viewer's person-name setting" if override else
+                       ("saved data: " + row["person_source"] if row and stored else "default; no account name in saved data")),
+            "counts": json.loads(row["counts"]) if row else {},
+            "default_model": row["default_model"] if row else "",
+        }
+
+    def node_label(self, db, node):
+        r = db.execute("""SELECT n.conv,n.role,t.category,t.tool,t.model,t.details
+                          FROM nodes n LEFT JOIN turn_info t ON t.node=n.id WHERE n.id=?""", (node,)).fetchone()
+        if not r:
+            return "Empty node", "", {}
+        person = self.conv_info(db, r["conv"])["person"]
+        return actor_label(r["category"] or "", r["tool"] or "", person), r["model"] or "", json.loads(r["details"] or "{}")
 
     def pager(self, page, total, size, path, **params):
         pages = max(1, (total + size - 1) // size)
@@ -759,12 +1388,12 @@ class Handler(BaseHTTPRequestHandler):
         port = self.server.server_address[1]
         host = self.headers.get("Host", "")
         if host not in ("127.0.0.1:%d" % port, "localhost:%d" % port):
-            self.send_bytes(b"Forbidden", "text/plain", 403)
+            self.send_bytes(b"ChatGPT (OpenAI) viewer: Forbidden", "text/plain", 403)
             return
         u = urlparse(self.path)
         prefix = "/" + self.server.token + "/"
         if not u.path.startswith(prefix):
-            self.send_bytes(b"Not found", "text/plain", 404)
+            self.send_bytes(b"ChatGPT (OpenAI) viewer: Not found", "text/plain", 404)
             return
         route = u.path[len(prefix):]
         q = parse_qs(u.query)
@@ -772,6 +1401,7 @@ class Handler(BaseHTTPRequestHandler):
         uri = Path(self.server.dbpath).resolve().as_uri() + "?mode=ro"
         db = sqlite3.connect(uri, uri=True)
         db.row_factory = sqlite3.Row
+        self.active_db = db
         try:
             if route == "":
                 return self.list_conversations(db, q)
@@ -785,6 +1415,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.file(db, q)
             if route == "files":
                 return self.file_list(db, q)
+            if route == "person-name":
+                return self.person_settings(db, q)
+            if route == "settings":
+                return self.conversation_settings(db, q)
             self.page("Not found", "<h1>Page not found</h1>", 404)
         finally:
             db.close()
@@ -809,7 +1443,7 @@ class Handler(BaseHTTPRequestHandler):
         rows = db.execute("SELECT * FROM conversations " + where + " ORDER BY " + order_sql +
                           " LIMIT ? OFFSET ?", args + [LIST_SIZE, (page - 1) * LIST_SIZE]).fetchall()
         meta = dict(db.execute("SELECT key,value FROM meta").fetchall())
-        body = "<h1>Saved ChatGPT conversations</h1>"
+        body = "<h1>%s</h1>" % E(HOME_TITLE)
         body += '<p class="meta">Read from %s on %s. This copy reflects the files at that time.</p>' % (
             E(meta["source"]), E(meta["built"]))
         problems = self.server.problem_count
@@ -818,26 +1452,30 @@ class Handler(BaseHTTPRequestHandler):
                 problems, E(self.server.report))
         opts = "".join('<option value="%s"%s>%s</option>' % (v, " selected" if order == v else "", label)
                        for v, label in [("updated", "Most recently updated"), ("title", "Title"),
-                                        ("size", "Most messages")])
+                                        ("size", "Most turns")])
         body += ('<form action="%s"><label>Find a conversation by title <input type="search" name="title" value="%s"></label> '
                  '<label>Sort by <select name="sort">%s</select></label> <button>Show</button></form>' %
                  (E(self.url()), E(title), opts))
         body += "<p>%d conversations</p>" % total + nav + '<ul class="list">'
         for r in rows:
-            body += '<li class="item"><h2>%s</h2><div class="meta">Updated %s. %d conversation messages, %d other messages.</div></li>' % (
-                self.a(r["title"], "conversation", id=r["id"]), E(r["updated_text"]),
-                r["main_messages"], r["other_messages"])
+            info = self.conv_info(db, r["id"])
+            body += '<li class="item"><h2>%s</h2><div class="meta">Updated %s. %d turns in total, including all branches.<br>%s<br>Person\'s name: %s (%s).</div></li>' % (
+                self.a(r["title"], "conversation", id=r["id"]), E(r["updated_text"]), r["messages"],
+                E(" | ".join(count_lines(info["counts"], info["person"]))), E(info["person"]), E(info["source"]))
         body += "</ul>" + nav
-        self.page("Saved ChatGPT conversations", body)
+        self.page("Conversations saved on this computer", body)
+
 
     def branch_query(self, ci, branch, mode):
         sql = """FROM ordering o JOIN pieces p ON p.id=o.piece JOIN nodes n ON n.id=p.node
                  WHERE o.conv=? AND o.branch=?"""
         args = [ci, branch]
         if mode == "read":
-            sql += " AND n.main=1"
+            sql += " AND n.main=1 AND p.extra=0"
         elif mode == "full":
             sql += " AND n.role<>''"
+        elif mode == "default":
+            sql += " AND (n.role<>'' OR instr(n.label,'Branches into')>0)"
         return sql, args
 
     def conversation(self, db, q):
@@ -845,9 +1483,11 @@ class Handler(BaseHTTPRequestHandler):
         c = db.execute("SELECT * FROM conversations WHERE id=?", (ci,)).fetchone()
         if not c:
             return self.page("Not found", "<h1>Conversation not found</h1>", 404)
-        mode = q.get("mode", ["read"])[0]
-        if mode not in ("read", "full", "every"):
-            mode = "read"
+        info = self.conv_info(db, ci)
+        person = info["person"]
+        mode = q.get("mode", ["default"])[0]
+        if mode not in ("default", "read", "full", "every"):
+            mode = "default"
         try:
             branch = int(q.get("branch", ["0"])[0])
         except ValueError:
@@ -856,6 +1496,11 @@ class Handler(BaseHTTPRequestHandler):
             branch = 0
         if mode == "every":
             branch = -1
+        elif mode == "default":
+            if "branch" in q:
+                mode = "full"
+            else:
+                branch = -2
         sql, args = self.branch_query(ci, branch, mode)
         total = db.execute("SELECT count(*) " + sql, args).fetchone()[0]
         page = number(q, "page")
@@ -865,7 +1510,7 @@ class Handler(BaseHTTPRequestHandler):
             if t:
                 before = db.execute("SELECT count(*) " + sql + " AND o.pos<?", args + [t[0]]).fetchone()[0]
                 page = before // PAGE_PIECES + 1
-        params = dict(id=ci, mode=mode, branch=str(branch) if branch != -1 else None)
+        params = dict(id=ci, mode=mode, branch=str(branch) if branch >= 0 else None)
         nav, pages = self.pager(page, total, PAGE_PIECES, "conversation", **params)
         if page > pages:
             page = pages
@@ -877,81 +1522,172 @@ class Handler(BaseHTTPRequestHandler):
             dates.append("Created " + c["created"] + ".")
         if c["updated_text"]:
             dates.append("Updated " + c["updated_text"] + ".")
-        body += '<p class="meta">Conversation %s<br>%sOriginal file: %s<br>SHA-256: %s<br>%s</p>' % (
+        body += '<p class="meta">ChatGPT (OpenAI) conversation %s<br>%sOriginal file: %s<br>SHA-256: %s<br>%s</p>' % (
             E(c["cid"]), E(" ".join(dates)) + "<br>" if dates else "", E(c["source"]), E(c["sha256"]), E(c["integrity"]))
+        if info["default_model"]:
+            body += '<p class="meta">Conversation default model: <code>%s</code></p>' % E(info["default_model"])
+        body += '<p class="meta"><strong>Counts, including all branches:</strong> %s</p>' % E(
+            " | ".join(count_lines(info["counts"], person)))
         file_count = db.execute("SELECT count(*) FROM files WHERE conv=?", (ci,)).fetchone()[0]
-        body += "<nav>%s%s%s%s</nav>" % (
-            self.a("Read conversation", "conversation", id=ci, mode="read", branch=str(max(branch, 0)) if branch > 0 else None),
-            self.a("Include tools, reasoning and hidden messages", "conversation", id=ci, mode="full",
-                   branch=str(branch) if branch > 0 else None),
-            self.a("Every saved record and branch", "conversation", id=ci, mode="every"),
-            self.a("Files (%d references)" % file_count, "files", id=ci))
-        labels = {"read": "Reading the messages between you and ChatGPT.",
-                  "full": "Reading all messages on this branch, including tools, reasoning and hidden messages.",
-                  "every": "Reading every saved record, including other branches and empty nodes."}
+        selected = str(branch) if branch >= 0 else "0"
+        body += "<nav>%s%s%s%s%s%s</nav>" % (
+            self.a("Complete sequence, including tools, thinking and other branches", "conversation", id=ci),
+            self.a(person + " and ChatGPT only (compact)", "conversation", id=ci, mode="read", branch=selected),
+            self.a("Current branch, all turns", "conversation", id=ci, mode="full", branch="0"),
+            self.a("Every saved record, including empty nodes", "conversation", id=ci, mode="every"),
+            self.a("Files (%d references)" % file_count, "files", id=ci),
+            self.a("Conversation settings and other saved fields", "settings", id=ci))
+        labels = {
+            "default": "Reading the complete saved sequence, including tools, thinking, hidden turns and other branches.",
+            "read": "Reading only the compact view: %s and ChatGPT only, on one branch." % person,
+            "full": "Reading all turns on the selected branch, including tools, thinking and hidden turns.",
+            "every": "Reading every saved record, including other branches and empty nodes.",
+        }
         body += "<p><strong>%s</strong> Text is shown as saved.</p>" % E(labels[mode])
 
         branch_count = db.execute("SELECT count(*) FROM branches WHERE conv=?", (ci,)).fetchone()[0]
-        if branch_count > 1 and mode != "every":
-            # Limit the number of branch choices on a page.
+        if branch_count > 1 and mode not in ("every",):
             bp = number(q, "bp")
             branches = db.execute("SELECT * FROM branches WHERE conv=? ORDER BY branch LIMIT 50 OFFSET ?",
                                   (ci, (bp - 1) * 50)).fetchall()
-            if branch not in [b["branch"] for b in branches]:
+            if branch >= 0 and branch not in [b["branch"] for b in branches]:
                 branches += db.execute("SELECT * FROM branches WHERE conv=? AND branch=?", (ci, branch)).fetchall()
             opts = "".join('<option value="%d"%s>%s</option>' %
-                           (b["branch"], " selected" if b["branch"] == branch else "", E(b["title"]))
+                           (b["branch"], " selected" if b["branch"] == max(branch, 0) else "", E(b["title"]))
                            for b in branches)
+            selector_mode = "read" if mode == "read" else "full"
             body += ('<form action="%s"><input type="hidden" name="id" value="%d">'
-                     '<input type="hidden" name="mode" value="%s"><label>Branch <select name="branch">%s</select></label> '
-                     '<button>Open branch</button></form>' % (E(self.url("conversation")), ci, E(mode), opts))
+                     '<input type="hidden" name="mode" value="%s"><label>Open one branch <select name="branch">%s</select></label> '
+                     '<button>Open branch</button></form>' % (E(self.url("conversation")), ci, E(selector_mode), opts))
             if branch_count > 50:
-                body += '<nav>'
+                body += "<nav>"
+                more = dict(id=ci, mode=mode, branch=str(branch) if branch >= 0 else None)
                 if bp > 1:
-                    body += self.a("Previous branches", "conversation", id=ci, mode=mode, branch=str(branch), bp=bp - 1)
+                    body += self.a("Previous branches", "conversation", bp=bp - 1, **more)
                 if bp * 50 < branch_count:
-                    body += self.a("More branches", "conversation", id=ci, mode=mode, branch=str(branch), bp=bp + 1)
-                body += '</nav>'
+                    body += self.a("More branches", "conversation", bp=bp + 1, **more)
+                body += "</nav>"
 
         body += nav
-        rows = db.execute("SELECT p.*, n.node_id,n.role,n.kind,n.time,n.label " + sql +
-                          " ORDER BY o.pos LIMIT ? OFFSET ?", args + [PAGE_PIECES, (page - 1) * PAGE_PIECES]).fetchall()
+        rows = db.execute("SELECT p.*, n.node_id,n.role,n.kind,n.time,n.label,t.category,t.tool,t.model,t.details "
+                          + sql.replace("WHERE o.conv=?", "LEFT JOIN turn_info t ON t.node=n.id WHERE o.conv=?", 1)
+                          + " ORDER BY o.pos LIMIT ? OFFSET ?",
+                          args + [PAGE_PIECES, (page - 1) * PAGE_PIECES]).fetchall()
         if not rows:
-            body += "<p>There are no messages in this view. Choose another view above.</p>"
+            body += "<p>There are no turns in this view. Choose another view above.</p>"
         for r in rows:
-            role = {"user": "You", "assistant": "ChatGPT", "tool": "Tool", "system": "System"}.get(r["role"], r["role"] or "Empty node")
-            heading = role
+            heading = actor_label(r["category"] or "", r["tool"] or "", person)
             if r["parts"] > 1:
-                heading += " (part %d of %d)" % (r["part"], r["parts"])
+                if mode == "read":
+                    primary = db.execute("SELECT count(*) FROM pieces WHERE node=? AND extra=0", (r["node"],)).fetchone()[0]
+                    if primary > 1:
+                        heading += " (part %d of %d)" % (r["part"], primary)
+                else:
+                    heading += " (part %d of %d)" % (r["part"], r["parts"])
             body += '<article id="p%d" class="%s"><h2>%s</h2>' % (r["id"], E(r["role"]), E(heading))
-            details = [x for x in (r["time"], r["kind"], r["label"]) if x]
+            td = json.loads(r["details"] or "{}")
+            details = [x for x in (r["time"], ("Model: " + r["model"]) if r["model"] else "",
+                                   ("Content type: " + r["kind"]) if r["kind"] else "",
+                                   ("Turn ID: " + td["turn_id"]) if td.get("turn_id") else "") if x]
             body += '<div class="meta">%s &nbsp; %s</div>' % (
                 E(" | ".join(details)), self.a("Complete original record", "record", id=r["node"]))
-            body += '<div class="text content">%s</div>' % linkify(r["text"])
-            if r["part"] == r["parts"]:
+            if r["label"]:
+                body += '<div class="notice"><strong>%s</strong></div>' % E(r["label"])
+            category = r["category"]
+            if r["extra"]:
+                body += '<div class="record-details"><div class="text content">%s</div></div>' % linkify(r["text"])
+            else:
+                if category == "tool_call" and r["part"] == 1:
+                    body += "<h3>Arguments sent to %s</h3>" % E(r["tool"])
+                elif category == "tool_result" and r["part"] == 1:
+                    body += "<h3>Result from %s</h3>" % E(r["tool"])
+                body += '<div class="text content">%s</div>' % linkify(r["text"])
+            is_last_primary = False
+            if not r["extra"]:
+                if r["part"] == r["parts"]:
+                    is_last_primary = True
+                else:
+                    nxt = db.execute("SELECT extra FROM pieces WHERE node=? AND part=?", (r["node"], r["part"] + 1)).fetchone()
+                    is_last_primary = bool(nxt and nxt["extra"])
+            if is_last_primary:
                 files = db.execute("SELECT * FROM files WHERE node=? ORDER BY id", (r["node"],)).fetchall()
                 if files:
-                    body += "<div><strong>Files</strong><ul>" + "".join(
+                    side = person if r["role"] == "user" else ("ChatGPT" if r["role"] in ("assistant", "tool") else "This turn")
+                    body += "<div><h3>Attachments and file references in this turn by %s</h3><ul>" % E(side) + "".join(
                         "<li>" + self.file_html(f, True) + "</li>" for f in files) + "</ul></div>"
+            if mode == "default" and r["part"] == r["parts"] and not r["role"]:
+                pass
+            if mode != "read" and r["part"] == r["parts"] and td.get("other_fields"):
+                body += '<p class="meta">Other saved fields, available in the complete original record: %s.</p>' % E(
+                    ", ".join(td["other_fields"]))
             body += "</article>"
         body += nav
         if pages > 1:
+            hidden_branch = ('<input type="hidden" name="branch" value="%d">' % branch) if branch >= 0 else ""
             body += ('<form action="%s"><input type="hidden" name="id" value="%d">'
-                     '<input type="hidden" name="mode" value="%s"><input type="hidden" name="branch" value="%d">'
+                     '<input type="hidden" name="mode" value="%s">%s'
                      '<label>Go to page <input type="text" inputmode="numeric" name="page" size="5" value="%d"></label> '
-                     '<button>Go</button></form>' % (E(self.url("conversation")), ci, E(mode), branch, page))
+                     '<button>Go</button></form>' % (E(self.url("conversation")), ci, E(mode), hidden_branch, page))
         self.page(c["title"], body)
 
     def file_html(self, f, preview=False):
+        db = self.active_db
+        detail = db.execute("SELECT details,side FROM file_info WHERE conv=? AND fid=?", (f["conv"], f["fid"])).fetchone()
+        info = json.loads(detail["details"]) if detail else {}
+        person = self.conv_info(db, f["conv"])["person"]
+        side = detail["side"] if detail else "other"
+        if not f["node"]:
+            side = "other"
+        side_text = {"person": "From " + person, "chatgpt": "From ChatGPT"}.get(side, "Side not recorded")
+        name = info.get("name") or (f["name"] if f["name"] != f["fid"] else "")
         if not f["path"]:
-            return "<strong>Not saved:</strong> %s <code>%s</code>" % (E(f["name"]), E(f["fid"]))
-        s = self.a(f["name"], "file", id=f["id"])
-        mime = mimetypes.guess_type(f["path"])[0] or ""
-        if preview and mime in ("image/png", "image/jpeg", "image/gif", "image/webp"):
-            s += '<img loading="lazy" src="%s" alt="%s">' % (E(self.url("file", id=f["id"])), E(f["name"]))
-        elif preview and mime.startswith(("audio/mpeg", "audio/wav", "audio/x-wav", "audio/ogg")):
-            s += '<audio controls preload="none" src="%s"></audio>' % E(self.url("file", id=f["id"]))
-        return s
+            out = "<strong>Not saved:</strong> " + E(name or f["name"])
+        else:
+            out = self.a(name or f["name"], "file", id=f["id"])
+        fid = f["fid"] or ""
+        if not fid or fid.startswith(("sandbox:", "attachment-without-id:", "reference-without-id:")):
+            id_text = "not recorded"
+        else:
+            id_text = fid
+        size = info.get("size")
+        mime = info.get("mime") or ""
+        fields = [side_text, "Name: " + (name or "not recorded"), "ID: " + id_text]
+        for path in info.get("paths") or []:
+            fields.append("Path: " + path)
+        if info.get("library_file_id"):
+            fields.append("Library file ID: " + clean(info["library_file_id"]))
+        local_size = None
+        if f["path"]:
+            root = db.execute("SELECT value FROM meta WHERE key='root'").fetchone()[0]
+            local = os.path.join(root, f["path"])
+            if inside(root, local) and os.path.isfile(local):
+                try:
+                    local_size = os.path.getsize(local)
+                except OSError:
+                    pass
+        if size is not None:
+            fields.append("Size: %s bytes" % clean(size))
+            if local_size is not None and clean(local_size) != clean(size):
+                fields.append("Saved local copy: %d bytes" % local_size)
+        elif local_size is not None:
+            fields.append("Size: %d bytes (saved local copy)" % local_size)
+        else:
+            fields.append("Size: not recorded")
+        guessed = mimetypes.guess_type(f["path"] or name or "")[0] or ""
+        if mime:
+            fields.append("MIME type: " + mime)
+        elif guessed:
+            fields.append("MIME type: not recorded (%s inferred from file name)" % guessed)
+        else:
+            fields.append("MIME type: not recorded")
+        out += '<div class="meta">%s</div>' % E(" | ".join(fields))
+        if f["path"] and preview:
+            preview_mime = mimetypes.guess_type(f["path"])[0] or ""
+            if preview_mime in ("image/png", "image/jpeg", "image/gif", "image/webp"):
+                out += '<img loading="lazy" src="%s" alt="%s">' % (E(self.url("file", id=f["id"])), E(name or f["name"]))
+            elif preview_mime.startswith(("audio/mpeg", "audio/wav", "audio/x-wav", "audio/ogg")):
+                out += '<audio controls preload="none" src="%s"></audio>' % E(self.url("file", id=f["id"]))
+        return out
 
     def file_list(self, db, q):
         ci = number(q, "id")
@@ -965,20 +1701,54 @@ class Handler(BaseHTTPRequestHandler):
         nav, pages = self.pager(page, total, LIST_SIZE, "files", id=ci)
         rows = db.execute("SELECT * FROM files WHERE conv=? ORDER BY id LIMIT ? OFFSET ?",
                           (ci, LIST_SIZE, (page - 1) * LIST_SIZE)).fetchall()
+        info = self.conv_info(db, ci)
         body = "<h1>Files for %s</h1><p>%s</p>" % (E(c["title"]), self.a("Back to conversation", "conversation", id=ci))
+        body += '<p class="meta">%s</p>' % E(" | ".join(count_lines(info["counts"], info["person"])))
         body += nav + '<ul class="list">'
         for f in rows:
             body += '<li class="item">' + self.file_html(f, True)
             if f["node"]:
                 p = db.execute("SELECT id FROM pieces WHERE node=? ORDER BY part LIMIT 1", (f["node"],)).fetchone()
                 if p:
-                    href = self.url("conversation", id=ci, mode="every", piece=p[0]) + "#p%d" % p[0]
-                    body += '<div><a href="%s">Open the message</a></div>' % E(href)
+                    label, model, _ = self.node_label(db, f["node"])
+                    href = self.url("conversation", id=ci, piece=p[0]) + "#p%d" % p[0]
+                    body += '<div><a href="%s">Open the turn: %s</a></div>' % (E(href), E(label))
             else:
-                body += "<div>Saved file not linked to a particular message.</div>"
+                body += "<div>Saved file not linked to a particular turn.</div>"
             body += "</li>"
         body += "</ul>" + nav
         self.page("Files for " + c["title"], body)
+
+    def conversation_settings(self, db, q):
+        ci = number(q, "id")
+        c = db.execute("SELECT title FROM conversations WHERE id=?", (ci,)).fetchone()
+        row = db.execute("SELECT settings FROM conversation_info WHERE conv=?", (ci,)).fetchone()
+        if not c or not row:
+            return self.page("Not found", "<h1>Conversation not found</h1>", 404)
+        obj = json.loads(zlib.decompress(row["settings"]).decode("utf-8", "surrogatepass"))
+        pretty = pretty_json(obj)
+        size = 20000
+        page = number(q, "page")
+        nav, pages = self.pager(page, len(pretty), size, "settings", id=ci)
+        page = min(page, pages)
+        nav, pages = self.pager(page, len(pretty), size, "settings", id=ci)
+        body = "<h1>Conversation settings and other saved fields</h1><p>%s</p><p>%s</p>" % (
+            E(c["title"]), self.a("Back to conversation", "conversation", id=ci))
+        body += '<p>These are the ChatGPT (OpenAI) fields saved for the whole conversation. Each turn and its metadata is in the complete sequence.</p>'
+        body += nav + '<pre class="text">' + E(pretty[(page - 1) * size:page * size]) + "</pre>" + nav
+        self.page("Conversation settings: " + c["title"], body)
+
+    def person_settings(self, db, q):
+        current = getattr(self.server, "person_name", "")
+        body = "<h1>Person's name setting</h1>"
+        body += ("<p>Choose the name shown before <strong>wrote</strong>. Leave it empty to use the account name "
+                 "stored in each saved ChatGPT (OpenAI) conversation, or <strong>Person</strong> if none is stored. "
+                 "This changes only the viewer labels. The setting is saved in a dated file beside the viewer report "
+                 "and is used the next time you open this archive.</p>")
+        body += ('<form action="%s" method="post"><label>Person\'s name '
+                 '<input type="text" name="person_name" maxlength="120" value="%s"></label> '
+                 '<button type="submit">Save name</button></form>') % (E(self.url("person-name")), E(current))
+        self.page("Person's name setting", body)
 
     def search(self, db, q):
         text = self.query_text
@@ -1006,7 +1776,7 @@ class Handler(BaseHTTPRequestHandler):
             args = [text]
             total = db.execute("SELECT count(*)" + base + where, args).fetchone()[0]
 
-        # Rare case: a phrase crosses the boundary between two pieces of one long message.
+        # Rare case: a phrase crosses the boundary between two pieces of one long turn.
         cross = []
         cur = db.execute(
             """SELECT p.id,p.conv,p.node,p.text,a.text AS following, n.role,n.label,c.title
@@ -1036,9 +1806,9 @@ class Handler(BaseHTTPRequestHandler):
                 r["text"] = r["text"] + r["following"]
                 rows.append(r)
 
-        body = "<h1>Search results</h1><p>%d matching message parts for <strong>%s</strong>.</p>" % (grand, E(text))
+        body = "<h1>Search results</h1><p>%d matching turn parts for <strong>%s</strong>.</p>" % (grand, E(text))
         if cross_count > 100:
-            body += '<div class="problem">Only the first 100 matches crossing a message-part boundary are included.</div>'
+            body += '<div class="problem">Only the first 100 matches crossing a turn-part boundary are included.</div>'
         body += nav + '<ul class="list">'
         for r in rows:
             source = r["text"]
@@ -1050,11 +1820,62 @@ class Handler(BaseHTTPRequestHandler):
             a = max(0, start - 160)
             b = min(len(source), max(end, start + 1) + 220)
             snippet = ("..." if a else "") + source[a:b] + ("..." if b < len(source) else "")
-            href = self.url("conversation", id=r["conv"], mode="every", piece=r["id"]) + "#p%d" % r["id"]
+            href = self.url("conversation", id=r["conv"], piece=r["id"]) + "#p%d" % r["id"]
             body += '<li class="item"><h2><a href="%s">%s</a></h2><div class="meta">%s</div><div class="text">%s</div></li>' % (
-                E(href), E(r["title"]), E(" | ".join(x for x in (r["role"], r["label"]) if x)), E(snippet))
+                E(href), E(r["title"]), E(" | ".join(x for x in (self.search_label(db, r["node"]), r["label"]) if x)), E(snippet))
         body += "</ul>" + nav
         self.page("Search results", body)
+
+    def search_label(self, db, node):
+        label, model, _ = self.node_label(db, node)
+        return label + (" | Model: " + model if model else "")
+
+    def do_POST(self):
+        try:
+            self.handle_post()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except Exception:
+            with open(self.server.error_log, "a", encoding="utf-8") as f:
+                f.write(traceback.format_exc() + "\n")
+            self.page("Viewer error", '<div class="problem">The viewer could not save this setting. Details were written to %s.</div>' %
+                      E(self.server.error_log), 500)
+
+    def handle_post(self):
+        port = self.server.server_address[1]
+        host = self.headers.get("Host", "")
+        if host not in ("127.0.0.1:%d" % port, "localhost:%d" % port):
+            self.send_bytes(b"ChatGPT (OpenAI) viewer: Forbidden", "text/plain", 403)
+            return
+        u = urlparse(self.path)
+        if u.path != "/" + self.server.token + "/person-name":
+            self.send_bytes(b"ChatGPT (OpenAI) viewer: Not found", "text/plain", 404)
+            return
+        origin = self.headers.get("Origin")
+        allowed = {"http://127.0.0.1:%d" % port, "http://localhost:%d" % port}
+        # With Referrer-Policy: no-referrer, browsers may send Origin: null.
+        if origin and origin != "null" and origin not in allowed:
+            self.send_bytes(b"ChatGPT (OpenAI) viewer: Forbidden", "text/plain", 403)
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            length = -1
+        if length < 0 or length > 4096:
+            self.page("Setting not saved", '<div class="problem">The name setting was not saved: invalid request size.</div>', 400)
+            return
+        data = parse_qs(self.rfile.read(length).decode("utf-8", "replace"), keep_blank_values=True)
+        name = data.get("person_name", [""])[0]
+        name = "".join(ch for ch in name if not unicodedata.category(ch).startswith("C")).strip()[:120]
+        import time
+        saved_ns = time.time_ns()
+        stamp = datetime.datetime.now(TZ).strftime("%Y-%m-%d-%H%M%S")
+        folder = Path(self.server.folder)
+        setting = folder / ("person-name-setting-%s-%d.json" % (stamp, saved_ns))
+        setting.write_text(json.dumps({"ai": AI_NAME, "person_name": name, "saved_ns": saved_ns}, ensure_ascii=False),
+                           encoding="utf-8")
+        self.server.person_name = name
+        self.send_bytes(b"", status=303, extra={"Location": self.url()})
 
     def record(self, db, q):
         nid = number(q, "id")
@@ -1066,7 +1887,7 @@ class Handler(BaseHTTPRequestHandler):
         pretty = clean(json.dumps(obj, ensure_ascii=False, indent=2))
         if q.get("download", [""])[0] == "1":
             return self.send_bytes(pretty.encode(), "application/json",
-                                   extra={"Content-Disposition": 'attachment; filename="message-record-%d.json"' % nid})
+                                   extra={"Content-Disposition": 'attachment; filename="turn-record-%d.json"' % nid})
         total = len(pretty)
         page = number(q, "page")
         size = 20000
@@ -1075,8 +1896,10 @@ class Handler(BaseHTTPRequestHandler):
         nav, pages = self.pager(page, total, size, "record", id=nid)
         p = db.execute("SELECT id FROM pieces WHERE node=? ORDER BY part LIMIT 1", (nid,)).fetchone()
         href = self.url("conversation", id=n["conv"], mode="every", piece=p[0]) + "#p%d" % p[0]
-        body = "<h1>Complete original record</h1><p>All fields of this saved node, including metadata, parent and branches. "
-        body += 'The unchanged conversation is in its original JSON file.</p><nav><a href="%s">Back to message</a>%s</nav>' % (
+        record_label, record_model, _ = self.node_label(db, nid)
+        body = "<h1>Complete original record</h1><p><strong>%s</strong>%s</p><p>All fields of this saved node, including metadata, parent and branches. " % (
+            E(record_label), E(" | Model: " + record_model) if record_model else "")
+        body += 'The unchanged conversation is in its original JSON file.</p><nav><a href="%s">Back to turn</a>%s</nav>' % (
             E(href), self.a("Download this complete record", "record", id=nid, download=1))
         body += nav + '<pre class="text">' + E(pretty[(page - 1) * size:page * size]) + "</pre>" + nav
         self.page("Original record", body)
@@ -1216,11 +2039,14 @@ def find_reusable_index(parent, fingerprint):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Read saved ChatGPT conversations offline, in small pages.")
+    ap = argparse.ArgumentParser(description="ChatGPT (OpenAI): read saved conversations offline, in small pages.")
     ap.add_argument("archive", help="ChatGPT-archive folder, or one saved conversation JSON file")
     ap.add_argument("--port", type=int, default=8765, help="port for this computer only (default 8765)")
     ap.add_argument("--index-only", action="store_true", help="build the reading index without starting the viewer")
+    ap.add_argument("--no-browser", action="store_true", help="do not open the viewer in the browser automatically")
     ap.add_argument("--rebuild", action="store_true", help="build a new reading index even if a previous one is unchanged")
+    ap.add_argument("--person-name", default=None, metavar="NAME",
+                    help="name of the person in these conversations (default: saved setting, account name in the data, or Person)")
     args = ap.parse_args()
     os.umask(0o077)
     source = Path(os.path.abspath(os.path.expanduser(args.archive)))
@@ -1239,7 +2065,7 @@ def main():
     folder.mkdir()
     report = folder / ("viewer-report-" + stamp + ".txt")
     dbpath = folder / ("conversation-index-" + stamp + ".sqlite")
-    lines = ["# ChatGPT archive viewer", "source\t" + str(source),
+    lines = ["# " + HOME_TITLE, "source\t" + str(source),
              "index\t" + str(dbpath)]
     notices = []
     server = None
@@ -1277,8 +2103,24 @@ def main():
                     lines.append("The archive changed while indexing. Start the viewer again to index the latest files.")
             except OSError as e:
                 lines.append("Could not record this index for reuse: " + str(e))
+        person_name = args.person_name if args.person_name is not None else latest_person_setting(parent)
+        person_name = "".join(ch for ch in person_name if not unicodedata.category(ch).startswith("C")).strip()[:120]
+        lines.insert(1, "viewer version\t" + VIEWER_VERSION)
+        lines.append("person name setting\t" + (person_name or "Use the account name in each conversation, or Person if none is saved."))
         for k, v in counts.items():
             lines.append("%s\t%s" % (k, v))
+        lines.append("")
+        lines.append("## ChatGPT (OpenAI) conversation counts, including all branches")
+        report_db = sqlite3.connect(Path(dbpath).resolve().as_uri() + "?mode=ro", uri=True)
+        try:
+            for title, cid, stored, raw_counts in report_db.execute(
+                    """SELECT c.title,c.cid,i.person,i.counts FROM conversations c
+                       JOIN conversation_info i ON i.conv=c.id ORDER BY c.id"""):
+                lines.append("%s\t%s\t%s" % (
+                    " ".join(clean(title).splitlines()), cid,
+                    " | ".join(count_lines(json.loads(raw_counts), person_name or stored or "Person"))))
+        finally:
+            report_db.close()
         lines.append("")
         lines.append("## Notices")
         lines.extend(notices or ["none"])
@@ -1289,6 +2131,8 @@ def main():
             except OSError:
                 server = Server(("127.0.0.1", 0), Handler)
             server.token = secrets.token_urlsafe(18)
+            server.person_name = person_name
+            server.folder = str(folder)
             server.dbpath = str(dbpath)
             server.report = str(report)
             server.error_log = str(folder / ("viewer-errors-" + stamp + ".txt"))
@@ -1306,9 +2150,9 @@ def main():
             opener = folder / ("open-viewer-" + stamp + ".html")
             opener.write_text(
                 '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-                '<meta http-equiv="refresh" content="0;url=%s"><title>Open ChatGPT archive viewer</title></head>'
+                '<meta http-equiv="refresh" content="0;url=%s"><title>ChatGPT (OpenAI) conversations saved on this computer</title></head>'
                 '<body style="color:#111;background:#fff;font:20px sans-serif">'
-                '<p><a href="%s">Open the ChatGPT archive viewer</a></p>'
+                '<h1>ChatGPT (OpenAI) conversations saved on this computer</h1><p><a href="%s">Open the ChatGPT (OpenAI) archive viewer</a></p>'
                 '<p>The viewer program must still be running.</p></body></html>' % (E(address), E(address)),
                 encoding="utf-8")
             lines.append("Or open this file in your browser: " + str(opener))
@@ -1323,6 +2167,11 @@ def main():
         return 1
     print(report, flush=True)
     if server:
+        if not args.no_browser:
+            import threading
+            import webbrowser
+            threading.Timer(0.5, webbrowser.open, [address]).start()
+            print("The viewer opens in your browser. Keep this terminal open; Ctrl+C stops it.", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

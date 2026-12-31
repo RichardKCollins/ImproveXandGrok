@@ -5,7 +5,7 @@ Usage:
     python3 check-chatgpt-archive.py  ~/Downloads/ChatGPT-archive-2026-12-31
 
 Offline, Python standard library only. Verifies sha256 hashes from every
-manifest, counts conversations, messages, branches and attachments, lists
+manifest, counts conversations, turns, branches and attachments, lists
 missing or failed items, and writes a dated report into the folder.
 Prints only the report file name.
 SPDX-License-Identifier: MIT
@@ -161,7 +161,7 @@ def main(argv):
     def p(line=""):
         out.append(line)
 
-    p("# Check of ChatGPT archive folder")
+    p("# ChatGPT (OpenAI) conversations saved on this computer: archive check")
     p("folder\t" + root)
     p("checked_local\t" + datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
     p("")
@@ -266,11 +266,11 @@ def main(argv):
     p("conversation_files\t%d" % len(conv_files))
     p("conversation_files_unreadable\t%d" % unreadable)
     p("nodes_total\t%d" % totals["nodes"])
-    p("messages_total\t%d" % totals["messages"])
-    p("messages_user\t%d" % totals["user"])
-    p("messages_assistant\t%d" % totals["assistant"])
-    p("messages_tool\t%d" % totals["tool"])
-    p("messages_system\t%d" % totals["system"])
+    p("turns_total\t%d" % totals["messages"])
+    p("turns_user\t%d" % totals["user"])
+    p("turns_assistant\t%d" % totals["assistant"])
+    p("turns_tool\t%d" % totals["tool"])
+    p("turns_system\t%d" % totals["system"])
     p("branch_points_total\t%d" % totals["branch_points"])
     p("files_referenced_by_conversations\t%d" % refs_total)
     p("files_referenced_and_present\t%d" % refs_saved)
@@ -303,7 +303,7 @@ def main(argv):
 
     p("")
     p("## Conversations")
-    p("file\tconversation_id\tnodes\tmessages\tuser\tassistant\ttool\tbranch_points\tfiles_referenced\tfiles_present")
+    p("file\tconversation_id\tnodes\tturns\tuser\tassistant\ttool\tbranch_points\tfiles_referenced\tfiles_present")
     for cf, cid, st, nref, got in per_conv:
         p("\t".join(str(x) for x in [cf, cid, st["nodes"], st["messages"], st["user"], st["assistant"], st["tool"], st["branch_points"], nref, got]))
 
