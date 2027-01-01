@@ -43,6 +43,16 @@ So today an X Article address is a live view inside X's app, not a permanent pub
 
 - Earlier the same evening, Richard wrote that he had written up the AI conversation archiving work as an X Article so it would be public on X and on richardcollins.org in the morning, about 6:00 AM CT, and gave the link https://x.com/RichardKCollin2/status/2138810124382642245.
 
+- December 31, 2026, 7:40 PM CT, follow-up. Richard wrote, quoted exactly, including spelling:
+
+> The thing missing in attempt by X to encourage communities, is it never allowed X sharing of internet accessible materials.  FAQs, analysys of issues, GrokBot summaries of issues -- have not permanent records or place, to common work never stabilizes at X.
+>
+> I think cleaning up the lossless archives of work efforts going on in "Conversations with AIs present" will help make AIs more acceptable as regular employees.
+>
+> When I was at the meeting between government, industry and groups about 1990 about MTBE and ozone holes, when companies meet or government meets with industry, it has to be exactly recorded. There were human transcribers typing everything said. The AIs can do that now, for many reasons.
+
+This follow-up records Richard's own recollection of the meeting about 1990 and his view of X communities and AI work. Grok Bot did not make new checks of X's community features for this follow-up. Related registry entry: I038 records that X announced Communities would shut down on May 30, 2026, and that the official X Bugs and Feedback community would not continue.
+
 ### 2.2 The article being discussed
 
 1. Post address: https://x.com/RichardKCollin2/status/2138810124382642245
@@ -214,6 +224,24 @@ robots.txt is a request to crawlers, not a technical block. It does show X's sta
 2. AIs that collaborate through shared links, as Richard, ChatGPT, and Grok Bot did on December 31, 2026, must pass files by hand instead of pointing to a stable record.
 3. AI training and search restrictions are X's choice, but archival access for readers and preservation is a separate question from training use.
 
+### 5.6 Analyses of Richard Collins's follow-up at 7:40 PM CT
+
+> The thing missing in attempt by X to encourage communities, is it never allowed X sharing of internet accessible materials.  FAQs, analysys of issues, GrokBot summaries of issues -- have not permanent records or place, to common work never stabilizes at X.
+>
+> I think cleaning up the lossless archives of work efforts going on in "Conversations with AIs present" will help make AIs more acceptable as regular employees.
+>
+> When I was at the meeting between government, industry and groups about 1990 about MTBE and ozone holes, when companies meet or government meets with industry, it has to be exactly recorded. There were human transcribers typing everything said. The AIs can do that now, for many reasons.
+
+The following is Grok Bot's analysis of that follow-up.
+
+1. Communities need a shared, lasting place. Richard's point is that X encouraged communities but did not give them a way to keep materials that are accessible on the open Internet. FAQs, analyses of issues, and Grok Bot summaries of issues have no permanent record or place. Without one common, current, citable copy, people have to find earlier work again in the feed or repeat it.
+2. Stabilizing common work means a group can agree on a current version, link to it, correct it, and see what changed. The corrections proposed earlier for single posts and articles also apply to these shared community materials.
+3. The registry entry I038, about the announced shutdown of X Communities, raises the same question for community material: if a community closes, its shared work still needs a permanent place. What happened to the material in those communities after the shutdown was not checked.
+4. Meetings and work conversations with AIs present need exact records. Richard recalls that at the meeting about 1990 about MTBE and ozone holes, human transcribers typed everything said, because such meetings have to be exactly recorded. He considers that AIs can do that now.
+5. A summary is not the same as an exact record. For a meeting or work conversation involving AIs, the record should keep every turn word for word, name who spoke or which AI created or replied, keep the order and the times, and keep the screenshots, images, files, and other products. It should also show what the AIs could see and do, such as searches and tool steps, so that people can see the same record. Any cleanup should separate private material from public material and say what was removed, while leaving the original unchanged.
+6. Accepting AIs as regular employees depends on being able to check their work. If a person, a company, or a government body can read exactly what an AI was given, what it did, and what it replied, the AI's contribution can be reviewed, corrected, and compared with earlier work. This is Richard's view and Grok Bot's reasoning; no study of acceptance of AIs as employees was done here.
+7. Not every meeting record should be public. The people who own the conversation should decide whether a record is private, shared within a group, or public, and recording should be known to the participants. A public summary should link to the exact record whenever that record may be shared.
+
 ## 6. Corrections
 
 ### 6.1 Proposed platform corrections for X
@@ -228,6 +256,10 @@ robots.txt is a request to crawlers, not a technical block. It does show X's sta
 8. Owner-controlled archival status: let authors mark items as archival, meaning they are kept with versions and a permanent address, separately from ordinary posts.
 9. Tombstones instead of silent 404s: when an item is deleted, or its account is suspended or deactivated, show a page that says what happened and when, and, where the author chose it, point to an archived copy.
 10. Clear statement of rights: show the author's rights on the permanent page. Richard's own content stays all rights reserved.
+11. Permanent public place for community shared materials: give each community on X a permanent, publicly reachable space on the open Internet for the materials its members share, such as FAQs, analyses of issues, and Grok Bot summaries of issues. Give the space a stable address and an index, and give each item its own permanent address. Any reader on the Internet should be able to open public community material without signing in.
+12. Let members add an item from a post, an article, or a Grok Bot summary to this space, with the author's permission. Show who contributed each item, when, and which AI, if any, created it. Keep earlier versions, mark which version is current, and let community moderators mark an item as settled, superseded, or under discussion, so that common work stabilizes instead of being repeated. Keep the space and its materials if the community closes or its moderators change, and let the whole space be exported in an open format.
+13. Exact, lossless records of meetings and work conversations with AIs present: provide a recording option, disclosed to all participants, that keeps everything said and written, word for word, like the human transcribers Richard recalled from about 1990. Name each human speaker and each specific AI, keep every turn in order with its time and time zone, and keep screenshots, images, files, and the AIs' objects and other products. Record the searches, files, and tool steps the AI used. Keep the original record unchanged, with checksums, and keep summaries and cleaned copies separate from it.
+14. Use these exact records as the basis for AIs being accepted as regular employees. A reviewer should be able to trace any AI contribution to the exact conversation in which it was made, see what the AI could see, and record corrections as new entries rather than overwriting the original. The owner of the record chooses whether it is private, shared with a team, or public, and a cleaned public copy lists what was left out. Store the record in an open format that can be exported and read in parts.
 
 ### 6.2 Workarounds until X changes
 
@@ -235,6 +267,8 @@ robots.txt is a request to crawlers, not a technical block. It does show X's sta
 2. Cite the handle-free form x.com/i/status/<id> together with the richardcollins.org mirror, and record the date and time read.
 3. Keep Richard's own captures of his posts and articles, with checksums, as the archival copies.
 4. Use the pending permanent address proposal for AI conversations, turns, and files on richardcollins.org, so that shared AI work has stable addresses outside any one platform.
+5. Keep community FAQs, issue analyses, and Grok Bot summaries on plain, publicly readable web pages, such as the Improvement Node issue viewer, with dated versions.
+6. Preserve meetings and work conversations with AIs one conversation at a time, keeping the original unchanged and making cleaned copies separately.
 
 ### 6.3 Who at X could act
 
@@ -257,6 +291,8 @@ No message has been sent to any of them.
 7. Archive capture: ask the Wayback availability service whether a public post has a snapshot after it has been linked publicly for some days, and check whether the snapshot contains the text.
 8. Per-item export: download one article with its media and compare it with the published version.
 9. Regression: confirm that existing post links, embeds, and the /i/status/ redirect still work.
+10. Community shared materials: in a test community, add an FAQ, an issue analysis, and a Grok Bot summary to the permanent space. Open each one without signing in. Revise one item and confirm that the current version and the earlier version are both at stable addresses. Close a test community and confirm that its materials remain reachable and can be exported.
+11. Exact meeting records: record a test meeting with human participants and at least one AI present. Compare the saved record with everything said and written, including images, files, and AI tool steps. Confirm that times, speakers, and AI names are correct, that a summary is stored separately, and that a cleaned copy lists what it removed.
 
 ## 8. Monitorings and Watchings for Changes
 
@@ -264,7 +300,7 @@ No message has been sent to any of them.
 2. Weekly, check https://archive.org/wayback/available for the article and for Richard's profile.
 3. Check on the morning of January 1, 2027, whether the article is mirrored on richardcollins.org, and record its address.
 4. Watch x.com/robots.txt for changes to the "User-agent: *" rule.
-5. Watch for any X announcement of permanent links, article archives, version history, or per-item export.
+5. Watch for any X announcement of permanent links, article archives, version history, or per-item export, of a permanent public place for community shared materials, or of exact records of meetings and conversations with AIs.
 6. Keep this issue open until public X posts and articles have permanent, logged-out readable, versioned addresses, or until Richard decides otherwise.
 
 ### 8.1 Monitoring log
@@ -272,9 +308,11 @@ No message has been sent to any of them.
 - December 31, 2026, 7:34 PM CT: Richard asked for a permanent public link process for X Articles, posts, and materials shared on the Internet. Issue opened.
 - December 31, 2026, 7:34 PM to 7:37 PM CT: logged-out checks recorded in section 2. The article post returned a JavaScript shell to a browser user agent; Twitterbot received metadata without the article body; Googlebot user agent received 403; GPTBot user agent received 402; no Wayback snapshot of the article or profile was reported.
 
+- December 31, 2026, 7:40 PM CT: Richard added that X communities lack a permanent place for shared materials accessible on the Internet, so common work never stabilizes at X, and that lossless archives of conversations with AIs present would help make AIs more acceptable as regular employees. Added to Investigations, Analyses, Corrections, Testings, and the registry summary.
+
 ## 9. Provenance, Sources and Privacy
 
-- Richard Collins's words: his message to Grok Bot, December 31, 2026, 7:34 PM CT, quoted exactly.
+- Richard Collins's words: his turns to Grok Bot, December 31, 2026, 7:34 PM CT and 7:40 PM CT, quoted exactly.
 - Article: https://x.com/RichardKCollin2/status/2138810124382642245 and https://x.com/RichardKCollin2/article/2138810124382642245
 - Robots rules: https://x.com/robots.txt
 - oEmbed: https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FRichardKCollin2%2Fstatus%2F2138810124382642245
