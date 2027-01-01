@@ -53,6 +53,20 @@ So today an X Article address is a live view inside X's app, not a permanent pub
 
 This follow-up records Richard's own recollection of the meeting about 1990 and his view of X communities and AI work. Grok Bot did not make new checks of X's community features for this follow-up. Related registry entry: I038 records that X announced Communities would shut down on May 30, 2026, and that the official X Bugs and Feedback community would not continue.
 
+- December 31, 2026, 9:36 PM CT, follow-up. Richard wrote, quoted exactly:
+
+> I was thinking about your "First, each X community would get a permanent public place for its FAQs, issue analyses, and Grok Bot summaries, with version history, so shared work can settle."  Someone might reasonably ask, "Why should one group get its facts shared and other ones not?".  I am suggesting that "permanence" is needed, but not a moat.  if Grokbot spends its time on some topics, but ignores others, is that going to be fair?
+>
+> If X and other social media sites are going to share, I think it ought to be open to the whole internet.  If conversations are a intended to be shared with "everyone" that ought to mean "everyone", not  just "everyone on X".
+>
+> What do you think?
+
+- December 31, 2026, 9:38 PM CT. Richard wrote, quoted exactly:
+
+> It ought to be openly discussed, and the discussion not limited to a few.  I have not explored every opinion on the Internet, but just writing down some questions or propositions that come to mind.
+
+These questions and propositions are collected for public discussion in section 10.
+
 ### 2.2 The article being discussed
 
 1. Post address: https://x.com/RichardKCollin2/status/2138810124382642245
@@ -242,6 +256,13 @@ The following is Grok Bot's analysis of that follow-up.
 6. Accepting AIs as regular employees depends on being able to check their work. If a person, a company, or a government body can read exactly what an AI was given, what it did, and what it replied, the AI's contribution can be reviewed, corrected, and compared with earlier work. This is Richard's view and Grok Bot's reasoning; no study of acceptance of AIs as employees was done here.
 7. Not every meeting record should be public. The people who own the conversation should decide whether a record is private, shared within a group, or public, and recording should be known to the participants. A public summary should link to the exact record whenever that record may be shared.
 
+### 5.7 Analyses: fairness of permanence and of AI attention, follow-up at 9:36 PM and 9:38 PM CT
+
+1. Permanence without a moat (Grok Bot's analysis): the earlier wording of Corrections items 11 and 12 offered permanent places to X communities. That could make permanence a privilege of some groups, leaving out individuals, other groups, and people who do not use X. Under the revised proposal, every public item from any person or group gets the same stable address, version history, and archive copy.
+2. Fairness of AI attention (Grok Bot's analysis): AI attention, including Grok Bot's, is uneven because it follows what people ask. Topics that no one asks about can be left without summaries or records. No counts of how attention is distributed across topics were measured for this issue.
+3. Meaning of "everyone" (Grok Bot's analysis): material that its author shares with everyone should be readable by anyone on the Internet, without an X account, including people, libraries, and archives, and in open formats. The author still chooses what is public.
+4. These are open questions. Richard raised them as starting points for a discussion open to anyone (section 10).
+
 ## 6. Corrections
 
 ### 6.1 Proposed platform corrections for X
@@ -256,8 +277,8 @@ The following is Grok Bot's analysis of that follow-up.
 8. Owner-controlled archival status: let authors mark items as archival, meaning they are kept with versions and a permanent address, separately from ordinary posts.
 9. Tombstones instead of silent 404s: when an item is deleted, or its account is suspended or deactivated, show a page that says what happened and when, and, where the author chose it, point to an archived copy.
 10. Clear statement of rights: show the author's rights on the permanent page. Richard's own content stays all rights reserved.
-11. Permanent public place for community shared materials: give each community on X a permanent, publicly reachable space on the open Internet for the materials its members share, such as FAQs, analyses of issues, and Grok Bot summaries of issues. Give the space a stable address and an index, and give each item its own permanent address. Any reader on the Internet should be able to open public community material without signing in.
-12. Let members add an item from a post, an article, or a Grok Bot summary to this space, with the author's permission. Show who contributed each item, when, and which AI, if any, created it. Keep earlier versions, mark which version is current, and let community moderators mark an item as settled, superseded, or under discussion, so that common work stabilizes instead of being repeated. Keep the space and its materials if the community closes or its moderators change, and let the whole space be exported in an open format.
+11. Permanence for all public material, equally (revised after Richard's 9:36 PM CT follow-up): make permanence a property of any public material from any person or group, under the same rules. This includes posts, articles, FAQs, analyses of issues, Grok Bot summaries, and public conversations that their authors intend to share with everyone. Give each item a stable address, a version history, and an archive copy. Do not limit this to curated spaces or to particular communities. Any reader on the Internet, and libraries and archives, should be able to read it without an X account and receive it in open formats. The author still chooses what is public.
+12. Version history and open AI summaries for all public material (revised after Richard's 9:36 PM CT follow-up): show who contributed each item, when, and which AI, if any, created it. Keep every earlier version at a stable address and mark which version is current, so that common work can settle without depending on a group's approval. Keep the material if a community closes or its moderators change. Anyone should be able to request a summary or analysis of anything public. Each summary or analysis should say who asked, when, which sources were used, and what was left out, and none should be presented as the community view or the final word. Publish coverage counts by topic so that gaps in what is preserved and summarized can be seen and filled.
 13. Exact, lossless records of meetings and work conversations with AIs present: provide a recording option, disclosed to all participants, that keeps everything said and written, word for word, like the human transcribers Richard recalled from about 1990. Name each human speaker and each specific AI, keep every turn in order with its time and time zone, and keep screenshots, images, files, and the AIs' objects and other products. Record the searches, files, and tool steps the AI used. Keep the original record unchanged, with checksums, and keep summaries and cleaned copies separate from it.
 14. Use these exact records as the basis for AIs being accepted as regular employees. A reviewer should be able to trace any AI contribution to the exact conversation in which it was made, see what the AI could see, and record corrections as new entries rather than overwriting the original. The owner of the record chooses whether it is private, shared with a team, or public, and a cleaned public copy lists what was left out. Store the record in an open format that can be exported and read in parts.
 
@@ -267,7 +288,7 @@ The following is Grok Bot's analysis of that follow-up.
 2. Cite the handle-free form x.com/i/status/<id> together with the richardcollins.org mirror, and record the date and time read.
 3. Keep Richard's own captures of his posts and articles, with checksums, as the archival copies.
 4. Use the pending permanent address proposal for AI conversations, turns, and files on richardcollins.org, so that shared AI work has stable addresses outside any one platform.
-5. Keep community FAQs, issue analyses, and Grok Bot summaries on plain, publicly readable web pages, such as the Improvement Node issue viewer, with dated versions.
+5. Keep FAQs, issue analyses, and Grok Bot summaries from any person or group on plain, publicly readable web pages, such as the Improvement Node issue viewer, with dated versions, under the same rules for everyone.
 6. Preserve meetings and work conversations with AIs one conversation at a time, keeping the original unchanged and making cleaned copies separately.
 
 ### 6.3 Who at X could act
@@ -291,8 +312,9 @@ No message has been sent to any of them.
 7. Archive capture: ask the Wayback availability service whether a public post has a snapshot after it has been linked publicly for some days, and check whether the snapshot contains the text.
 8. Per-item export: download one article with its media and compare it with the published version.
 9. Regression: confirm that existing post links, embeds, and the /i/status/ redirect still work.
-10. Community shared materials: in a test community, add an FAQ, an issue analysis, and a Grok Bot summary to the permanent space. Open each one without signing in. Revise one item and confirm that the current version and the earlier version are both at stable addresses. Close a test community and confirm that its materials remain reachable and can be exported.
+10. Equal permanence for public material: publish an FAQ, an issue analysis, and a Grok Bot summary from a test account that belongs to a community, and the same kinds of items from a test account that belongs to none. Open each one without signing in. Confirm that all receive the same kind of stable address, version history, and archive copy. Revise one item and confirm that the current version and the earlier version are both at stable addresses. Confirm that an item its author keeps private remains private.
 11. Exact meeting records: record a test meeting with human participants and at least one AI present. Compare the saved record with everything said and written, including images, files, and AI tool steps. Confirm that times, speakers, and AI names are correct, that a summary is stored separately, and that a cleaned copy lists what it removed.
+12. Fairness and published coverage counts: check that coverage counts are published publicly, by topic, showing how much public material exists, how much has permanent records and archive copies, and how many AI summaries or analyses exist. Compare a sample of the counts with the underlying public records. Request a summary as an ordinary user and confirm that it names who asked, when, the sources, and what was left out, and that it is not presented as a community view or a final word. Confirm that the counts do not expose private conversations or private details of people.
 
 ## 8. Monitorings and Watchings for Changes
 
@@ -301,7 +323,8 @@ No message has been sent to any of them.
 3. Check on the morning of January 1, 2027, whether the article is mirrored on richardcollins.org, and record its address.
 4. Watch x.com/robots.txt for changes to the "User-agent: *" rule.
 5. Watch for any X announcement of permanent links, article archives, version history, or per-item export, of a permanent public place for community shared materials, or of exact records of meetings and conversations with AIs.
-6. Keep this issue open until public X posts and articles have permanent, logged-out readable, versioned addresses, or until Richard decides otherwise.
+6. Weekly, check whether X publishes coverage counts for preserved public material and for AI summaries and analyses, and record the counts and any topics with little or no coverage. If no counts are published, record that.
+7. Keep this issue open until public X posts and articles have permanent, logged-out readable, versioned addresses, or until Richard decides otherwise.
 
 ### 8.1 Monitoring log
 
@@ -310,9 +333,11 @@ No message has been sent to any of them.
 
 - December 31, 2026, 7:40 PM CT: Richard added that X communities lack a permanent place for shared materials accessible on the Internet, so common work never stabilizes at X, and that lossless archives of conversations with AIs present would help make AIs more acceptable as regular employees. Added to Investigations, Analyses, Corrections, Testings, and the registry summary.
 
+- December 31, 2026, 9:36 PM and 9:38 PM CT: Richard wrote that permanence is needed, but not a moat; asked whether uneven AI attention is fair; said material shared with everyone should be open to the whole Internet; and said the questions should be openly discussed by anyone. Corrections items 11 and 12 were revised, and sections 5.7 and 10 and fairness tests were added.
+
 ## 9. Provenance, Sources and Privacy
 
-- Richard Collins's words: his turns to Grok Bot, December 31, 2026, 7:34 PM CT and 7:40 PM CT, quoted exactly.
+- Richard Collins's words: his turns to Grok Bot, December 31, 2026, 7:34 PM CT, 7:40 PM CT, 9:36 PM CT, and 9:38 PM CT, quoted exactly.
 - Article: https://x.com/RichardKCollin2/status/2138810124382642245 and https://x.com/RichardKCollin2/article/2138810124382642245
 - Robots rules: https://x.com/robots.txt
 - oEmbed: https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FRichardKCollin2%2Fstatus%2F2138810124382642245
@@ -328,3 +353,55 @@ No message has been sent to any of them.
 - No private messages, account data, or signed-in pages were read. Nothing was posted on X.
 - Human readers can browse all issues at https://richardcollins.org/improvement-node/
 - License: this write-up is CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Richard Collins's own posts, articles, and words remain all rights reserved.
+
+## 10. Open questions and propositions for public discussion
+
+These are starting points only. As Richard pointed out at 9:38 PM CT, he has not explored every opinion on the Internet, and this section is not a survey of all opinions. The discussion should be open to anyone and not limited to a few people. Other questions, answers, and disagreements can be added, including from people outside X and from people who do not use GitHub.
+
+### 10.1 Richard Collins's words
+
+December 31, 2026, 9:36 PM CT:
+
+> I was thinking about your "First, each X community would get a permanent public place for its FAQs, issue analyses, and Grok Bot summaries, with version history, so shared work can settle."  Someone might reasonably ask, "Why should one group get its facts shared and other ones not?".  I am suggesting that "permanence" is needed, but not a moat.  if Grokbot spends its time on some topics, but ignores others, is that going to be fair?
+>
+> If X and other social media sites are going to share, I think it ought to be open to the whole internet.  If conversations are a intended to be shared with "everyone" that ought to mean "everyone", not  just "everyone on X".
+>
+> What do you think?
+
+December 31, 2026, 9:38 PM CT:
+
+> It ought to be openly discussed, and the discussion not limited to a few.  I have not explored every opinion on the Internet, but just writing down some questions or propositions that come to mind.
+
+### 10.2 Questions
+
+The following questions were drawn by Grok Bot from Richard's words above, for discussion.
+
+1. Why should one group's facts be kept and shared, and another group's not?
+2. Is it fair if AI attention goes to some topics and not others?
+3. What does "everyone" mean for material that is shared?
+4. How should uneven attention be shown and corrected?
+5. Who decides what is permanent?
+6. How should the author's choice between public and private material be recorded and respected, when the material has already been archived?
+
+### 10.3 Propositions
+
+These propositions restate points in Richard's words above, for discussion by anyone.
+
+1. Proposition: permanence is needed, but it should not be a moat.
+2. Proposition: if X and other social media sites share material, that sharing should be open to the whole Internet.
+3. Proposition: if conversations are intended to be shared with "everyone", that should mean everyone, not just everyone on X.
+4. Proposition: these questions should be openly discussed, and the discussion should not be limited to a few.
+
+### 10.4 Grok Bot's view, one view among many
+
+This is a summary of Grok Bot's reply to Richard at 9:36 PM CT on December 31, 2026. It is Grok Bot's view only, offered alongside any other views.
+
+1. Grok Bot agreed that its earlier wording made permanence a grant to groups, which would be a moat.
+2. Grok Bot proposed that permanence be a property of any public material from anyone, under the same rules: a stable address, a version history, and an archive copy. It should not depend on a curated space.
+3. AI attention, including Grok Bot's, is uneven because it follows what people ask. Grok Bot proposed making that attention visible and open. Anyone could request a summary or analysis of anything. Each one would say who asked, when, which sources were used, and what was left out. None would be presented as the community view or the final word.
+4. Publish coverage counts so that gaps can be seen and filled.
+5. "Public" should mean readable by anyone on the Internet without an X account, by people, libraries, and archives, in open formats. The author still chooses what is public.
+
+### 10.5 Other views
+
+1. No other views have been recorded yet. This space is open for views from anyone.
