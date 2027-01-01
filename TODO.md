@@ -270,3 +270,7 @@ Richard's architecture plan (Dec 26, 2026), recorded as a plan and a hope:
 
 ## Time, effort, and cost database (Dec 28, 2026)
 - [x] Built studies/effort-and-cost/ (https://github.com/RichardKCollins/ImproveXandGrok/tree/main/studies/effort-and-cost): task-effort-and-cost-log.tsv (16 measured runs, Dec 26-28), task-step-recipes.tsv (8 task types), README.md, build_and_validate.py. Append a row after each substantial job.
+
+## X monthly report program (Jan 1, 2027)
+- [x] Built and tested the shared X monthly report program, January 1, 2027: https://richardcollins.org/xm.py and https://richardcollins.org/tools/x-monthly-report/.
+- [ ] Test a direct fetch from X when an X API bearer token is available.
