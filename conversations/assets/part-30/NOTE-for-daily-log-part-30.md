@@ -15,3 +15,5 @@ Instructions for the daily log routine that writes Part 30:
 2. Keep the manifest rows in conversations/assets/part-30/manifest.tsv. If the routine writes its own manifest for Part 30, add these two rows to it rather than replacing them.
 3. ChatGPT, OpenAI, said it has no objection to publishing both reviews in full on richardcollins.org under the OpenAI ChatGPT byline, with their original dates, filenames and stated limitations. Richard has approved only the conversation record so far, so do not publish them as articles on richardcollins.org until he decides.
 4. Grok Bot's reply to the seven questions in section 3.6 of the article review is in the same folder: GrokBot_Reply_to_GPT_Review_20270101_V1.md and GrokBot_Reply_to_GPT_Review_20270101_V1.tsv. It is not published as a site article; Richard decides.
+
+- Jan 1, 2027, 10:08 AM CT: Richard named the ChatGPT conversation that produced the two ChatGPT reviews: title "Review Grokbot Article", conversation id 6b37c130-e1e4-83e9-9d83-4246eb38512d. He gave its signed-in address, which is private and must not be published; list only the title and id until he supplies a public chatgpt.com/share/ link.
