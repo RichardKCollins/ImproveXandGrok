@@ -1,0 +1,165 @@
+# ChatGPT capture V5.1 offline tests
+# script	Capture_Con_SDR_WifiRadio_GPT_V5.js
+# script_sha256	db3138c3b9d7582a40b9c5270d6efcfd2833bf293b60a2113f58043e213b80e4
+# checks	152
+# failures	0
+PASS	script loads in Node without running a capture
+PASS	ESP32 raw file is the unwrapped /backend-api/conversation response
+PASS	ESP32 nodes total	622
+PASS	ESP32 messages identical to V4 (same records, same order)	262 turns
+PASS	ESP32 current-branch turns: 262 (116 Richard wrote, 146 ChatGPT replied)	262 = 116 + 146
+PASS	ESP32 V4 message keys unchanged
+PASS	ESP32 visible turns on all branches	262
+PASS	ESP32 visible turns off the current branch	0
+PASS	ESP32 leaf nodes (branches)	3
+PASS	ESP32 branch points	2
+PASS	ESP32 side branches off the current branch	2
+PASS	ESP32 both side branches end in a stopped-thinking recap	48a3006e:reasoning_recap, 3bcdcf64:reasoning_recap
+PASS	branch turns carry node_id, parent_id, children, on_current_branch	id,node_id,role,created_unix,updated_unix,model,parts,attachments,parent_id,children,on_current_branch
+PASS	branch turns on the current branch are exactly the messages
+PASS	node index lists every node once	622
+PASS	counts: visible + excluded = nodes total	262 + 360 = 622
+PASS	excluded_by_reason matches the node index	{"no_message":1,"reasoning_thoughts":280,"tool_call_or_result":6,"reasoning_recap":73}
+PASS	node index parent/children agree with the mapping
+PASS	ESP32 research provenance items	892 {"tool_result":6,"reasoning_recap":73,"search_result_group":648,"content_reference":136,"safe_urls":29}
+PASS	provenance search_result_group count equals the raw data	648 / 648
+PASS	provenance content_reference count equals the raw data	136 / 136
+PASS	provenance tool results equal the raw data	6 / 6
+PASS	provenance reasoning recaps equal the raw data	73 / 73
+PASS	provenance citations equal the raw data	0 / 0
+PASS	every provenance item is linked to a turn or says none
+PASS	provenance items linked to a visible turn	unlinked 0
+PASS	search result entries with a URL	631 of 648
+PASS	content references carried exactly as found	136 / 136
+PASS	ESP32 attachments referenced = union of attachments, asset pointers and file references	49 (attachments 16, asset pointers 14, file references 29)
+PASS	ESP32 generated files without an id (sandbox only)	0
+NOTE	ESP32 attachment sources: {"metadata asset_pointer":5,"metadata.content_references file":29,"sandbox link":29,"metadata.attachments":16,"content.parts asset_pointer":9}
+PASS	public record has no raw blob
+PASS	share data messages identical to V4	262 turns
+PASS	share data: visible + excluded = nodes total	262 + 622 = 884
+NOTE	share data excluded by reason: {"no_message":1,"redacted":141,"reasoning_thoughts":280,"visually_hidden":129,"reasoning_recap":71}
+NOTE	share data provenance by kind: {"tool_call":109,"tool_result":119,"reasoning_recap":71,"search_result_group":648,"content_reference":150,"safe_urls":34}
+PASS	share data keeps tool calls (recipient not all) and tool results	tool_call 109, tool_result 119
+NOTE	WiFi V4 output: 47 turns (19 user, 28 assistant), conversation 6b36dee6-cb5c-83e9-8466-89c1e2e5ef45. Its later raw response is tested locally below.
+NOTE	WiFi files referenced in the V4 output: 6
+PASS	synthetic messages identical to V4	u1,y1,u2,a2
+PASS	synthetic current branch has 4 visible turns	4
+PASS	synthetic all-branch visible turns = 6 (adds old reply s1 and alternate a3)	6
+PASS	synthetic off-branch visible turns = 2	2
+PASS	synthetic leaves = 3	3
+NOTE	synthetic excluded by reason: {"no_message":1,"sent_to_tool":1,"tool_call_or_result":1,"system_message":1}
+PASS	synthetic excluded: tool_call sent_to_tool, tool result, system
+PASS	synthetic files: attachment file_A, pointer file_B, sandbox gen.csv	file_A,file_B,sandbox:a2:/mnt/data/gen.csv
+PASS	synthetic citations kept
+PASS	synthetic tool call linked to the following reply
+PASS	download falls back to /backend-api/files/<id>/download after a 404	/backend-api/files/file_A/download
+PASS	download_url on another host is fetched without the token
+PASS	download failure recorded with status	/backend-api/files/download/file_B: file_not_found | /backend-api/files/file_B/download: file_not_found
+PASS	sandbox generated file downloaded through interpreter endpoint	/backend-api/conversation/syn-1/interpreter/download
+PASS	V5.1 script has exactly one a.click()
+PASS	V5.1 default fetch timeout is 60 seconds
+PASS	CRC-32 standard check value for 123456789
+PASS	CRC-32 of empty input and Node zlib agree
+PASS	ZIP with an empty file and a Unicode name passes unzip -t
+PASS	ZIP with an empty file and a Unicode name passes Python zipfile
+PASS	ZIP writer rejects unsafe and duplicate paths
+PASS	ESP32: nodes, visible turns and referenced files	622 nodes, 262 visible turns, 49 referenced files
+PASS	ESP32: exactly one download	1
+PASS	ESP32: ZIP name pattern
+PASS	ESP32: entry count	52 = 1 public + 1 private + 49 files + 1 manifest
+PASS	ESP32: ZIP layout
+PASS	ESP32: unzip -t
+PASS	ESP32: Python zipfile reads every entry with matching bytes
+PASS	ESP32: every entry stored without compression
+PASS	ESP32: private original is byte-for-byte the response
+PASS	ESP32: public record is V5.1, keeps V4 messages, and excludes raw mapping
+PASS	ESP32: public record points to private original with its SHA-256
+PASS	ESP32: attachment counts	saved 49, failed 0
+PASS	ESP32: manifest lists every ZIP entry and every failed file	52 rows
+PASS	ESP32: manifest bytes and SHA-256 match ZIP entries
+PASS	ESP32: manifest is tab-separated with a # header
+PASS	ESP32: console prints only the start and end lines	2 console lines
+PASS	ESP32: attachment records point into files/ and match
+PASS	ESP32: each referenced file fetched once	49 file requests
+PASS	ESP32: all requests have an abort signal
+PASS	ESP32: downloaded attachment bytes match mocked files
+NOTE	ESP32 console: Capture started: 49 files to fetch | Done: PREFIX_Capture_<utc>_<id>.zip (52 files, 5708340 bytes)
+PASS	WiFi: nodes, visible turns and referenced files	129 nodes, 55 visible turns, 13 referenced files
+PASS	WiFi: exactly one download	1
+PASS	WiFi: ZIP name pattern
+PASS	WiFi: entry count	16 = 1 public + 1 private + 13 files + 1 manifest
+PASS	WiFi: ZIP layout
+PASS	WiFi: unzip -t
+PASS	WiFi: Python zipfile reads every entry with matching bytes
+PASS	WiFi: every entry stored without compression
+PASS	WiFi: private original is byte-for-byte the response
+PASS	WiFi: public record is V5.1, keeps V4 messages, and excludes raw mapping
+PASS	WiFi: public record points to private original with its SHA-256
+PASS	WiFi: attachment counts	saved 13, failed 0
+PASS	WiFi: manifest lists every ZIP entry and every failed file	16 rows
+PASS	WiFi: manifest bytes and SHA-256 match ZIP entries
+PASS	WiFi: manifest is tab-separated with a # header
+PASS	WiFi: console prints only the start and end lines	2 console lines
+PASS	WiFi: attachment records point into files/ and match
+PASS	WiFi: each referenced file fetched once	13 file requests
+PASS	WiFi: all requests have an abort signal
+PASS	WiFi: downloaded attachment bytes match mocked files
+NOTE	WiFi console: Capture started: 13 files to fetch | Done: PREFIX_Capture_<utc>_<id>.zip (16 files, 1167918 bytes)
+PASS	synthetic partial failure: exactly one download	1
+PASS	synthetic partial failure: ZIP name pattern
+PASS	synthetic partial failure: entry count	5 = 1 public + 1 private + 2 files + 1 manifest
+PASS	synthetic partial failure: ZIP layout
+PASS	synthetic partial failure: unzip -t
+PASS	synthetic partial failure: Python zipfile reads every entry with matching bytes
+PASS	synthetic partial failure: every entry stored without compression
+PASS	synthetic partial failure: private original is byte-for-byte the response
+PASS	synthetic partial failure: public record is V5.1, keeps V4 messages, and excludes raw mapping
+PASS	synthetic partial failure: public record points to private original with its SHA-256
+PASS	synthetic partial failure: attachment counts	saved 2, failed 1
+PASS	synthetic partial failure: manifest lists every ZIP entry and every failed file	6 rows
+PASS	synthetic partial failure: manifest bytes and SHA-256 match ZIP entries
+PASS	synthetic partial failure: manifest is tab-separated with a # header
+PASS	synthetic partial failure: console prints only the start and end lines	2 console lines
+PASS	synthetic partial failure: attachment records point into files/ and match
+PASS	failed attachment recorded in manifest
+PASS	WiFi all files fail: exactly one download	1
+PASS	WiFi all files fail: ZIP name pattern
+PASS	WiFi all files fail: entry count	3 = 1 public + 1 private + 0 files + 1 manifest
+PASS	WiFi all files fail: ZIP layout
+PASS	WiFi all files fail: unzip -t
+PASS	WiFi all files fail: Python zipfile reads every entry with matching bytes
+PASS	WiFi all files fail: every entry stored without compression
+PASS	WiFi all files fail: private original is byte-for-byte the response
+PASS	WiFi all files fail: public record is V5.1, keeps V4 messages, and excludes raw mapping
+PASS	WiFi all files fail: public record points to private original with its SHA-256
+PASS	WiFi all files fail: attachment counts	saved 0, failed 13
+PASS	WiFi all files fail: manifest lists every ZIP entry and every failed file	16 rows
+PASS	WiFi all files fail: manifest bytes and SHA-256 match ZIP entries
+PASS	WiFi all files fail: manifest is tab-separated with a # header
+PASS	WiFi all files fail: console prints only the start and end lines	2 console lines
+PASS	WiFi all files fail: attachment records point into files/ and match
+PASS	WiFi all files fail: no retries beyond the two fixed addresses	26 requests for 13 files
+PASS	hung file fetch times out and aborts without retrying	Timed out after 0.02 s
+PASS	hung response body times out and aborts	Timed out after 0.02 s
+PASS	synthetic timeout: exactly one download	1
+PASS	synthetic timeout: ZIP name pattern
+PASS	synthetic timeout: entry count	3 = 1 public + 1 private + 0 files + 1 manifest
+PASS	synthetic timeout: ZIP layout
+PASS	synthetic timeout: unzip -t
+PASS	synthetic timeout: Python zipfile reads every entry with matching bytes
+PASS	synthetic timeout: every entry stored without compression
+PASS	synthetic timeout: private original is byte-for-byte the response
+PASS	synthetic timeout: public record is V5.1, keeps V4 messages, and excludes raw mapping
+PASS	synthetic timeout: public record points to private original with its SHA-256
+PASS	synthetic timeout: attachment counts	saved 0, failed 3
+PASS	synthetic timeout: manifest lists every ZIP entry and every failed file	6 rows
+PASS	synthetic timeout: manifest bytes and SHA-256 match ZIP entries
+PASS	synthetic timeout: manifest is tab-separated with a # header
+PASS	synthetic timeout: console prints only the start and end lines	2 console lines
+PASS	synthetic timeout: attachment records point into files/ and match
+PASS	timeouts recorded in manifest
+PASS	second paste and direct second run refused while running
+PASS	first run finishes with one ZIP and releases the guard	1 downloads
+PASS	a new run is allowed after the previous run finished	2 downloads
+PASS	refuses another run if previous state says it has not finished
+PASS	an initial error downloads nothing and releases the guard

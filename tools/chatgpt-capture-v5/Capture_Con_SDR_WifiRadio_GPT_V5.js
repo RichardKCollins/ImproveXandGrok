@@ -1,5 +1,5 @@
 // Capture_Con_SDR_WifiRadio_GPT_V5.js
-// ChatGPT conversation capture, version V5. MIT License (see end of file).
+// ChatGPT conversation capture, version V5.1. MIT License (see end of file).
 // Written by Grok Bot for Richard Collins, The Internet Foundation, Dec 31, 2026.
 // Builds on Capture_Con_SDR_WifiRadio_GPT_V4.js written by ChatGPT (OpenAI GPT)
 // with Richard Collins. V5 keeps V4's clean "messages" list unchanged so the
@@ -8,11 +8,16 @@
 // HOW TO RUN
 //   Open the conversation at https://chatgpt.com/c/<conversation id>, press F12,
 //   open the Console tab, type "allow pasting" if Chrome asks, paste this whole
-//   file, and press Enter. If Chrome asks to allow multiple downloads, allow it.
-//   Everything is saved to the browser's download folder. Nothing is sent
+//   file, and press Enter. Each run downloads exactly one ZIP archive. If Chrome asks
+//   where to save files, there is one Save window. Otherwise it goes to the
+//   browser's download folder. Nothing is sent
 //   anywhere except to chatgpt.com, to read this conversation and its files.
 //
 // WHAT IT SAVES (PREFIX is the project name below; <utc> is like 20270101T001704.727Z)
+//   One uncompressed ZIP archive: PREFIX_Capture_<utc>_<id>.zip
+//   The whole ZIP contains private material (the original and attachments).
+//   Keep the whole ZIP on your own computer; publish only after reviewing it.
+//   It contains:
 //   1. PREFIX_Conversation_<utc>_<id>.json
 //        The public record. Same name pattern and same "messages" as V4:
 //        the visible user and assistant turns on the current branch.
@@ -22,16 +27,18 @@
 //        attachments (each referenced file with name, id, size, type, SHA-256
 //        and status), counts (everything captured or excluded, with reasons),
 //        and the SHA-256 and byte size of the private original.
-//   2. PREFIX_Conversation_PRIVATE_original_<utc>_<id>.json
+//   2. PRIVATE_do_not_publish/PREFIX_Conversation_PRIVATE_original_<utc>_<id>.json
 //        The server response exactly as received, byte for byte. PRIVATE:
 //        keep it on your own computer. It may hold internal or private
 //        information, so do not publish it.
-//   3. PREFIX_File_<utc>_<id>_<file id>_<original name>
+//   3. files/PREFIX_File_<utc>_<id>_<file id>_<original name>
 //        One file for each referenced attachment, image or generated file.
 //   4. PREFIX_Manifest_<utc>_<id>.tsv
 //        A tab-separated list of every file saved, with bytes, SHA-256, kind
 //        and status.
-//   The Console prints only the names of the files saved.
+//   The Console prints one line when file fetching starts and one when the ZIP
+//   download starts, plus errors or a notice that another capture is running.
+//   Each file has 60 seconds; a file that fails is recorded in the manifest.
 //
 // WHAT IT KEEPS AS VISIBLE TURNS (exactly V4's rule)
 //   A node is a visible turn when its author is "user" or "assistant", its
@@ -60,8 +67,22 @@
 (function () {
   "use strict";
 
+  const inBrowserPage = typeof window !== "undefined" && typeof document !== "undefined" &&
+    typeof location !== "undefined" && location.protocol !== "file:";
+  if (inBrowserPage) {
+    if (globalThis.ChatGPTCaptureRunning) {
+      console.log("Already running; not started again.");
+      return;
+    }
+    const state = globalThis.ChatGPTCaptureState;
+    if (state && state !== "finished" && state !== "failed") {
+      console.log("Previous capture has not finished; not started again.");
+      return;
+    }
+  }
+
   const PREFIX = "Con_SDR_WifiRadio_GPT"; // Change for another project.
-  const VERSION = "V5";
+  const VERSION = "V5.1";
   const ORIGIN = "https://chatgpt.com";
 
   // ---------- small helpers ----------
@@ -492,14 +513,41 @@
     };
   }
 
-  // ---------- file downloads (browser or test) ----------
+  // ---------- file fetching (browser or test) ----------
 
-  // deps: { fetch, token, conversationId, origin }
+  const FETCH_TIMEOUT_MS = 60000;
+
+  // One request, including reading its body, with a time limit.
+  // The race also ends the wait if a fetch does not honor the abort signal.
+  async function timed(work, timeoutMs) {
+    const controller = new AbortController();
+    let timer;
+    const timeout = new Promise((resolve, reject) => {
+      timer = setTimeout(() => {
+        const e = new Error("Timed out after " + (timeoutMs / 1000) + " s");
+        e.name = "TimeoutError";
+        controller.abort();
+        reject(e);
+      }, timeoutMs);
+    });
+    try {
+      return await Promise.race([work(controller.signal), timeout]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // deps: { fetch, token, conversationId, origin, timeoutMs }
+  // Each referenced file is tried once through a fixed list of addresses.
+  // The whole file, including reading its bytes, has one 60 s limit.
   // Returns { ok, bytes, mime, name, http_status, note }.
   async function fetchReferencedFile(f, deps) {
     const origin = deps.origin || ORIGIN;
     const auth = { Authorization: "Bearer " + deps.token };
     const attempts = [];
+    const state = { lastStatus: null };
+    const controller = new AbortController();
+    const timeoutMs = deps.timeoutMs || FETCH_TIMEOUT_MS;
     let urls;
     if (f.file_id) {
       const q = "?conversation_id=" + encodeURIComponent(deps.conversationId) + "&inline=false";
@@ -512,38 +560,63 @@
         "/interpreter/download?message_id=" + encodeURIComponent(f.sandbox_message_id) +
         "&sandbox_path=" + encodeURIComponent(f.sandbox_path)];
     }
-    let lastStatus = null;
-    for (const u of urls) {
-      let r;
-      try { r = await deps.fetch(u, { headers: auth, credentials: "include" }); }
-      catch (e) { attempts.push(shortUrl(u, origin) + ": " + e.message); continue; }
-      lastStatus = r.status;
-      if (!r.ok) { attempts.push(shortUrl(u, origin) + ": HTTP " + r.status); continue; }
-      const ct = (r.headers && r.headers.get && r.headers.get("content-type")) || "";
-      if (!f.file_id && !ct.includes("application/json")) {
-        const bytes = new Uint8Array(await r.arrayBuffer());
-        return { ok: true, bytes, mime: ct || null, name: null, http_status: r.status, note: shortUrl(u, origin) };
+
+    async function tryFixedList() {
+      for (const u of urls) {
+        if (controller.signal.aborted) break;
+        try {
+          const r = await deps.fetch(u, { headers: auth, credentials: "include", signal: controller.signal });
+          state.lastStatus = r.status;
+          if (!r.ok) { attempts.push(shortUrl(u, origin) + ": HTTP " + r.status); continue; }
+          const ct = (r.headers && r.headers.get && r.headers.get("content-type")) || "";
+          if (!f.file_id && !ct.includes("application/json")) {
+            const bytes = new Uint8Array(await r.arrayBuffer());
+            return { ok: true, bytes, mime: ct || null, name: null, http_status: r.status, note: shortUrl(u, origin) };
+          }
+          let meta;
+          const body = await r.text();
+          try { meta = JSON.parse(body); }
+          catch (e) { attempts.push(shortUrl(u, origin) + ": reply was not JSON"); continue; }
+          const link = meta && (meta.download_url || meta.url);
+          if (!meta || meta.status === "error" || !link) {
+            attempts.push(shortUrl(u, origin) + ": " + ((meta && (meta.error_message || meta.error_code)) || "no download_url"));
+            continue;
+          }
+          const abs = new URL(link, origin);
+          if (abs.protocol !== "https:" && abs.origin !== origin) {
+            attempts.push("download_url: unsupported address");
+            continue;
+          }
+          const sameOrigin = abs.origin === origin;
+          if (controller.signal.aborted) break;
+          // Signed storage URLs need no token. Never send the token to another host.
+          const d = await deps.fetch(abs.href, sameOrigin ?
+            { headers: auth, credentials: "include", signal: controller.signal } :
+            { credentials: "omit", signal: controller.signal });
+          if (!d.ok) { attempts.push("download_url: HTTP " + d.status); state.lastStatus = d.status; continue; }
+          const bytes = new Uint8Array(await d.arrayBuffer());
+          const mime = (d.headers && d.headers.get && d.headers.get("content-type")) || null;
+          return { ok: true, bytes, mime, name: meta.file_name || null, http_status: d.status, note: shortUrl(u, origin) };
+        } catch (e) {
+          attempts.push(shortUrl(u, origin) + ": " + (e && e.message ? e.message : String(e)));
+        }
       }
-      let meta;
-      try { meta = JSON.parse(await r.text()); }
-      catch (e) { attempts.push(shortUrl(u, origin) + ": reply was not JSON"); continue; }
-      const link = meta && (meta.download_url || meta.url);
-      if (!meta || meta.status === "error" || !link) {
-        attempts.push(shortUrl(u, origin) + ": " + ((meta && (meta.error_message || meta.error_code)) || "no download_url"));
-        continue;
-      }
-      const abs = new URL(link, origin).href;
-      const sameOrigin = abs.startsWith(origin + "/");
-      let d;
-      try {
-        d = await deps.fetch(abs, sameOrigin ? { headers: auth, credentials: "include" } : { credentials: "omit" });
-      } catch (e) { attempts.push("download_url: " + e.message); continue; }
-      if (!d.ok) { attempts.push("download_url: HTTP " + d.status); lastStatus = d.status; continue; }
-      const bytes = new Uint8Array(await d.arrayBuffer());
-      const mime = (d.headers && d.headers.get && d.headers.get("content-type")) || null;
-      return { ok: true, bytes, mime, name: meta.file_name || null, http_status: d.status, note: shortUrl(u, origin) };
+      return { ok: false, bytes: null, mime: null, name: null, http_status: state.lastStatus, note: attempts.join(" | ") };
     }
-    return { ok: false, bytes: null, mime: null, name: null, http_status: lastStatus, note: attempts.join(" | ") };
+
+    let timer;
+    const timeout = new Promise(resolve => {
+      timer = setTimeout(() => {
+        controller.abort();
+        attempts.push("Timed out after " + (timeoutMs / 1000) + " s");
+        resolve({ ok: false, bytes: null, mime: null, name: null, http_status: state.lastStatus, note: attempts.join(" | ") });
+      }, timeoutMs);
+    });
+    try {
+      return await Promise.race([tryFixedList(), timeout]);
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   function shortUrl(u, origin) {
@@ -567,34 +640,171 @@
     return lines.join("\n") + "\n";
   }
 
+  // ---------- ZIP writer: STORE only, no compression ----------
+
+  // Standard CRC-32, as used by the ZIP format.
+  const CRC_TABLE = (() => {
+    const table = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[i] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  // entries: [{ path, bytes }] ; utc: ISO time used for every entry.
+  // Returns a list of byte arrays to pass to new Blob(...), in ZIP order.
+  function buildZipParts(entries, utc) {
+    if (entries.length >= 65535) throw new Error("Too many files for one ZIP archive.");
+    const date = new Date(utc);
+    const dosTime = (date.getUTCHours() << 11) | (date.getUTCMinutes() << 5) | Math.floor(date.getUTCSeconds() / 2);
+    const dosDate = ((date.getUTCFullYear() - 1980) << 9) | ((date.getUTCMonth() + 1) << 5) | date.getUTCDate();
+    const parts = [], central = [], names = new Set();
+    let offset = 0, centralSize = 0;
+
+    for (const entry of entries) {
+      const p = entry.path;
+      if (!p || p.startsWith("/") || p.includes("\\") || p.split("/").some(s => s === "" || s === "." || s === ".."))
+        throw new Error("Unsafe path inside ZIP archive.");
+      if (names.has(p)) throw new Error("Duplicate path inside ZIP archive.");
+      names.add(p);
+      const name = new TextEncoder().encode(p);
+      const bytes = entry.bytes;
+      if (name.length > 65535 || bytes.length >= 0xFFFFFFFF || offset + 30 + name.length + bytes.length >= 0xFFFFFFFF)
+        throw new Error("ZIP archive is too large (limit 4 GiB).");
+      const crc = crc32(bytes);
+
+      // Local file header, followed by the name and the unchanged file bytes.
+      const local = new Uint8Array(30 + name.length);
+      const l = new DataView(local.buffer);
+      l.setUint32(0, 0x04034B50, true);
+      l.setUint16(4, 20, true);          // version needed
+      l.setUint16(6, 0x0800, true);      // UTF-8 file name
+      l.setUint16(8, 0, true);           // 0 = stored, no compression
+      l.setUint16(10, dosTime, true);
+      l.setUint16(12, dosDate, true);
+      l.setUint32(14, crc, true);
+      l.setUint32(18, bytes.length, true);
+      l.setUint32(22, bytes.length, true);
+      l.setUint16(26, name.length, true);
+      l.setUint16(28, 0, true);          // extra field length
+      local.set(name, 30);
+      parts.push(local, bytes);
+
+      // Central directory record: tells ZIP readers where this entry starts.
+      const dir = new Uint8Array(46 + name.length);
+      const c = new DataView(dir.buffer);
+      c.setUint32(0, 0x02014B50, true);
+      c.setUint16(4, (3 << 8) | 20, true); // made by Unix, ZIP 2.0
+      c.setUint16(6, 20, true);
+      c.setUint16(8, 0x0800, true);
+      c.setUint16(10, 0, true);
+      c.setUint16(12, dosTime, true);
+      c.setUint16(14, dosDate, true);
+      c.setUint32(16, crc, true);
+      c.setUint32(20, bytes.length, true);
+      c.setUint32(24, bytes.length, true);
+      c.setUint16(28, name.length, true);
+      c.setUint16(30, 0, true);          // extra field length
+      c.setUint16(32, 0, true);          // comment length
+      c.setUint16(34, 0, true);          // disk number
+      c.setUint16(36, 0, true);          // internal attributes
+      c.setUint32(38, (0o100644 << 16) >>> 0, true);
+      c.setUint32(42, offset, true);
+      dir.set(name, 46);
+      central.push(dir);
+      centralSize += dir.length;
+      offset += local.length + bytes.length;
+    }
+    if (offset + centralSize + 22 >= 0xFFFFFFFF) throw new Error("ZIP archive is too large (limit 4 GiB).");
+
+    // End of central directory record.
+    const end = new Uint8Array(22);
+    const e = new DataView(end.buffer);
+    e.setUint32(0, 0x06054B50, true);
+    e.setUint16(4, 0, true);
+    e.setUint16(6, 0, true);
+    e.setUint16(8, entries.length, true);
+    e.setUint16(10, entries.length, true);
+    e.setUint32(12, centralSize, true);
+    e.setUint32(16, offset, true);
+    e.setUint16(20, 0, true);
+    for (const dir of central) parts.push(dir);
+    parts.push(end);
+    return parts;
+  }
+
   // ---------- browser capture ----------
 
+  let downloadStarted = false;
+
+  // The only browser download in this script.
   function saveBlob(blob, filename) {
+    if (downloadStarted) throw new Error("This capture has already started its one download.");
+    downloadStarted = true;
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = filename;
     document.body.appendChild(a);
     a.click();
     if (a.remove) a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 120000);
+    // Keep the data available while Chrome may be showing a Save window.
+    // Release the previous run's data now; release this run's data on the next run.
+    const previous = globalThis.ChatGPTCaptureObjectURL;
+    if (previous) URL.revokeObjectURL(previous);
+    globalThis.ChatGPTCaptureObjectURL = a.href;
   }
 
-  const sleep = ms => new Promise(res => setTimeout(res, ms));
-
   async function runCapture() {
+    if (globalThis.ChatGPTCaptureRunning) {
+      console.log("Already running; not started again.");
+      return;
+    }
+    const previous = globalThis.ChatGPTCaptureState;
+    if (previous && previous !== "finished" && previous !== "failed") {
+      console.log("Previous capture has not finished; not started again.");
+      return;
+    }
+    // Set the guard before any network request, so a second paste cannot overlap.
+    globalThis.ChatGPTCaptureRunning = true;
+    globalThis.ChatGPTCaptureState = "running";
+    try {
+      await captureToZip();
+      globalThis.ChatGPTCaptureState = "finished";
+    } catch (error) {
+      globalThis.ChatGPTCaptureState = "failed";
+      throw error;
+    } finally {
+      globalThis.ChatGPTCaptureRunning = false;
+    }
+  }
+
+  async function captureToZip() {
     const id = location.pathname.match(/^\/c\/([^/]+)\/?$/)?.[1];
     if (location.hostname !== "chatgpt.com" || !id)
       throw new Error("Open the ChatGPT conversation first.");
 
-    const session = await fetch("/api/auth/session");
-    if (!session.ok) throw new Error("Session HTTP " + session.status);
-    const { accessToken } = await session.json();
+    const accessToken = await timed(async signal => {
+      const session = await fetch("/api/auth/session", { signal });
+      if (!session.ok) throw new Error("Session HTTP " + session.status);
+      const body = await session.json();
+      return body.accessToken;
+    }, FETCH_TIMEOUT_MS);
     if (!accessToken) throw new Error("No session token.");
-    const response = await fetch("/backend-api/conversation/" + id,
-      { headers: { Authorization: "Bearer " + accessToken } });
-    if (!response.ok) throw new Error("Conversation HTTP " + response.status);
     // Keep the response exactly as received.
-    const rawBytes = new Uint8Array(await response.arrayBuffer());
+    const rawBytes = await timed(async signal => {
+      const response = await fetch("/backend-api/conversation/" + id,
+        { headers: { Authorization: "Bearer " + accessToken }, signal });
+      if (!response.ok) throw new Error("Conversation HTTP " + response.status);
+      return new Uint8Array(await response.arrayBuffer());
+    }, FETCH_TIMEOUT_MS);
     const rawText = new TextDecoder("utf-8", { fatal: false }).decode(rawBytes);
     const data = JSON.parse(rawText);
 
@@ -606,36 +816,47 @@
     });
 
     const manifestRows = [];
-    const savedNames = [];
+    const entries = [];
 
     // 1. Private original, byte for byte.
-    const originalName = PREFIX + "_Conversation_PRIVATE_original_" + stamp + "_" + id + ".json";
+    const originalName = "PRIVATE_do_not_publish/" + PREFIX + "_Conversation_PRIVATE_original_" + stamp + "_" + id + ".json";
     const originalSha = await sha256Hex(rawBytes);
-    saveBlob(new Blob([rawBytes], { type: "application/json" }), originalName);
-    savedNames.push(originalName);
+    entries.push({ path: originalName, bytes: rawBytes });
     manifestRows.push({ saved_name: originalName, bytes: rawBytes.length, sha256: originalSha,
       kind: "private_original", status: "saved", note: "PRIVATE: keep locally, do not publish" });
     record.provenance.private_original = {
       file_name: originalName, bytes: rawBytes.length, sha256: originalSha,
       note: "The server response exactly as received. Private and local; do not publish."
     };
-    await sleep(400);
 
-    // 2. Referenced files.
+    // 2. Referenced files: each distinct referenced file once, never more.
+    const fileCount = record.attachments.length;
+    console.log("Capture started: " + fileCount + " files to fetch");
     let saved = 0, failed = 0;
     const usedNames = new Set();
-    for (const f of record.attachments) {
-      const got = await fetchReferencedFile(f, { fetch: fetch.bind(globalThis), token: accessToken, conversationId: id, origin: location.origin });
+    for (let i = 0; i < fileCount; i++) {
+      const f = record.attachments[i];
+      let got;
+      try {
+        got = await fetchReferencedFile(f, { fetch: fetch.bind(globalThis), token: accessToken, conversationId: id, origin: location.origin });
+      } catch (error) {
+        got = { ok: false, http_status: null, note: error && error.message ? error.message : String(error) };
+      }
       f.http_status = got.http_status;
       if (got.ok) {
         const original = f.name || got.name || (f.file_id || "generated");
-        let name = PREFIX + "_File_" + stamp + "_" + id + "_" + safeName(f.file_id || ("sandbox_" + (f.sandbox_message_id || "")), 80) + "_" + safeName(original, 120);
-        let k = 2;
-        while (usedNames.has(name)) name = name + "_" + (k++);
+        let base = PREFIX + "_File_" + stamp + "_" + id + "_" + safeName(f.file_id || ("sandbox_" + (f.sandbox_message_id || "")), 80) + "_" + safeName(original, 120);
+        // Linux file names are limited to 255 bytes. Shorten unusually long names,
+        // keeping the extension; the original name remains in the JSON and manifest.
+        base = limitFileNameBytes(base, 255);
+        let name = "files/" + base;
+        for (let k = 2; usedNames.has(name); k++) {
+          const suffix = "_" + k;
+          name = "files/" + limitFileNameBytes(base, 255 - suffix.length) + suffix;
+        }
         usedNames.add(name);
         const sha = await sha256Hex(got.bytes);
-        saveBlob(new Blob([got.bytes], { type: got.mime || "application/octet-stream" }), name);
-        savedNames.push(name);
+        entries.push({ path: name, bytes: got.bytes });
         f.saved_name = name; f.saved_bytes = got.bytes.length; f.sha256 = sha;
         f.downloaded_mime_type = got.mime;
         f.status = "saved";
@@ -645,7 +866,6 @@
         saved++;
         manifestRows.push({ saved_name: name, bytes: got.bytes.length, sha256: sha, kind: "attachment",
           status: "saved", file_id: f.file_id || f.key, original_name: original, http_status: got.http_status, note: f.note });
-        await sleep(400);
       } else {
         f.status = "failed";
         f.note = got.note;
@@ -661,11 +881,9 @@
     // 3. Public record.
     const publicName = PREFIX + "_Conversation_" + stamp + "_" + id + ".json";
     const publicBytes = new TextEncoder().encode(JSON.stringify(record, null, 2));
-    saveBlob(new Blob([publicBytes], { type: "application/json" }), publicName);
-    savedNames.push(publicName);
+    entries.unshift({ path: publicName, bytes: publicBytes });
     manifestRows.push({ saved_name: publicName, bytes: publicBytes.length, sha256: await sha256Hex(publicBytes),
       kind: "public_record", status: "saved" });
-    await sleep(400);
 
     // 4. Manifest.
     const manifestName = PREFIX + "_Manifest_" + stamp + "_" + id + ".tsv";
@@ -673,7 +891,6 @@
     manifestRows.push({ saved_name: manifestName, bytes: "", sha256: "", kind: "manifest", status: "saved",
       note: "this manifest; its own SHA-256 is not listed" });
     let manifestText = buildManifest(manifestRows, { conversation_id: id, captured_utc: utc });
-    const manifestBytes = new TextEncoder().encode(manifestText).length;
     // Adding the byte count can change the length, so repeat until it settles.
     for (let i = 0; i < 5; i++) {
       manifestRows[manifestRows.length - 1].bytes = new TextEncoder().encode(manifestText).length;
@@ -681,20 +898,38 @@
       if (next === manifestText) break;
       manifestText = next;
     }
-    saveBlob(new Blob([manifestText], { type: "text/tab-separated-values" }), manifestName);
-    savedNames.push(manifestName);
+    entries.push({ path: manifestName, bytes: new TextEncoder().encode(manifestText) });
 
-    for (const n of savedNames) console.log(n);
+    // 5. The single download of the whole run.
+    const zipName = PREFIX + "_Capture_" + stamp + "_" + id + ".zip";
+    const zip = new Blob(buildZipParts(entries, utc), { type: "application/zip" });
+    saveBlob(zip, zipName);
+    console.log("Done: " + zipName + " (" + entries.length + " files, " + zip.size + " bytes)");
+  }
+
+  function limitFileNameBytes(name, maxBytes) {
+    const encoder = new TextEncoder();
+    if (encoder.encode(name).length <= maxBytes) return name;
+    const dot = name.lastIndexOf(".");
+    const ext = dot > 0 && encoder.encode(name.slice(dot)).length <= 12 ? name.slice(dot) : "";
+    const stem = ext ? name.slice(0, dot) : name;
+    const budget = maxBytes - encoder.encode(ext).length;
+    let out = "", used = 0;
+    for (const ch of stem) {
+      const n = encoder.encode(ch).length;
+      if (used + n > budget) break;
+      out += ch;
+      used += n;
+    }
+    return out + ext;
   }
 
   const api = {
     PREFIX, VERSION, processConversation, fetchReferencedFile, buildManifest, isVisibleTurn,
-    exclusionReason, collectFiles, sha256Hex, safeName, runCapture
+    exclusionReason, collectFiles, sha256Hex, safeName, runCapture, buildZipParts, crc32, FETCH_TIMEOUT_MS
   };
   globalThis.ChatGPTCaptureV5 = api;
 
-  const inBrowserPage = typeof window !== "undefined" && typeof document !== "undefined" &&
-    typeof location !== "undefined" && location.protocol !== "file:";
   if (inBrowserPage) runCapture().catch(error => console.error("Capture failed:", error && error.message ? error.message : error));
 })();
 
