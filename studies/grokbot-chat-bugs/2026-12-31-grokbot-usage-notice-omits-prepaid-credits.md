@@ -344,3 +344,16 @@ The usage report at that time: Premium plan, weekly limit 94.4% used, resets Sat
 2. It offered to cut usage, implying a problem, when the credits had not been touched.
 3. It was posted in Grok Bot's name without Grok Bot writing it, so the assistant appeared to forget what it had confirmed less than two hours earlier.
 Expected: say nothing while credits are not low; if anything is said, state the exact balance and that nothing stops.
+
+## 15. Third occurrence, Jan 1, 2027, about 1:24 AM CT
+
+Banner in X Chat: "Weekly usage limit reached" / "Resets Sat, Jan 2 at 6:25 PM. Increase usage to keep your Bots working." with buttons "Buy Credits" and "Upgrade".
+
+Richard Collins wrote: "They are still telling me the credit limit is only what they got from one source and not updated."
+
+Usage report at that time: Premium plan; weekly limit 100% used (shared with other apps on the plan); resets Sat Jan 2, 2027, 6:25 PM CT; additional usage credits left $49.41. Work continued on credits; $0.59 used.
+
+1. The banner implies bots will stop unless the person pays, while they run on prepaid credits.
+2. It reflects only the included weekly limit and not the credit balance reported elsewhere in the same service.
+3. Expected: no banner while credits are not low; if shown, state the balance and that work continues.
+Article updated with a notice-only crop: 2027-01-01-grokbot-usage-limit-reached-notice-only.png.
