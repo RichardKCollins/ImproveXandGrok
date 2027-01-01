@@ -1,0 +1,32 @@
+# Bangla zero-reference counts, Grok Bot, 2027-01-01 09:37 CT
+
+Inputs (sha256):
+- bnwiki-balance/samples/bnwiki_sample_1000_seed20261229.tsv: 223a9bbff3eeb66b19f37c24274eb1e83cfa004567090699e9f268be99d87883
+- bnwiki-pages/samples/pysample_1000.tsv: bc9646a1ef1afda9733c3575cb2fc9c7712e27b5d5c7ce545a58e1591bb24482
+- bnwiki-balance/needs/sample1000_needs.tsv: ee83825e487ed4dabe7f876dc71c5b211e2d8184fdc973fceaef1b4b0edd17e9
+- bnwiki-balance/needs/sample1000_details.jsonl: 19d1714b76373b01626592e7da2e2da0ef466d5afbcf2edd4e0578f9337cc0a6
+- bnwiki-pages/analysis/issue-flags-bn_desktop_1000.tsv: c6ef286dc9fe026682698c185fadee44b9858cf10cf2ba979e3caafc50f160bc
+- bnwiki-pages/analysis/html_bn_desktop_1000.tsv: 53f4551a03c763cf6fab8a75c5d90c038f150c39dc1c5d479bf1b474bfa4fdaa
+- bnwiki-balance/scripts/classify_needs.py: 17de2f4f5c82115a686ceafd90e45781fb101027e67012d22147caaf1968d92e
+- bnwiki-pages/scripts/analyze_html.js: 0b3600533c2e74cc1a5892ac82dd6571711f1a1f7f70e0b3ee1842f50c2c83cc
+- richardcollins.org-repo/content/x-articles/2026-12-29-bangla-wikipedia-balance.md: 277499172e6ea7104f1b95d2c5d6dfd05c9882b4c3dcb04984086bd79f5ab7a9
+- richardcollins.org-repo/articles/bangla-wikipedia-pages/index.html: d14f0f50122a06df24c9461daea33a84cd40a852572f7abb8804bed8206461d3
+
+Sample of the balance survey: 1000 pages. Sample of the pages survey: 1000 pages. Same page ids in the same order: yes
+Balance survey, ref_count = 0 in sample1000_needs.tsv: 93
+Pages survey, no_references = 1 in issue-flags-bn_desktop_1000.tsv: 92
+Pages survey, references = 0 in html_bn_desktop_1000.tsv: 92
+Zero in both: 92; zero only in the balance survey: 1; zero only in the pages survey: 0
+
+Balance survey rule (classify_needs.py): ref_count = len(re.findall(r'<ref[\s>]', wt)) + len(re.findall(r'\{\{\s*(?:sfn|Sfn|harvnb|harv|হাভার্ড)', wt))
+Pages survey rule (analyze_html.js): o.references = content ? content.querySelectorAll('li[id^="cite_note"]').length : 0;
+
+Differing page: sample rank 820, page id 800680, title বালিগাঁও_ইউনিয়ন,_টংগিবাড়ী
+- balance ref_count: 0; <ref tags in wikitext: 0; sfn/harvnb-style templates: 0
+- wikitext revision in the balance details: 9304851 (2026-12-05T06:27:40Z)
+- pages survey rendered references (li cite_note): 1; reflist present: 1
+- revision of the rendered page saved by the pages survey: 9304851
+- rendered reference ids: cite_note-bbs-census-2022-1
+- the reference marker cite_ref-bbs-census-2022_1-0 is inside an infobox: yes
+- rendered reference text: "জনশুমারি ও গৃহগণনা ২০২২" । বাংলাদেশ পরিসংখ্যান ব্যুরো ।
+- reflist template in wikitext: {{সূত্র তালিকা}}

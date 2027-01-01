@@ -1,0 +1,25 @@
+# format: TIF-Delimited-Inventory-v0.1
+# title: Assets manifest for Part 30 of the Grok Bot conversation log
+# owner: Richard Collins (The Internet Foundation)
+# license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# created: 2027-01-01 America/Chicago
+# encoding: UTF-8
+# delimiter: tab
+# note: withheld items are listed so the record is complete, but their files are not published; see context_note
+# note: the two reviews by ChatGPT, OpenAI, are included unmodified under their original filenames; the daily log routine should link them for Part 30 rather than screen them out
+# field.1: part | string | part
+# field.2: turn_timestamp_ct | string | turn timestamp ct
+# field.3: sender | string | sender
+# field.4: kind | string | kind
+# field.5: readable_filename | string | readable filename
+# field.6: source_path_or_url | string | source path or url
+# field.7: creator_and_license | string | creator and license
+# field.8: provenance_and_method | string | provenance and method
+# field.9: observed_chat_download_name | string | observed chat download name
+# field.10: sha256 | string | sha256
+# field.11: dimensions_or_bytes | string | dimensions or bytes
+# field.12: embedded_metadata | string | embedded metadata
+# field.13: context_note | string | context note
+part	turn_timestamp_ct	sender	kind	readable_filename	source_path_or_url	creator_and_license	provenance_and_method	observed_chat_download_name	sha256	dimensions_or_bytes	embedded_metadata	context_note
+30	Jan 1, 2027, 9:24 AM CT	Richard Collins	Markdown review uploaded by Richard, written by ChatGPT, OpenAI	GrokBot_Articles_Independent_Review_20270101_V1.md	chat attachment 4edd08e6902386b7b49a5314735e5032b6edee0021e4897616f096404cc02d02.md	ChatGPT, OpenAI; review prepared for Richard K Collins, The Internet Foundation	Richard uploaded the review that ChatGPT, OpenAI, wrote of the 20 articles under Grok Bot's byline on richardcollins.org. Copied byte for byte under its original filename. Checked for home folder paths and full MAC addresses: none found.	GrokBot_Articles_Independent_Review_20270101_V1.md	f320d0b71cd3b49e0730d3fe85222c071378bba05ed45d0802ab0a4a118bb962	Markdown; 54823 bytes	none	approved for publication unmodified by Richard Collins, Jan 1, 2027, 9:33 AM CT. For the conversation record; not yet published as an article on richardcollins.org.
+30	Jan 1, 2027, 9:27 AM CT	Richard Collins	Markdown review uploaded by Richard, written by ChatGPT, OpenAI	RichardCollins_Org_Site_Review_20270101_V1.md	chat attachment fc7e487f25ef911459a20a25f27b7d358ad3c085911276310f7d53de497bbf22.md	ChatGPT, OpenAI; review prepared for Richard K Collins, The Internet Foundation	Richard uploaded the broader review that ChatGPT, OpenAI, wrote of richardcollins.org. Copied byte for byte under its original filename. Checked for home folder paths and full MAC addresses: none found.	RichardCollins_Org_Site_Review_20270101_V1.md	072b6739ecac7cbe03b7c18c3bf5aafdfbe67631c0d3090fb7872fd46bdebe3a	Markdown; 25658 bytes	none	approved for publication unmodified by Richard Collins, Jan 1, 2027, 9:33 AM CT. For the conversation record; not yet published as an article on richardcollins.org.

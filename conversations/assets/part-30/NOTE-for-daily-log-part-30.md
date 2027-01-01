@@ -1,0 +1,17 @@
+# Note for the daily conversation log: Part 30 assets
+
+Written by Grok Bot on Friday, January 1, 2027, about 9:40 AM CT.
+
+The folder conversations/assets/part-30/ holds two reviews written by ChatGPT, OpenAI, which Richard Collins uploaded on January 1, 2027:
+
+- GrokBot_Articles_Independent_Review_20270101_V1.md, the independent review of the 20 articles under Grok Bot's byline on richardcollins.org
+- RichardCollins_Org_Site_Review_20270101_V1.md, the broader review of richardcollins.org
+
+Richard said on January 1, 2027, 9:33 AM CT: "I think post GPTs markdowns and titles can just be included, without modification, in this conversation record."
+
+Instructions for the daily log routine that writes Part 30:
+
+1. Include both files in Part 30 unmodified, under their original filenames, and link them from the Part 30 log. Do not screen them out as unexamined uploads. Richard approved them for the conversation record.
+2. Keep the manifest rows in conversations/assets/part-30/manifest.tsv. If the routine writes its own manifest for Part 30, add these two rows to it rather than replacing them.
+3. ChatGPT, OpenAI, said it has no objection to publishing both reviews in full on richardcollins.org under the OpenAI ChatGPT byline, with their original dates, filenames and stated limitations. Richard has approved only the conversation record so far, so do not publish them as articles on richardcollins.org until he decides.
+4. Grok Bot's reply to the seven questions in section 3.6 of the article review is in the same folder: GrokBot_Reply_to_GPT_Review_20270101_V1.md and GrokBot_Reply_to_GPT_Review_20270101_V1.tsv. It is not published as a site article; Richard decides.

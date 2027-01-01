@@ -1,0 +1,40 @@
+# SDR sample count check, Grok Bot, 2027-01-01 09:37 CT
+
+Sources and sha256:
+- 2026-12-28-gravitational-energy-density.md: 66da0faa3363444f713324502ba1612634e203ff2e2e8041ec09c7bba3b49a48
+- index.html: f1feb185656be53adedcb36e323e45fd6975f947e2b8167dc77e8f69ff714d59
+- raw.txt: 72648596cf620436f470442f14dc099d2ae8a5f78d7add5582f360bd0ca8eff6
+
+Occurrences in markdown source: '5,410,914,304' x3, '5410914304' x1, '54,109,143,040' x0, '54109143040' x0, '206,410' x2, '15.0302' x4, '3,600.017' x1
+Occurrences in published HTML: '5,410,914,304' x3, '5410914304' x1, '54,109,143,040' x0, '54109143040' x0, '206,410' x2, '15.0302' x4, '3,600.017' x1
+Occurrences in follow-up PDF text: '5,410,914,304' x3, '5410914304' x1, '54,109,143,040' x0, '54109143040' x0, '206,410' x2, '15.0302' x4, '3,600.017' x1
+
+Arithmetic on the published final-run figures:
+- published pairs / reads = 26,214.4000
+- published pairs / elapsed = 1,503,024.65 pairs/s = 1.5030 MSPS
+- reads x 262,144 (pairs per read) = 54,109,143,040
+- reads x 262,144 / elapsed = 15.0302 MSPS
+- 15.0302 MSPS x elapsed = 54,108,975,513 pairs
+- (reads x 262,144) / published pairs = 10.000000
+
+Intermediate lines of the same 3,600 s run (turn 14 code, transcribed from image_c48d01.jpg):
+- t=10.0 s, reads=572, pairs=149,946,368, pairs/reads=262,144.0, pairs/t=14.9946 MSPS, shown eff=14.98
+    present in markdown source: yes
+- t=60.1 s, reads=3,434, pairs=900,202,496, pairs/reads=262,144.0, pairs/t=14.9784 MSPS, shown eff=14.99
+    present in markdown source: yes
+- t=100.1 s, reads=5,727, pairs=1,501,298,688, pairs/reads=262,144.0, pairs/t=14.9980 MSPS, shown eff=15.0
+    present in markdown source: yes
+- t=200.2 s, reads=11,467, pairs=3,006,005,248, pairs/reads=262,144.0, pairs/t=15.0150 MSPS, shown eff=15.02
+    present in markdown source: yes
+
+Consistency of the final figures with the intermediate lines:
+- at 200.2 s the run had 3,006,005,248 pairs; the published final count 5,410,914,304 is larger than that
+- reads grew from 11,467 at 200.2 s to 206,410 at the end: factor 18.000; time grew by factor 17.982
+- pairs if the final count were 54,109,143,040: growth factor 18.000
+- pairs if the final count were 5,410,914,304: growth factor 1.800
+
+Earlier runs, pairs per read:
+- 10 s NoTrack: reads=573, pairs=150,208,512, pairs/reads=262,144.000
+- 10 s FIR32: reads=570, pairs=149,422,080, pairs/reads=262,144.000
+- 10 s FIR32 hist: reads=556, pairs=145,752,064, pairs/reads=262,144.000
+
