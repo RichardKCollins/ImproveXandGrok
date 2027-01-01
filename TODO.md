@@ -275,3 +275,5 @@ Richard's architecture plan (Dec 26, 2026), recorded as a plan and a hope:
 ## X monthly report program (Jan 1, 2027)
 - [x] Built and tested the shared X monthly report program, January 1, 2027: https://richardcollins.org/xm.py and https://richardcollins.org/tools/x-monthly-report/.
 - [ ] Test a direct fetch from X when an X API bearer token is available.
+
+- [ ] Jan 1, 2027, 9:51 AM CT: Gemini's review (Gemini_GrokBot_Articles_and_Site_Review_20270101.md) added unmodified to Part 30 assets with Richard's approval; the daily log should link it with the two ChatGPT reviews. To log as an issue: Gemini could not read the 20 Grok Bot article pages on richardcollins.org although robots.txt allows all, the sitemap lists 349 pages, and GPTBot and Googlebot get HTTP 200 (checked Jan 1, 2027, ~9:25 AM CT).
