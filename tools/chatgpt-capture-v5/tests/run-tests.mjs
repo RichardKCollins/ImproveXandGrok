@@ -1,4 +1,4 @@
-// run-tests.mjs - offline tests for Capture_Con_SDR_WifiRadio_GPT_V5.js
+// run-tests.mjs - offline tests for the ChatGPT capture script V5.2 (file Capture_Con_SDR_WifiRadio_GPT_V5.js)
 // Run: node tests/run-tests.mjs [folder with the ESP32 files]
 // Writes tests/test-results-<date>.txt and prints only that file name.
 // Uses only Node's standard library. No network access.
@@ -257,7 +257,7 @@ const gC = await api.fetchReferencedFile(rs.attachments.find(a => !a.file_id), d
 check("sandbox generated file downloaded through interpreter endpoint", gC.ok && new TextDecoder().decode(gC.bytes) === "x,y\n1,2\n", gC.note);
 
 
-// ---------- V5.1: one ZIP per run ----------
+// ---------- V5.1 and V5.2: one ZIP per run ----------
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "chatgpt-capture-test-"));
 const wifiRaw = process.env.CHATGPT_WIFI_RAW || process.argv[3] ||
   path.join(dataDir, "chatgpt-wifi-private-raw.json");
@@ -404,8 +404,8 @@ function contentFor(key) {
 }
 
 try {
-  check("V5.1 script has exactly one a.click()", (src.match(/\.click\s*\(/g) || []).length === 1);
-  check("V5.1 default fetch timeout is 60 seconds", api.FETCH_TIMEOUT_MS === 60000 && src.includes("new AbortController()"));
+  check("script has exactly one a.click()", (src.match(/\.click\s*\(/g) || []).length === 1);
+  check("default fetch timeout is 60 seconds", api.FETCH_TIMEOUT_MS === 60000 && src.includes("new AbortController()"));
   check("CRC-32 standard check value for 123456789", api.crc32(new TextEncoder().encode("123456789")) === 0xCBF43926);
   check("CRC-32 of empty input and Node zlib agree",
     api.crc32(new Uint8Array()) === 0 &&
@@ -435,11 +435,15 @@ try {
     const list = [...entries.values()];
     const priv = list.filter(e => e.name.startsWith("PRIVATE_do_not_publish/"));
     const files = list.filter(e => e.name.startsWith("files/"));
-    const mans = list.filter(e => /^Con_SDR_WifiRadio_GPT_Manifest_\d.*\.tsv$/.test(e.name));
-    const pubs = list.filter(e => /^Con_SDR_WifiRadio_GPT_Conversation_\d.*\.json$/.test(e.name));
+    const want = api.prefixFor(page.data.title, api.PREFIX_OVERRIDE).prefix;
+    const mans = list.filter(e => e.name.startsWith(want + "_Manifest_") && e.name.endsWith(".tsv"));
+    const pubs = list.filter(e => e.name.startsWith(want + "_Conversation_") && e.name.endsWith(".json"));
     const expected = 3 + expectedFiles;
-    check(label + ": ZIP name pattern", d.name === "Con_SDR_WifiRadio_GPT_Capture_" + d.name.split("_Capture_")[1] &&
-      new RegExp("^Con_SDR_WifiRadio_GPT_Capture_\\d{8}T\\d{6}\\.\\d{3}Z_" + page.id + "\\.zip$").test(d.name));
+    const wantPrefix = api.prefixFor(page.data.title, api.PREFIX_OVERRIDE).prefix;
+    check(label + ": ZIP name is prefix from title + _Capture_<utc>_<id>.zip",
+      new RegExp("^" + wantPrefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "_Capture_\\d{8}T\\d{6}\\.\\d{3}Z_" + page.id + "\\.zip$").test(d.name), d.name);
+    check(label + ": every inner file name starts with the same prefix",
+      list.every(e => e.name.split("/").pop().startsWith(wantPrefix + "_")));
     check(label + ": entry count", entries.size === expected,
       entries.size + " = " + pubs.length + " public + " + priv.length + " private + " + files.length + " files + " + mans.length + " manifest");
     check(label + ": ZIP layout", pubs.length === 1 && priv.length === 1 && mans.length === 1 && files.length === expectedFiles);
@@ -450,8 +454,8 @@ try {
     const original = priv[0];
     check(label + ": private original is byte-for-byte the response", !!original && original.bytes.equals(raw));
     const pub = pubs[0] ? JSON.parse(pubs[0].bytes.toString("utf8")) : null;
-    check(label + ": public record is V5.1, keeps V4 messages, and excludes raw mapping",
-      !!pub && pub.provenance.capture_version === "V5.1" &&
+    check(label + ": public record is V5.2, keeps V4 messages, and excludes raw mapping",
+      !!pub && pub.provenance.capture_version === "V5.2" &&
       JSON.stringify(pub.messages) === JSON.stringify(v4Messages(page.data)) &&
       !pubs[0].bytes.toString("utf8").includes("\"mapping\""));
     check(label + ": public record points to private original with its SHA-256",
@@ -480,6 +484,10 @@ try {
         "Capture started: " + (expectedFiles + expectedFailed) + " files to fetch",
         "Done: " + d.name + " (" + entries.size + " files, " + d.bytes.length + " bytes)"
       ]), page.logs.length + " console lines");
+    check(label + ": provenance records the prefix, its source and the title",
+      !!pub && pub.provenance.prefix === wantPrefix && pub.provenance.project === wantPrefix &&
+      pub.provenance.prefix_source === "title" && pub.provenance.title === (page.data.title ?? null),
+      pub ? pub.provenance.prefix + " (" + pub.provenance.prefix_source + ")" : "");
     check(label + ": attachment records point into files/ and match",
       !!pub && pub.attachments.filter(a => a.status === "saved").every(a => {
         const e = entries.get(a.saved_name);
@@ -617,10 +625,70 @@ try {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
 
+
+// ---------- V5.2: prefix from the conversation title ----------
+{
+  const cases = [
+    ["Benefits of Closed Systems", "ChatGPT_Benefits_of_Closed_Systems"],
+    ["USB WiFi Adapter Details", "ChatGPT_USB_WiFi_Adapter_Details"],
+    ["ESP32 Collaboration Issues, Internet Foundation, Comparing Fields", "ChatGPT_ESP32_Collaboration_Issues_Internet_Foundation_Comparing_Fie"],
+    ["বাংলা উইকিপিডিয়া: আলোচনা", "ChatGPT_বাংলা_উইকিপিডিয়া_আলোচনা"],
+    ["日本語の会話 テスト", "ChatGPT_日本語の会話_テスト"],
+    ["Разговор о радио", "ChatGPT_Разговор_о_радио"],
+    ["WiFi / Bluetooth: radio?", "ChatGPT_WiFi_Bluetooth_radio"],
+    ["a\\b/c*d?e\"f<g>h|i", "ChatGPT_abcdefghi"],
+    ["Tabs\tand\nnew lines", "ChatGPT_Tabs_and_new_lines"],
+    ["multi   space -- dash", "ChatGPT_multi_space_dash"],
+    ["😀🎉", "ChatGPT_Untitled"],
+    ["Chat 😀 about 📻 radio", "ChatGPT_Chat_about_radio"],
+    ["", "ChatGPT_Untitled"],
+    ["   ", "ChatGPT_Untitled"],
+    ["...", "ChatGPT_Untitled"],
+    [null, "ChatGPT_Untitled"],
+    ["A".repeat(100), "ChatGPT_" + "A".repeat(60)],
+    ["x".repeat(59) + " y z", "ChatGPT_" + "x".repeat(59)]
+  ];
+  let ok = 0;
+  for (const [title, want] of cases) {
+    const got = api.prefixFor(title, "").prefix;
+    if (got === want) ok++;
+    else check("title case " + JSON.stringify(title), false, got + " != " + want);
+  }
+  check("title cases: English, Bengali, Japanese, Russian, slashes, punctuation, emoji, empty, very long", ok === cases.length, ok + " of " + cases.length);
+  check("non-English letters kept, no slashes or spaces in any prefix",
+    cases.every(([t]) => { const p = api.prefixFor(t, "").prefix; return !/[\/\\\s:*?"<>|]/.test(p); }));
+  check("title part never longer than 60 characters", cases.every(([t]) => Array.from(api.titleForFileName(t)).length <= 60));
+  check("PREFIX_OVERRIDE is empty by default", api.PREFIX_OVERRIDE === "");
+  check("PREFIX_OVERRIDE, when set, replaces the title prefix and is made safe",
+    api.prefixFor("Benefits of Closed Systems", "Wifi Radio/Project").prefix === "Wifi_RadioProject" &&
+    api.prefixFor("Benefits of Closed Systems", "Wifi Radio/Project").source === "PREFIX_OVERRIDE");
+  check("PREFIX_OVERRIDE of only punctuation falls back to the title",
+    api.prefixFor("Benefits of Closed Systems", "///").prefix === "ChatGPT_Benefits_of_Closed_Systems");
+
+  // Override in a full simulated run.
+  const rawSyn2 = Buffer.from(JSON.stringify(Object.assign({}, syn, { conversation_id: "syn-1" }), null, 1) + "\n", "utf8");
+  const page = makePage(rawSyn2, "success");
+  const overridden = src.replace('const PREFIX_OVERRIDE = "";', 'const PREFIX_OVERRIDE = "My Project";');
+  check("override line found for the override test", overridden !== src);
+  vm.runInContext(overridden, page.ctx);
+  await page.wait();
+  const d = page.downloads[0];
+  const entries = d ? readZip(d.bytes) : new Map();
+  const pubE = [...entries.values()].find(e => e.name.includes("_Conversation_") && !e.name.includes("PRIVATE"));
+  const pub = pubE ? JSON.parse(pubE.bytes.toString("utf8")) : null;
+  check("override run: one ZIP named My_Project_Capture_<utc>_<id>.zip",
+    page.downloads.length === 1 && !!d && /^My_Project_Capture_\d{8}T\d{6}\.\d{3}Z_syn-1\.zip$/.test(d.name), d && d.name);
+  check("override run: inner names use the override, provenance says PREFIX_OVERRIDE",
+    [...entries.keys()].every(n => n.split("/").pop().startsWith("My_Project_")) && !!pub &&
+    pub.provenance.prefix === "My_Project" && pub.provenance.prefix_source === "PREFIX_OVERRIDE", [...entries.keys()].join(" | "));
+  check("override run: console keeps the start and Done lines",
+    page.logs.length === 2 && page.logs[0].startsWith("Capture started: ") && page.logs[1].startsWith("Done: My_Project_Capture_"), page.logs.join(" | "));
+}
+
 // ---------- write results ----------
 const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
 const out = path.join(process.env.CHATGPT_TEST_OUTPUT || here, "test-results-" + stamp + ".txt");
-const header = ["# ChatGPT capture V5.1 offline tests", "# script\t" + path.basename(scriptPath),
+const header = ["# ChatGPT capture V5.2 offline tests", "# script\t" + path.basename(scriptPath),
   "# script_sha256\t" + crypto.createHash("sha256").update(src).digest("hex"),
   "# checks\t" + results.filter(r => !r.startsWith("NOTE")).length, "# failures\t" + failures];
 if (!results.length) throw new Error("No test results");

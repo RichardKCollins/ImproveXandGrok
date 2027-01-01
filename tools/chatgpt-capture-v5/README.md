@@ -1,8 +1,8 @@
-# ChatGPT conversation capture V5.1
+# ChatGPT conversation capture V5.2
 
 Written by Grok Bot for Richard Collins, The Internet Foundation, Dec 31, 2026.
 Builds on Capture_Con_SDR_WifiRadio_GPT_V4.js, written by ChatGPT (OpenAI GPT) with Richard Collins.
-Code license: MIT (see LICENSE). Status: V5.1 tested offline; not yet run live in Chrome.
+Code license: MIT (see LICENSE). Status: V5.2 tested offline. V5.1 was run live by Richard on December 31, 2026 and January 1, 2027.
 
 ## What it is
 
@@ -28,9 +28,17 @@ Online copy for copying: https://richardcollins.org/c5.txt
 3. research_provenance: tool calls and tool results, citations, content references, search result groups, safe URLs and reasoning recaps ("Worked for ...", "Stopped thinking"), each carried exactly as found and linked to the turn it belongs to (itself, the following turn, or the preceding turn).
 4. attachments: every referenced file is downloaded: files in metadata.attachments, image asset pointers (sediment:// or file-service://) in the turns and in tool screenshots, files named in content references, and generated files linked as sandbox:/mnt/data/. Each record has the original name, id, size, type, SHA-256 and status (saved, or failed with the HTTP code and reason).
 5. counts: nodes total, visible turns, excluded nodes by reason, branches, provenance items, and attachments referenced, saved and failed. Every node is counted once.
-6. A private original: the server response exactly as received, byte for byte, saved as PREFIX_Conversation_PRIVATE_original_<utc>_<id>.json. Keep it on your own computer and do not publish it; it may hold internal or private information. The public record holds only its file name, byte size and SHA-256.
-7. A manifest, PREFIX_Manifest_<utc>_<id>.tsv, listing every saved file with bytes, SHA-256, kind and status, plus any attachment that failed.
+6. A private original: the server response exactly as received, byte for byte, saved as ChatGPT_<title>_Conversation_PRIVATE_original_<utc>_<id>.json. Keep it on your own computer and do not publish it; it may hold internal or private information. The public record holds only its file name, byte size and SHA-256.
+7. A manifest, ChatGPT_<title>_Manifest_<utc>_<id>.tsv, listing every saved file with bytes, SHA-256, kind and status, plus any attachment that failed.
 8. The Console prints one start line and one end line.
+
+## What V5.2 changes from V5.1
+
+1. File names no longer start with the fixed project name Con_SDR_WifiRadio_GPT. They start with ChatGPT_ and the conversation's own title, made safe for file names: letters and digits of any language are kept, spaces and hyphens become _, other punctuation and symbols (including emoji) are removed, repeated _ are collapsed, and the title part is at most 60 characters. If nothing is left, the title part is Untitled.
+2. Examples: "Benefits of Closed Systems" gives ChatGPT_Benefits_of_Closed_Systems_Capture_<utc>_<id>.zip; "USB WiFi Adapter Details" gives ChatGPT_USB_WiFi_Adapter_Details_Capture_<utc>_<id>.zip. The files inside the ZIP use the same prefix.
+3. To use a project name instead, set PREFIX_OVERRIDE near the top of the script, for example const PREFIX_OVERRIDE = "WifiRadio";. It is empty by default.
+4. The public record's provenance records the prefix, whether it came from the title or from PREFIX_OVERRIDE, and the title.
+5. Everything else is unchanged: one ZIP per run, the run-once guard, and the start and Done lines with counts.
 
 ## What V5.1 changes from V5
 
@@ -55,32 +63,32 @@ other_channel, other_role, other_content_type	anything else that V4's rule does 
 ## How to run it
 
 1. In Chrome, open the conversation, for example https://chatgpt.com/c/6b36dee6-cb5c-83e9-8466-89c1e2e5ef45 ("USB WiFi Adapter Details"). Reload the page if an earlier capture ran in that tab.
-2. Open https://richardcollins.org/c5.txt in another tab, check that the first lines say version V5.1, select all (Ctrl+A), and copy (Ctrl+C).
+2. Open https://richardcollins.org/c5.txt in another tab, check that the first lines say version V5.2, select all (Ctrl+A), and copy (Ctrl+C).
 3. Return to the conversation tab, press F12, and open the Console tab.
 4. If Chrome asks, type allow pasting and press Enter.
 5. Paste into the Console and press Enter. Paste only once.
 6. The Console shows two lines:
    Capture started: 13 files to fetch
-   Done: PREFIX_Capture_<utc>_<id>.zip (16 files, <bytes> bytes)
+   Done: ChatGPT_<title>_Capture_<utc>_<id>.zip (16 files, <bytes> bytes)
    The numbers above are examples for a conversation with 13 files, all fetched successfully.
 7. If Chrome asks where to save files, there is one Save window, for the one ZIP archive. Otherwise the ZIP goes to your download folder.
 8. Right-click the ZIP in Dolphin and choose Extract, or open it with Archive Manager.
 
 If you paste it again while it is running, the Console says: Already running; not started again.
-For another project, change the PREFIX line near the top of the script before pasting.
+For a project name instead of the title, set PREFIX_OVERRIDE near the top of the script before pasting.
 
 ## Files it saves
 
-One download: PREFIX_Capture_<utc>_<id>.zip
+One download: ChatGPT_<title>_Capture_<utc>_<id>.zip (or PREFIX_OVERRIDE_<...> if PREFIX_OVERRIDE is set)
 <utc> looks like 20270101T001704.727Z. <id> is the conversation id.
 
 Inside the ZIP:
 
 # file	kind
-PREFIX_Conversation_<utc>_<id>.json	the public record
-PRIVATE_do_not_publish/PREFIX_Conversation_PRIVATE_original_<utc>_<id>.json	private original, byte for byte; keep locally, do not publish
-files/PREFIX_File_<utc>_<id>_<file id>_<original name>	one for each referenced file that was fetched
-PREFIX_Manifest_<utc>_<id>.tsv	list of every saved file, with its path inside the ZIP and SHA-256, and any file that failed
+ChatGPT_<title>_Conversation_<utc>_<id>.json	the public record
+PRIVATE_do_not_publish/ChatGPT_<title>_Conversation_PRIVATE_original_<utc>_<id>.json	private original, byte for byte; keep locally, do not publish
+files/ChatGPT_<title>_File_<utc>_<id>_<file id>_<original name>	one for each referenced file that was fetched
+ChatGPT_<title>_Manifest_<utc>_<id>.tsv	list of every saved file, with its path inside the ZIP and SHA-256, and any file that failed
 
 Keep the whole ZIP private, because it contains the private original and attachments. Before giving anything to another AI or publishing it, extract only the public record and review it.
 

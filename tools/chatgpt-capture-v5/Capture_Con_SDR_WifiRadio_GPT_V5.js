@@ -1,5 +1,5 @@
 // Capture_Con_SDR_WifiRadio_GPT_V5.js
-// ChatGPT conversation capture, version V5.1. MIT License (see end of file).
+// ChatGPT conversation capture, version V5.2. MIT License (see end of file).
 // Written by Grok Bot for Richard Collins, The Internet Foundation, Dec 31, 2026.
 // Builds on Capture_Con_SDR_WifiRadio_GPT_V4.js written by ChatGPT (OpenAI GPT)
 // with Richard Collins. V5 keeps V4's clean "messages" list unchanged so the
@@ -13,7 +13,9 @@
 //   browser's download folder. Nothing is sent
 //   anywhere except to chatgpt.com, to read this conversation and its files.
 //
-// WHAT IT SAVES (PREFIX is the project name below; <utc> is like 20270101T001704.727Z)
+// WHAT IT SAVES (PREFIX is "ChatGPT_" plus the conversation title, made safe for
+//   file names, or PREFIX_OVERRIDE if that is set; <utc> is like 20270101T001704.727Z)
+//   Example: ChatGPT_Benefits_of_Closed_Systems_Capture_<utc>_<id>.zip
 //   One uncompressed ZIP archive: PREFIX_Capture_<utc>_<id>.zip
 //   The whole ZIP contains private material (the original and attachments).
 //   Keep the whole ZIP on your own computer; publish only after reviewing it.
@@ -81,8 +83,10 @@
     }
   }
 
-  const PREFIX = "Con_SDR_WifiRadio_GPT"; // Change for another project.
-  const VERSION = "V5.1";
+  // V5.2: file names start with "ChatGPT_" and the conversation's own title.
+  // To use a project name instead, put it here, for example: const PREFIX_OVERRIDE = "WifiRadio";
+  const PREFIX_OVERRIDE = "";
+  const VERSION = "V5.2";
   const ORIGIN = "https://chatgpt.com";
 
   // ---------- small helpers ----------
@@ -111,6 +115,27 @@
       s = s.slice(0, (max || 120) - ext.length) + ext;
     }
     return s;
+  }
+
+  // Title made safe for file names: letters and digits of any language are kept,
+  // spaces and hyphens become "_", other punctuation and symbols (including emoji)
+  // are removed, repeated "_" are collapsed, and the result is at most 60 characters.
+  function titleForFileName(title) {
+    let s = typeof title === "string" ? title.normalize("NFC") : "";
+    s = s.replace(/[\s\-‐-―]+/gu, "_");
+    s = s.replace(/[^\p{L}\p{N}\p{M}_]/gu, "");
+    s = s.replace(/_+/g, "_").replace(/^_+|_+$/g, "");
+    s = Array.from(s).slice(0, 60).join("").replace(/_+$/g, "");
+    return s || "Untitled";
+  }
+
+  // Returns { prefix, source }. The override is made safe the same way.
+  function prefixFor(title, override) {
+    if (typeof override === "string" && override.trim()) {
+      const o = titleForFileName(override);
+      if (o !== "Untitled" || /^[\s_\-]*untitled[\s_\-]*$/i.test(override)) return { prefix: o, source: "PREFIX_OVERRIDE" };
+    }
+    return { prefix: "ChatGPT_" + titleForFileName(title), source: "title" };
   }
 
   function fileIdFromPointer(p) {
@@ -484,7 +509,7 @@
     const id = opt.conversation_id || data.conversation_id || null;
     return {
       provenance: {
-        project: opt.prefix || PREFIX, capture_version: VERSION, captured_utc: opt.captured_utc || null,
+        project: opt.prefix || null, prefix: opt.prefix || null, prefix_source: opt.prefix_source || null, capture_version: VERSION, captured_utc: opt.captured_utc || null,
         source_url: opt.source_url || null, conversation_id: id,
         title: data.title ?? opt.document_title ?? null, created_unix: data.create_time ?? null,
         updated_unix: data.update_time ?? null, current_node: data.current_node,
@@ -810,8 +835,10 @@
 
     const utc = new Date().toISOString();
     const stamp = utc.replace(/[-:]/g, "");
+    const chosen = prefixFor(data.title ?? document.title, PREFIX_OVERRIDE);
+    const PREFIX = chosen.prefix;
     const record = processConversation(data, {
-      prefix: PREFIX, conversation_id: id, captured_utc: utc,
+      prefix: PREFIX, prefix_source: chosen.source, conversation_id: id, captured_utc: utc,
       source_url: location.origin + location.pathname, document_title: document.title
     });
 
@@ -925,7 +952,7 @@
   }
 
   const api = {
-    PREFIX, VERSION, processConversation, fetchReferencedFile, buildManifest, isVisibleTurn,
+    PREFIX_OVERRIDE, VERSION, titleForFileName, prefixFor, processConversation, fetchReferencedFile, buildManifest, isVisibleTurn,
     exclusionReason, collectFiles, sha256Hex, safeName, runCapture, buildZipParts, crc32, FETCH_TIMEOUT_MS
   };
   globalThis.ChatGPTCaptureV5 = api;
