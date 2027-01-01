@@ -1,0 +1,22 @@
+# format: TIF-Delimited-Inventory-v0.1
+# title: Assets manifest for Part 24 of the Grok Bot conversation log
+# owner: Richard Collins (The Internet Foundation)
+# license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# created: 2027-01-01 America/Chicago
+# encoding: UTF-8
+# delimiter: tab
+# note: withheld items are listed so the record is complete, but their files are not published; see context_note
+# field.1: part | string | part
+# field.2: turn_timestamp_ct | string | turn timestamp ct
+# field.3: sender | string | sender
+# field.4: kind | string | kind
+# field.5: readable_filename | string | readable filename
+# field.6: source_path_or_url | string | source path or url
+# field.7: creator_and_license | string | creator and license
+# field.8: provenance_and_method | string | provenance and method
+# field.9: observed_chat_download_name | string | observed chat download name
+# field.10: sha256 | string | sha256
+# field.11: dimensions_or_bytes | string | dimensions or bytes
+# field.12: embedded_metadata | string | embedded metadata
+# field.13: context_note | string | context note
+part	turn_timestamp_ct	sender	kind	readable_filename	source_path_or_url	creator_and_license	provenance_and_method	observed_chat_download_name	sha256	dimensions_or_bytes	embedded_metadata	context_note

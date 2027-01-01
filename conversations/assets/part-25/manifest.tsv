@@ -1,0 +1,24 @@
+# format: TIF-Delimited-Inventory-v0.1
+# title: Assets manifest for Part 25 of the Grok Bot conversation log
+# owner: Richard Collins (The Internet Foundation)
+# license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# created: 2027-01-01 America/Chicago
+# encoding: UTF-8
+# delimiter: tab
+# note: withheld items are listed so the record is complete, but their files are not published; see context_note
+# field.1: part | string | part
+# field.2: turn_timestamp_ct | string | turn timestamp ct
+# field.3: sender | string | sender
+# field.4: kind | string | kind
+# field.5: readable_filename | string | readable filename
+# field.6: source_path_or_url | string | source path or url
+# field.7: creator_and_license | string | creator and license
+# field.8: provenance_and_method | string | provenance and method
+# field.9: observed_chat_download_name | string | observed chat download name
+# field.10: sha256 | string | sha256
+# field.11: dimensions_or_bytes | string | dimensions or bytes
+# field.12: embedded_metadata | string | embedded metadata
+# field.13: context_note | string | context note
+part	turn_timestamp_ct	sender	kind	readable_filename	source_path_or_url	creator_and_license	provenance_and_method	observed_chat_download_name	sha256	dimensions_or_bytes	embedded_metadata	context_note
+25	Dec 31, 2026, 1:37 PM CT	Richard Collins	screenprint attached by Richard	(withheld; no file published)	chat attachment dce168b07eae88789dc32f0af11a46d5dd025aebd203ffd3fd141b0c04a6a9ce.png (private attachment store; not copied)	Richard Collins	Matched by the file path in Richard's chat entry and chat media record t537ua0 at position 1798 (Dec 31, 2026, 1:37 PM CT). Listed with the message from Richard that carried it.	image.png	2a7ec407b5aa2795552f01300cad4b28109f1bcda2e9c0e8d47276a4188cb896	3424x1926; 1361473 bytes	not examined	Not published here: screenshot/file from Richard's signed-in session or computer; could not be screened visually by the automated archive
+25	Dec 31, 2026, 1:56 PM CT	Grok Bot	cropped screenshot sent by Grok Bot	2026-12-31-grokbot-usage-notice-only.png	/workspace/richardcollins.org-repo/articles/grokbot-usage-notice-prepaid-credits/2026-12-31-grokbot-usage-notice-only.png	Grok Bot with Richard Collins, The Internet Foundation; CC BY 4.0	Cropped image sent by Grok Bot with this reply, showing only the usage notice, as Richard requested. Copied byte for byte from the image published at https://richardcollins.org/articles/grokbot-usage-notice-prepaid-credits/2026-12-31-grokbot-usage-notice-only.png. Image reviewed for this archive; no private screen or session details seen.	not recorded	6b193958e98686735d67624001c3558b925a89854194a6602ace4e01c3cd66d7	1809x285; 82209 bytes	none	Published unchanged after visual review.
