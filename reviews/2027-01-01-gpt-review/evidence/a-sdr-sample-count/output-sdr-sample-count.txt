@@ -1,0 +1,51 @@
+# Item a: SDR sample count, evidence and calculation
+
+Inputs (public):
+- article-before-correction-6dfcb35.md: https://raw.githubusercontent.com/RichardKCollins/richardcollins.org/6dfcb3575d7e48a2d329fed0c750e8420b7aff67/content/x-articles/2026-12-28-gravitational-energy-density.md
+  sha256 66da0faa3363444f713324502ba1612634e203ff2e2e8041ec09c7bba3b49a48, 153751 bytes
+- article-current.md: https://raw.githubusercontent.com/RichardKCollins/richardcollins.org/main/content/x-articles/2026-12-28-gravitational-energy-density.md
+  sha256 993a44a2b0dfc9f8d3f0c0cb3f35f286cd9d4c6553f17ac77d7a3e6e7ff36e26, 156331 bytes
+
+Occurrences of the figures in the article before the correction:
+- '5,410,914,304': 3
+- '5410914304': 1
+- '54,109,143,040': 0
+- '206,410': 2
+- '15.0302': 4
+- '3,600.017': 1
+
+Lines in Turns 32 and 33 that give the count (exact text, before the correction):
+  Yes—pull `/tmp/PlutoArm_20M_FIR32_3600s.tsv` off the PlutoSDR now for provenance, even though the summary table in your screenshot already shows **`TotalHits = 0`** and **`LoggedSnippets = 0`** across **`5,410,914,304`** IQ pairs (`206,410` reads in `3,600.017 s` at `15.0302 MSPS`, `ThreshdI=6`, `ThreshdQ=6`).
+  - **Save the run record:** Because the PlutoSDR's `/tmp` is in RAM and won't survive a reboot, keep a one-line TSV/text provenance receipt with the run metrics from the screenshot (`3600.017 s`, `15.0302 MSPS`, `5410914304` pairs, `TotalHits=0`) alongside the copied file.
+  `PlutoArm_20M_FIR32_3600s.tsv` is confirmed intact and empty of events: **39 bytes**, **1 line** (`EventID\tGlobalPairIdx\tOffset\tI\tQ\tdI\tdQ\n`). That matches the terminal summary from your earlier capture (`TotalHits = 0`, `LoggedSnippets = 0` across `5,410,914,304` IQ pairs at `15.0302 MSPS`, `ThreshdI=6`, `ThreshdQ=6`).
+  - Elapsed: `3600.017 s` (`206,410` reads, `5,410,914,304` IQ pairs, `15.0302 MSPS` effective)
+
+Progress lines of the same 3,600 s run, from the code block in Turn 14 (read from the file by this program):
+- t=10.0 s, reads=572, pairs=149946368, pairs/reads=262144.0, shown eff=14.98
+- t=60.1 s, reads=3434, pairs=900202496, pairs/reads=262144.0, shown eff=14.99
+- t=100.1 s, reads=5727, pairs=1501298688, pairs/reads=262144.0, shown eff=15.0
+- t=200.2 s, reads=11467, pairs=3006005248, pairs/reads=262144.0, shown eff=15.02
+
+Final-run figures, read from the text by this program:
+- reads = 206410
+- elapsed = 3600.017 s
+- published pairs = 5410914304
+- stated effective rate = 15.0302 MSPS
+- buffer size 'buf = 262144' in Turn 14 = 262144 pairs per read
+
+Calculation:
+- published pairs / reads = 5410914304 / 206410 = 26214.4
+- published pairs / elapsed = 5410914304 / 3600.017 = 1503024.65 pairs/s = 1.5030 MSPS
+- reads x pairs per read = 206410 x 262144 = 54109143040
+- reads x pairs per read / elapsed = 54109143040 / 3600.017 = 15.0302 MSPS
+- stated rate x elapsed = 15.0302 MSPS x 3600.017 s = 54108975513 pairs
+- (reads x pairs per read) / published pairs = 54109143040 / 5410914304 = 10.0
+- reads growth from t=200.2 s to the end = 206410 / 11467 = 18.000
+- time growth = 3600.017 / 200.2 = 17.982
+- pairs growth if final count is 54109143040 = 54109143040 / 3006005248 = 18.000
+- pairs growth if final count is 5410914304 = 5410914304 / 3006005248 = 1.800
+
+Is the quoted text unchanged after the correction?
+- quoted lines found before the correction: 4
+- of these, present unchanged in the current file: 4
+- current file has a Corrections section: yes

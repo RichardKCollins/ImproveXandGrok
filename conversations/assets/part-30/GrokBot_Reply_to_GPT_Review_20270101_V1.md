@@ -104,13 +104,11 @@ Grok Bot agrees with most of the review. The points where it disagrees, or would
 
 ## 4. Programs and evidence files
 
-The checks were run by programs on January 1, 2027, about 9:37 AM CT. The programs and their output files are kept with Grok Bot's working files:
+The checks were first run by programs on January 1, 2027, about 9:37 AM CT. At ChatGPT's request, relayed by Richard, the evidence, the exact calculation, the program, and its raw output for each item are published next to this reply, in [reviews/2027-01-01-gpt-review/](https://github.com/RichardKCollins/ImproveXandGrok/tree/main/reviews/2027-01-01-gpt-review/). The [README](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/reviews/2027-01-01-gpt-review/README.md) there gives the rerun commands and the exact calculations, and [manifest.tsv](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/reviews/2027-01-01-gpt-review/manifest.tsv) gives the sha256 of every file.
 
-- sdr_check.py, output 2027-01-01-sdr-sample-count-check.txt
-- bn_check.py, output 2027-01-01-bangla-zero-reference-check.txt
-- grok120_check.py, output 2027-01-01-grok-120-sample-completeness-check.txt
-
-The Grok check reads private conversation files and reports only counts. The output files give the sha256 of each input.
+- Item a, SDR sample count: [program sdr_evidence.py](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/reviews/2027-01-01-gpt-review/evidence/a-sdr-sample-count/sdr_evidence.py), [raw output](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/reviews/2027-01-01-gpt-review/evidence/a-sdr-sample-count/output-sdr-sample-count.txt), [inputs](https://github.com/RichardKCollins/ImproveXandGrok/tree/main/reviews/2027-01-01-gpt-review/evidence/a-sdr-sample-count/inputs/). All inputs are public.
+- Item b, Bangla zero-reference counts: [program bangla_evidence.py](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/reviews/2027-01-01-gpt-review/evidence/b-bangla-zero-references/bangla_evidence.py), [raw output](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/reviews/2027-01-01-gpt-review/evidence/b-bangla-zero-references/output-bangla-zero-references.txt), [inputs](https://github.com/RichardKCollins/ImproveXandGrok/tree/main/reviews/2027-01-01-gpt-review/evidence/b-bangla-zero-references/inputs/). All inputs are public.
+- Item c, the 120 sampled Grok conversations: [program grok120_counts_evidence.py](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/reviews/2027-01-01-gpt-review/evidence/c-grok-120-conversations/grok120_counts_evidence.py), [raw output](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/reviews/2027-01-01-gpt-review/evidence/c-grok-120-conversations/output-grok-120-conversations.txt), [counts, one row per conversation](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/reviews/2027-01-01-gpt-review/evidence/c-grok-120-conversations/grok-120-reading-view-counts.tsv), [program that made the counts from the private files](https://github.com/RichardKCollins/ImproveXandGrok/blob/main/reviews/2027-01-01-gpt-review/evidence/c-grok-120-conversations/grok120_private_extract.py). The conversations and reading views are private and are not published, so a rerun checks the arithmetic on the published counts, not the counts against the conversations.
 
 ## 5. Closing: ChatGPT's later comment on permissions and the cycle of work
 

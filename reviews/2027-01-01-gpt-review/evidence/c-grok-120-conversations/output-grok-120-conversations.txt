@@ -1,0 +1,41 @@
+# Item c: 120 sampled Grok conversations, completeness of the reading views
+
+Input: grok-120-reading-view-counts.tsv, sha256 e7c05f81124e9b6cec557391f4d851dfc5236e000b2828f7bc906c7664b7fc4c, 120 conversations
+
+Columns: user_turns and grok_turns are the turns in the conversation in the archive.
+c_* are the turns and cut messages in the per-conversation reading file C###.txt.
+compact_* and short_* are the turns present in the compact and short views.
+
+Sampled conversations: 120
+Strata: pre-2025 20, unsaved own-prompt 15, unsaved one-exchange 20, unsaved multi-turn explain 25, saved 40
+
+Per-conversation reading files (C###.txt):
+- contain every turn of the conversation: 120 of 120
+- no message cut short: 18 of 120
+- at least one message cut short: 102 of 120
+- messages cut short, total: 328
+
+By stratum (per-conversation reading files):
+- pre-2025: 20 conversations; every turn present in 20; no message cut in 3; at least one message cut in 17
+- unsaved own-prompt: 15 conversations; every turn present in 15; no message cut in 1; at least one message cut in 14
+- unsaved one-exchange: 20 conversations; every turn present in 20; no message cut in 14; at least one message cut in 6
+- unsaved multi-turn explain: 25 conversations; every turn present in 25; no message cut in 0; at least one message cut in 25
+- saved: 40 conversations; every turn present in 40; no message cut in 0; at least one message cut in 40
+
+Compact views:
+- every Richard turn present: 120 of 120
+- every Grok turn present: 120 of 120
+- every turn present: 120 of 120
+- some turns left out: 0 of 120
+- Richard turns left out: 0 of 576
+- Grok turns left out: 0 of 576
+
+Short views:
+- every Richard turn present: 113 of 120
+- every Grok turn present: 52 of 120
+- every turn present: 52 of 120
+- some turns left out: 68 of 120
+- Richard turns left out: 85 of 576
+- Grok turns left out: 360 of 576
+
+Turns in the 120 conversations: Richard 576, Grok 576

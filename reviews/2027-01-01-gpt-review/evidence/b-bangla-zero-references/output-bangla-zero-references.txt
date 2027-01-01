@@ -1,0 +1,95 @@
+# Item b: Bangla zero-reference counts, evidence and calculation
+
+Inputs (public):
+- balance-sample1000_needs.tsv: https://raw.githubusercontent.com/RichardKCollins/internet-surveys/main/bnwiki-2026-12-01/needs/sample1000_needs.tsv
+  sha256 7677a3a5fe5f71f96734b8d52052bbc17cde4e54c49e06b36cdca7eafa00fe4d, 411290 bytes
+- balance-sample-1000.tsv: https://raw.githubusercontent.com/RichardKCollins/internet-surveys/main/bnwiki-2026-12-01/samples/bnwiki_sample_1000_seed20261229.tsv
+  sha256 98bee17b0ae218fdad8d9660f710d2e7df6634b9ceffb3d6f01c4d5a75a53914, 302166 bytes
+- balance-classify_needs.py: https://raw.githubusercontent.com/RichardKCollins/internet-surveys/main/bnwiki-2026-12-01/scripts/classify_needs.py
+  sha256 17de2f4f5c82115a686ceafd90e45781fb101027e67012d22147caaf1968d92e, 14511 bytes
+- pages-sample-1000-with-en.tsv: https://raw.githubusercontent.com/RichardKCollins/internet-surveys/main/bnwiki-pages-2026-12-29/samples/bnwiki_sample_1000_seed20261229_with_en_title.tsv
+  sha256 90398e883f3a51c9bb1721764c82d8145d016b07e118213a5a669fc5f1d9fa21, 318937 bytes
+- pages-issue-flags-bn_desktop_1000.tsv: https://raw.githubusercontent.com/RichardKCollins/internet-surveys/main/bnwiki-pages-2026-12-29/results/issue-flags-bn_desktop_1000.tsv
+  sha256 f4c15021161b589ac4c4e2bd555536080826d5e2c0e4152ac71244c1d2745fbc, 316587 bytes
+- pages-html_bn_desktop_1000.tsv: https://raw.githubusercontent.com/RichardKCollins/internet-surveys/main/bnwiki-pages-2026-12-29/html/html_bn_desktop_1000.tsv
+  sha256 33931aa19e4e3c6922cb35f1ad7ac4aeafa84e22e97935d7443750d329188cc9, 919369 bytes
+- pages-analyze_html.js: https://raw.githubusercontent.com/RichardKCollins/internet-surveys/main/bnwiki-pages-2026-12-29/scripts/analyze_html.js
+  sha256 0b3600533c2e74cc1a5892ac82dd6571711f1a1f7f70e0b3ee1842f50c2c83cc, 17174 bytes
+- page-800680-rev9304851-wikitext.json: https://bn.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content|ids|timestamp&rvslots=main&revids=9304851&format=json&formatversion=2
+  sha256 48c6ad27e7024d48496ec021239ad34e2384d49566d20c831edf1280b220ee1e, 2901 bytes
+- page-800680-rev9304851-rendered.html: https://bn.wikipedia.org/w/index.php?oldid=9304851
+  sha256 c60b4623e224dbfbfe7ef0a33582514f97de55db99409142521225c46948dd68, 130670 bytes
+
+Balance survey sample: 1000 pages. Pages survey sample: 1000 pages. Same page ids in the same order: yes
+Balance survey: rows with ref_count = 0 in balance-sample1000_needs.tsv: 93
+Pages survey: rows with no_references = 1 in pages-issue-flags-bn_desktop_1000.tsv: 92
+Pages survey: rows with references = 0 in pages-html_bn_desktop_1000.tsv: 92
+Zero in both surveys: 92
+Zero only in the balance survey: 1 (sample ranks 820)
+Zero only in the pages survey: 0 (sample ranks none)
+
+Rule of the balance survey, from classify_needs.py:
+  ref_count = len(re.findall(r'<ref[\s>]', wt)) + len(re.findall(r'\{\{\s*(?:sfn|Sfn|harvnb|harv|হাভার্ড)', wt))
+Rule of the pages survey, from analyze_html.js:
+  o.references = content ? content.querySelectorAll('li[id^="cite_note"]').length : 0;
+
+Differing page: sample rank 820, page id 800680, title বালিগাঁও_ইউনিয়ন,_টংগিবাড়ী
+- balance survey ref_count: 0
+- pages survey no_references: 0; rendered references: 1; reflist present: 1
+- Bangla Wikipedia revision fetched: 9304851 (2026-12-05T06:27:40Z), page id 800680
+- ref tags in that wikitext: 0
+- sfn/harvnb-style templates in that wikitext: 0
+- reflist template in that wikitext: yes
+- rendered reference list items (cite_note) in the rendered revision: 1 (cite_note-bbs-census-2022-1)
+- the reference marker is in an infobox: yes
+- rendered reference text: "জনশুমারি ও গৃহগণনা ২০২২" । বাংলাদেশ পরিসংখ্যান ব্যুরো ।
+- wikitext of the revision:
+    {{তথ্যছক বাংলাদেশের ইউনিয়ন
+    | নাম = বালিগাঁও 
+    | চিত্র = 
+    | চিত্রের_আকার = 
+    | চিত্রের_বিবরণ = 
+    | ডাকনাম = 
+    | নীতিবাক্য = 
+    | চিত্র_মানচিত্র = 
+    | মানচিত্র = 
+    | মানচিত্রের_স্তরের_অবস্থান = 
+    | স্থানাঙ্ক = {{স্থানাঙ্ক|23.4844|90.4127|region:BD|display=inline,title}}
+    | স্থানাঙ্ক_পাদটীকা = 
+    | বিভাগ = [[ঢাকা বিভাগ|ঢাকা]]
+    | জেলা =[[মুন্সীগঞ্জ জেলা|মুন্সীগঞ্জ]]
+    | উপজেলা = [[টংগিবাড়ী উপজেলা|টংগিবাড়ী]]
+    | প্রতিষ্ঠার_শিরোনাম = 
+    | প্রতিষ্ঠার_তারিখ = 
+    | আসনের_ধরন = 
+    | আসন = 
+    | নেতার_দল = 
+    | নেতার_শিরোনাম = 
+    | নেতার_নাম = 
+    | আয়তনের_পাদটীকা = 
+    | মোট_আয়তন = 
+    | মেট্রোর_আয়তন = 
+    | আয়তন_টীকা = 
+    | উচ্চতার_পাদটীকা = 
+    | উচ্চতা = 
+    | জনসংখ্যার_পাদটীকা = 
+    | মোট_জনসংখ্যা = 
+    | এই_অনুযায়ী_জনসংখ্যা = 
+    | জনসংখ্যার_ক্রম = 
+    | জনসংখ্যা_টীকা = 
+    | সাক্ষরতার_হার = 
+    | সাক্ষরতার_হার_পাদটীকা = 
+    | ডাক_কোড = 
+    | উপকূল_কিমি = 
+    | ওয়েবসাইট = {{ইউআরএল|http://baligaonup.munshiganj.gov.bd/|সরকারি ওয়েবসাইট}}
+    | পাদটীকা = 
+    }}
+    
+    '''বালিগাও ইউনিয়ন''' হলো [[বাংলাদেশ|বাংলাদেশের]] [[মুন্সীগঞ্জ জেলা]]র অন্তর্গত [[টংগিবাড়ী উপজেলা| টংগিবাড়ী উপজেলার]] একটি [[ইউনিয়ন]]।
+    
+    == তথ্যসূত্র ==
+    {{সূত্র তালিকা}}
+    
+    {{মুন্সীগঞ্জ জেলার ইউনিয়ন}}
+    
+    [[বিষয়শ্রেণী:টংগিবাড়ী উপজেলার ইউনিয়ন]]

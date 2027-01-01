@@ -1,0 +1,124 @@
+# Counts only, one row per sampled Grok conversation. No conversation text, titles, ids or dates.
+# Produced by grok120_private_extract.py from private working files of December 30, 2026, which are not published.
+# c_cut: messages cut short in the per-conversation reading file (Richard's messages over 2,500 characters, Grok's over 1,200).
+# sample_id	stratum	user_turns	grok_turns	c_user	c_agent	c_cut	compact_user	compact_agent	short_user	short_agent
+C001	pre-2025	12	12	12	12	2	12	12	12	2
+C002	pre-2025	20	20	20	20	1	20	20	12	2
+C003	pre-2025	11	11	11	11	6	11	11	12	2
+C004	pre-2025	4	4	4	4	2	4	4	4	2
+C005	pre-2025	42	42	42	42	7	42	42	12	2
+C006	pre-2025	29	29	29	29	6	29	29	12	2
+C007	pre-2025	9	9	9	9	5	9	9	9	2
+C008	pre-2025	2	2	2	2	1	2	2	2	2
+C009	pre-2025	6	6	6	6	0	6	6	6	2
+C010	pre-2025	8	8	8	8	4	8	8	8	2
+C011	pre-2025	18	18	18	18	7	18	18	12	2
+C012	pre-2025	12	12	12	12	5	12	12	12	2
+C013	pre-2025	1	1	1	1	1	1	1	1	1
+C014	pre-2025	27	27	27	27	6	27	27	12	2
+C015	pre-2025	4	4	4	4	3	4	4	4	2
+C016	pre-2025	1	1	1	1	0	1	1	1	1
+C017	pre-2025	22	22	22	22	20	22	22	12	2
+C018	pre-2025	1	1	1	1	0	1	1	1	1
+C019	pre-2025	7	7	7	7	6	7	7	7	2
+C020	pre-2025	1	1	1	1	1	1	1	1	1
+C021	unsaved own-prompt	2	2	2	2	2	2	2	2	2
+C022	unsaved one-exchange	1	1	1	1	1	1	1	1	1
+C023	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C024	unsaved own-prompt	4	4	4	4	3	4	4	4	2
+C025	unsaved own-prompt	3	3	3	3	2	3	3	3	2
+C026	unsaved own-prompt	3	3	3	3	0	3	3	3	2
+C027	unsaved own-prompt	6	6	6	6	6	6	6	6	2
+C028	unsaved multi-turn explain	8	8	8	8	7	8	8	8	2
+C029	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C030	unsaved multi-turn explain	7	7	7	7	6	7	7	7	2
+C031	unsaved own-prompt	12	12	12	12	12	12	12	12	2
+C032	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C033	unsaved multi-turn explain	4	4	4	4	3	4	4	4	2
+C034	unsaved own-prompt	12	12	12	12	12	12	12	12	2
+C035	unsaved own-prompt	3	3	3	3	3	3	3	3	2
+C036	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C037	unsaved multi-turn explain	3	3	3	3	2	3	3	3	2
+C038	unsaved own-prompt	9	9	9	9	9	9	9	9	2
+C039	unsaved multi-turn explain	8	8	8	8	9	8	8	8	2
+C040	unsaved own-prompt	2	2	2	2	2	2	2	2	2
+C041	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C042	unsaved multi-turn explain	2	2	2	2	1	2	2	2	2
+C043	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C044	unsaved own-prompt	6	6	6	6	4	6	6	6	2
+C045	unsaved multi-turn explain	2	2	2	2	1	2	2	2	2
+C046	unsaved multi-turn explain	2	2	2	2	1	2	2	2	2
+C047	unsaved own-prompt	3	3	3	3	2	3	3	3	2
+C048	unsaved multi-turn explain	5	5	5	5	3	5	5	5	2
+C049	unsaved one-exchange	1	1	1	1	1	1	1	1	1
+C050	unsaved multi-turn explain	6	6	6	6	5	6	6	6	2
+C051	unsaved multi-turn explain	2	2	2	2	1	2	2	2	2
+C052	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C053	unsaved multi-turn explain	2	2	2	2	2	2	2	2	2
+C054	unsaved multi-turn explain	2	2	2	2	1	2	2	2	2
+C055	unsaved one-exchange	1	1	1	1	1	1	1	1	1
+C056	unsaved multi-turn explain	2	2	2	2	1	2	2	2	2
+C057	unsaved multi-turn explain	3	3	3	3	2	3	3	3	2
+C058	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C059	unsaved multi-turn explain	2	2	2	2	1	2	2	2	2
+C060	unsaved own-prompt	4	4	4	4	4	4	4	4	2
+C061	unsaved multi-turn explain	2	2	2	2	1	2	2	2	2
+C062	unsaved multi-turn explain	2	2	2	2	1	2	2	2	2
+C063	unsaved own-prompt	3	3	3	3	3	3	3	3	2
+C064	unsaved one-exchange	1	1	1	1	1	1	1	1	1
+C065	unsaved multi-turn explain	3	3	3	3	2	3	3	3	2
+C066	unsaved multi-turn explain	2	2	2	2	1	2	2	2	2
+C067	unsaved multi-turn explain	3	3	3	3	2	3	3	3	2
+C068	saved	2	2	2	2	1	2	2	2	2
+C069	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C070	saved	3	3	3	3	2	3	3	3	2
+C071	saved	2	2	2	2	1	2	2	2	2
+C072	saved	6	6	6	6	4	6	6	6	2
+C073	saved	2	2	2	2	1	2	2	2	2
+C074	saved	2	2	2	2	1	2	2	2	2
+C075	saved	2	2	2	2	1	2	2	2	2
+C076	unsaved multi-turn explain	3	3	3	3	2	3	3	3	2
+C077	saved	3	3	3	3	2	3	3	3	2
+C078	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C079	saved	5	5	5	5	4	5	5	5	2
+C080	saved	2	2	2	2	1	2	2	2	2
+C081	saved	3	3	3	3	2	3	3	3	2
+C082	saved	4	4	4	4	3	4	4	4	2
+C083	saved	2	2	2	2	1	2	2	2	2
+C084	saved	10	10	10	10	8	10	10	10	2
+C085	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C086	saved	4	4	4	4	3	4	4	4	2
+C087	saved	3	3	3	3	2	3	3	3	2
+C088	saved	8	8	8	8	5	8	8	8	2
+C089	unsaved one-exchange	1	1	1	1	1	1	1	1	1
+C090	unsaved own-prompt	3	3	3	3	2	3	3	3	2
+C091	saved	3	3	3	3	2	3	3	3	2
+C092	saved	7	7	7	7	3	7	7	7	2
+C093	saved	3	3	3	3	2	3	3	3	2
+C094	saved	6	6	6	6	5	6	6	6	2
+C095	saved	6	6	6	6	5	6	6	6	2
+C096	saved	5	5	5	5	4	5	5	5	2
+C097	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C098	saved	8	8	8	8	7	8	8	8	2
+C099	unsaved multi-turn explain	2	2	2	2	1	2	2	2	2
+C100	saved	3	3	3	3	2	3	3	3	2
+C101	saved	2	2	2	2	1	2	2	2	2
+C102	saved	4	4	4	4	3	4	4	4	2
+C103	unsaved multi-turn explain	2	2	2	2	1	2	2	2	2
+C104	saved	3	3	3	3	2	3	3	3	2
+C105	unsaved one-exchange	1	1	1	1	1	1	1	1	1
+C106	saved	3	3	3	3	2	3	3	3	2
+C107	saved	2	2	2	2	1	2	2	2	2
+C108	unsaved one-exchange	1	1	1	1	0	1	1	1	1
+C109	saved	8	8	8	8	7	8	8	8	2
+C110	saved	6	6	6	6	5	6	6	6	2
+C111	saved	7	7	7	7	6	7	7	7	2
+C112	saved	2	2	2	2	1	2	2	2	2
+C113	saved	2	2	2	2	1	2	2	2	2
+C114	saved	3	3	3	3	2	3	3	3	2
+C115	saved	4	4	4	4	3	4	4	4	2
+C116	unsaved multi-turn explain	3	3	3	3	1	3	3	3	2
+C117	saved	6	6	6	6	5	6	6	6	2
+C118	saved	2	2	2	2	1	2	2	2	2
+C119	saved	4	4	4	4	3	4	4	4	2
+C120	unsaved one-exchange	1	1	1	1	0	1	1	1	1
